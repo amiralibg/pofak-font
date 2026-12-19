@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="kashida" format="2">
+  <advance width="220"/>
+  <unicode hex="0640"/>
+  <outline>
+    <contour>
+      <point x="59.40999984741211" y="8.779999732971191" type="curve" smooth="yes"/>
+      <point x="84.21408081054688" y="8.266213417053223"/>
+      <point x="109.78591918945312" y="8.266213417053223"/>
+      <point x="134.58999633789062" y="8.779999732971191" type="curve" smooth="yes"/>
+      <point x="164.4403533935547" y="9.398314476013184"/>
+      <point x="195.16470336914062" y="11.078100204467773"/>
+      <point x="225.0" y="12.210000038146973" type="curve"/>
+      <point x="225.0" y="171.0" type="line"/>
+      <point x="-31.0" y="171.0" type="line"/>
+      <point x="-31.0" y="12.210000038146973" type="line"/>
+      <point x="-1.1647000312805176" y="11.078100204467773"/>
+      <point x="29.55963897705078" y="9.398314476013184"/>
+    </contour>
+  </outline>
+</glyph>
