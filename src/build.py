@@ -273,8 +273,21 @@ def main() -> None:
         _save_woff2(ttf_path, woff2_path)
         print(f"    -> {slug}: OTF ({otf_path.stat().st_size // 1024} KB), TTF ({ttf_path.stat().st_size // 1024} KB), WOFF2 ({woff2_path.stat().st_size // 1024} KB)")
 
-    print("4/4 Exporting individual layered SVGs...")
+    print("4/4 Exporting individual layered SVGs & release ZIP bundle...")
     _export_svgs(glyph_defs, fill_paths, outline_paths, shadow_paths)
+
+    # Package clean downloadable release ZIP (OTF + TTF + WOFF2 + OFL.txt + README.md)
+    import zipfile
+    zip_path = DIST_DIR / "pofak-font-v1.3.zip"
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for ext, folder in [("otf", "OTF"), ("ttf", "TTF"), ("woff2", "WOFF2")]:
+            for fpath in sorted(FONT_DIR.glob(f"*.{ext}")):
+                zf.write(fpath, f"pofak-font/{folder}/{fpath.name}")
+        for doc in ["OFL.txt", "README.md"]:
+            dp = ROOT / doc
+            if dp.exists():
+                zf.write(dp, f"pofak-font/{doc}")
+    print(f"    -> Packaged release zip: {zip_path} ({zip_path.stat().st_size // 1024} KB)")
     print(f"Done! {len(glyph_defs)} glyphs compiled cleanly across 4 fonts to:", DIST_DIR)
 
 

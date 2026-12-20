@@ -117,14 +117,14 @@ def join_bridge(x_left: float, x_right: float, belly_dip: float = 0.0) -> pathop
 # ---------------------------------------------------------------------------
 
 def tooth_init_body(extra_width: int = 0) -> Tuple[pathops.Path, int]:
-    """Initial tooth: smooth, poised upright puff gliding onto razor-clean baseline."""
+    """Initial tooth: liquid-smooth poised puff gliding onto razor-clean baseline."""
     adv = 250 + extra_width
     bridge = join_bridge(-JOIN_OVERLAP, 165 + extra_width)
-    cheek = ellipse_path(164 + extra_width, 180, 84, 158, angle_deg=2.0, squircle=0.62)
+    cheek = ellipse_path(164 + extra_width, 182, 84, 156, angle_deg=0.0, squircle=0.62)
     cushion = rounded_poly(
-        [(40, JOIN_BOT), (244 + extra_width, JOIN_BOT), (246 + extra_width, 200), (40, JOIN_TOP)],
-        radii=[24, 82, 48, 12],
-        tension=0.60,
+        [(40, JOIN_BOT), (248 + extra_width, JOIN_BOT), (248 + extra_width, 198), (40, JOIN_TOP)],
+        radii=[20, 86, 48, 12],
+        tension=0.62,
     )
     return union([bridge, cushion, cheek]), adv
 
@@ -327,37 +327,36 @@ def hah_isol_body() -> Tuple[pathops.Path, int]:
 
 
 def hah_init_body() -> Tuple[pathops.Path, int]:
-    """Initial حـ/جـ/چـ/خـ: crisp arched Persian brow flowing smoothly into unbroken baseline."""
+    """Initial حـ/جـ/چـ/خـ: silky arched Persian brow flowing seamlessly into unbroken baseline."""
     adv = 435
-    bridge = join_bridge(-JOIN_OVERLAP, 335, belly_dip=-10.0)
+    bridge = join_bridge(-JOIN_OVERLAP, 338)
     roof = tapered_stroke(
-        [(108, 338), (258, 380), (358, 286), (240, 108)],
-        widths=[164, 180, 182, 192],
-        cap_roundness=0.56,
-        samples_per_seg=18,
+        [(104, 332), (248, 378), (354, 286), (295, 114)],
+        widths=[162, 178, 182, 188],
+        cap_roundness=0.58,
+        samples_per_seg=28,
     )
     body = union([bridge, roof])
-    # Clean open throat under the left brow
     throat = slit_cut(
-        [(26, 218), (142, 226), (186, 206)],
+        [(20, 218), (144, 226), (192, 206)],
         widths=[38.0, 32.0, 20.0],
     )
     return diff(body, [throat]), adv
 
 
 def hah_medi_body() -> Tuple[pathops.Path, int]:
-    """Medial ـحـ/ـجـ/ـچـ/ـخـ: connects seamlessly right-to-left with clean arched comic brow."""
+    """Medial ـحـ/ـجـ/ـچـ/ـخـ: silky right-to-left connection with poised arched comic brow."""
     adv = 430
-    bridge = join_bridge(-JOIN_OVERLAP, adv + JOIN_RIGHT_OVERLAP, belly_dip=-10.0)
+    bridge = join_bridge(-JOIN_OVERLAP, adv + JOIN_RIGHT_OVERLAP)
     roof = tapered_stroke(
-        [(102, 336), (248, 378), (348, 282), (248, 108)],
-        widths=[164, 180, 182, 192],
-        cap_roundness=0.56,
-        samples_per_seg=18,
+        [(98, 330), (240, 376), (346, 282), (290, 114)],
+        widths=[162, 178, 182, 188],
+        cap_roundness=0.58,
+        samples_per_seg=28,
     )
     body = union([bridge, roof])
     throat = slit_cut(
-        [(24, 218), (136, 224), (178, 206)],
+        [(18, 218), (138, 224), (184, 206)],
         widths=[36.0, 30.0, 20.0],
     )
     return diff(body, [throat]), adv

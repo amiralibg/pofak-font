@@ -4,6 +4,8 @@
 
 # Pofak (پُفَک)
 
+**Live Demo & Download Website:** [https://pofak.amiralibg.xyz](https://pofak.amiralibg.xyz)
+
 **Pofak** is an open-source, chunky cartoon-pop bilingual typeface for **Farsi & English**, engineered from scratch in Python (`skia-pathops`, `ufoLib2`, `ufo2ft`) and released under the **SIL Open Font License 1.1**.
 
 It ships as a **4-font family** with **248 glyphs**: full 32-letter Farsi, English (`A–Z`, `a–z`), Persian & Western digits (`۰–۹`, `0–9`), mandatory `لا` ligatures, stretchable Kashida (`ـ`), all 9 Persian diacritics (`َ ِ ُ ّ ْ ً ٍ ٌ ٰ`), and automatic contextual dot-clearance alternates (`calt`).

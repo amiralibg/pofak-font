@@ -211,7 +211,7 @@ def tapered_stroke(
     spine_pts: Sequence[Point],
     widths: Union[float, Sequence[float]],
     cap_roundness: float = 0.75,
-    samples_per_seg: int = 28,
+    samples_per_seg: int = 34,
 ) -> pathops.Path:
     """Build an ultra-smooth, glossy variable-width stroke along a Catmull-Rom spline."""
     n = len(spine_pts)
@@ -258,10 +258,10 @@ def tapered_stroke(
         tx, ty = tangent if is_end else (-tangent[0], -tangent[1])
         nx, ny = -ty, tx
         ext = hw * cap_roundness
-        cap_steps = 16
+        cap_steps = 20
         pts: List[Point] = []
-        # Smooth superellipse cap (n=2.35) — glossy pillowy ends without flat facets!
-        exp = 2.0 / 2.35
+        # Smooth superellipse cap (n=2.25) — liquid-smooth pillowy ends
+        exp = 2.0 / 2.25
         for k in range(1, cap_steps):
             ang = math.pi * 0.5 - (math.pi * k / cap_steps)
             ca = math.cos(ang)
@@ -278,7 +278,7 @@ def tapered_stroke(
     start_cap = make_cap(sampled[0], tangents[0], w_sampled[0] * 0.5, is_end=False)
 
     poly = left_pts + end_cap + list(reversed(right_pts)) + start_cap
-    return _clipper_poly_to_smooth_path([poly], simplify_tol=0.75)
+    return _clipper_poly_to_smooth_path([poly], simplify_tol=0.58)
 
 
 def slit_cut(
@@ -527,15 +527,15 @@ def _chaikin_smooth_closed(pts: List[Point], sharp_deg: float = 36.0, passes: in
 
 def _scaled_clipper_to_path(
     solution: Sequence[Sequence[Tuple[int, int]]],
-    simplify_tol: float = 0.85,
+    simplify_tol: float = 0.65,
 ) -> pathops.Path:
-    """Convert pyclipper integer solution polygons to glossy, G1-smooth cubic Bezier curves."""
+    """Convert pyclipper integer solution polygons to liquid-smooth cubic Bezier curves."""
     out = pathops.Path()
     for spoly in solution:
         if len(spoly) < 3:
             continue
         pts = [(x / CLIPPER_SCALE, y / CLIPPER_SCALE) for x, y in spoly]
-        pts = _chaikin_smooth_closed(pts, sharp_deg=34.0, passes=2)
+        pts = _chaikin_smooth_closed(pts, sharp_deg=32.0, passes=3)
         pts = _rdp_closed(pts, simplify_tol)
         n = len(pts)
         if n < 3:
@@ -604,10 +604,10 @@ def dilate_path(p: pathops.Path, radius: float) -> pathops.Path:
     pc.AddPaths(scaled, pyclipper.PT_SUBJECT, True)
     cleaned = pc.Execute(pyclipper.CT_UNION, pyclipper.PFT_NONZERO, pyclipper.PFT_NONZERO)
 
-    pco = pyclipper.PyclipperOffset(arc_tolerance=0.22 * CLIPPER_SCALE)
+    pco = pyclipper.PyclipperOffset(arc_tolerance=0.18 * CLIPPER_SCALE)
     pco.AddPaths(cleaned, pyclipper.JT_ROUND, pyclipper.ET_CLOSEDPOLYGON)
     dilated = pco.Execute(radius * CLIPPER_SCALE)
-    return _scaled_clipper_to_path(dilated, simplify_tol=1.0)
+    return _scaled_clipper_to_path(dilated, simplify_tol=0.78)
 
 
 def erode_path(p: pathops.Path, inset: float) -> pathops.Path:

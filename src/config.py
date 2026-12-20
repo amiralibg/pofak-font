@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 FAMILY_NAME = "Pofak"
-VERSION = "1.100"
+VERSION = "1.300"
 DESIGNER = "Pofak Type Lab"
 LICENSE_NAME = "SIL Open Font License 1.1"
 

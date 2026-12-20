@@ -1,0 +1,12 @@
+.git
+.venv
+src
+dist/ufo
+dist/svg
+proofs
+preview
+__pycache__
+*.pyc
+.DS_Store
+.env*
+!.env.example
