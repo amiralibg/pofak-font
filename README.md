@@ -31,8 +31,16 @@ All display layers share identical glyph advance widths, vertical metrics, and O
 
 ---
 
-## Posters & Specimens
+## In the Real World & Posters
 
+<p align="center">
+  <img src="assets/mockup-wheatpaste.jpg" alt="Pofak Tehran Street Wheatpaste Poster" width="48%" />
+  <img src="assets/mockup-vinyl.jpg" alt="Pofak Vinyl Record Cover" width="48%" />
+</p>
+<p align="center">
+  <img src="assets/mockup-tote.jpg" alt="Pofak Screenprinted Canvas Tote Bag" width="48%" />
+  <img src="assets/mockup-cup.jpg" alt="Pofak Cafe Takeaway Cup" width="48%" />
+</p>
 <p align="center">
   <img src="assets/poster-farsi.png" alt="Pofak Farsi Typography Poster" width="48%" />
   <img src="assets/poster-bilingual.png" alt="Pofak Bilingual Specimen Poster" width="48%" />
