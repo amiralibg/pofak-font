@@ -89,7 +89,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       margin: 0;
       background: var(--canvas);
@@ -467,6 +467,8 @@
       border-radius: var(--radius-md);
       padding: 36px 28px;
       min-height: 240px;
+      max-width: 100%;
+      overflow: hidden;
       display: grid;
       place-items: center;
     }
@@ -951,26 +953,29 @@
       #liveStack { font-size: clamp(30px, 10.5vw, var(--play-size)); }
       .play-input { font-size: 16px; padding: 12px 14px; border-radius: 14px; margin-top: 12px; }
 
-      .play-bar { flex-direction: column; align-items: stretch; gap: 10px; margin-top: 12px; }
+      .play-bar { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 12px; width: 100%; max-width: 100%; min-width: 0; }
       .play-bar .chip-row {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 2px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: visible;
       }
-      .play-bar .chip-row::-webkit-scrollbar { display: none; }
-      .play-bar .chip { flex: 0 0 auto; font-size: 12.5px; padding: 6px 12px; }
+      .play-bar .chip { flex: 0 1 auto; font-size: 12.5px; padding: 6px 11px; min-height: 34px; }
       .play-bar .ctrl-row {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        flex-wrap: wrap;
-        overflow: visible;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
         gap: 8px;
       }
       .play-bar .ctrl-row .ctrl-size { grid-column: 1 / -1; justify-content: space-between; }
-      .play-bar .ctrl-row .ctrl-size input[type="range"] { flex: 1; width: auto; }
-      .play-bar .ctrl { justify-content: space-between; padding: 6px 12px; font-size: 12.5px; }
+      .play-bar .ctrl-row .ctrl-size input[type="range"] { flex: 1; min-width: 0; width: auto; }
+      .play-bar .ctrl { justify-content: space-between; padding: 6px 12px; font-size: 12.5px; min-width: 0; width: 100%; }
 
       .guide-strip { gap: 12px; margin-bottom: 18px; }
       .guide-item { padding: 14px 16px; }
@@ -988,14 +993,14 @@
       .loupe-mini span { font-size: 28px; }
       .glyph-panel { padding: 14px; border-radius: 20px; }
       .glyph-panel .chip-row {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 2px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
       }
-      .glyph-panel .chip-row::-webkit-scrollbar { display: none; }
-      .glyph-panel .chip { flex: 0 0 auto; font-size: 12.5px; }
+      .glyph-panel .chip { flex: 0 1 auto; font-size: 12.5px; padding: 6px 11px; }
+      .sec-head .chip-row { flex-wrap: wrap; width: 100%; justify-content: flex-start; gap: 6px; }
       .glyph-cells { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; }
       .g-cell { font-size: 26px; border-radius: 12px; }
 
