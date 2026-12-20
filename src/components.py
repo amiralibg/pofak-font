@@ -43,31 +43,38 @@ def dot_single(cx: float, cy: float, scale_factor: float = 1.0) -> pathops.Path:
     return rounded_poly(pts, radii=s * 0.56, tension=0.64)
 
 
-def dot_double(cx: float, cy: float, width_scale: float = 1.0) -> pathops.Path:
-    """Crisp, symmetrical merged 2-dot pill bar (smooth architectural pillow)."""
-    hw = (DOT_BAR_WIDTH * 0.5) * width_scale
-    hh = DOT_BAR_HEIGHT * 0.5
-    pts = [
-        (cx - hw, cy - hh),
-        (cx + hw, cy - hh),
-        (cx + hw, cy + hh),
-        (cx - hw, cy + hh),
-    ]
-    return rounded_poly(pts, radii=hh * 0.96, tension=0.60)
+class DotStyle:
+    def __init__(self, separate: bool = False):
+        self.separate = separate
+
+    def double(self, cx: float, cy: float, width_scale: float = 1.0) -> pathops.Path:
+        """Crisp, symmetrical merged 2-dot pill bar (smooth architectural pillow)."""
+        if self.separate:
+            offset = 61 * width_scale
+            return union([dot_single(cx + dx, cy, 0.76 * width_scale) for dx in (-offset, offset)])
+        hw = (DOT_BAR_WIDTH * 0.5) * width_scale
+        hh = DOT_BAR_HEIGHT * 0.5
+        pts = [
+            (cx - hw, cy - hh),
+            (cx + hw, cy - hh),
+            (cx + hw, cy + hh),
+            (cx - hw, cy + hh),
+        ]
+        return rounded_poly(pts, radii=hh * 0.96, tension=0.60)
 
 
-def dot_triple_below(cx: float, cy: float) -> pathops.Path:
-    """3-dot cluster below (پ / چ): chunky bar on top + rounded diamond tucked beneath."""
-    bar = dot_double(cx, cy, width_scale=0.96)
-    diamond = dot_single(cx, cy - 126.0, scale_factor=0.86)
-    return union([bar, diamond])
+    def triple_below(self, cx: float, cy: float) -> pathops.Path:
+        """3-dot cluster below (پ / چ): chunky bar on top + rounded diamond tucked beneath."""
+        bar = self.double(cx, cy, width_scale=0.96)
+        diamond = dot_single(cx, cy - 126.0, scale_factor=0.86)
+        return union([bar, diamond])
 
 
-def dot_triple_above(cx: float, cy: float) -> pathops.Path:
-    """3-dot cluster above (ش / ث / ژ): chunky bar below + rounded diamond perched above."""
-    bar = dot_double(cx, cy, width_scale=0.96)
-    diamond = dot_single(cx, cy + 126.0, scale_factor=0.86)
-    return union([bar, diamond])
+    def triple_above(self, cx: float, cy: float) -> pathops.Path:
+        """3-dot cluster above (ش / ث / ژ): chunky bar below + rounded diamond perched above."""
+        bar = self.double(cx, cy, width_scale=0.96)
+        diamond = dot_single(cx, cy + 126.0, scale_factor=0.86)
+        return union([bar, diamond])
 
 
 def mark_madda(cx: float, cy: float) -> pathops.Path:
@@ -83,18 +90,16 @@ def mark_madda(cx: float, cy: float) -> pathops.Path:
 def mark_hamza(cx: float, cy: float, scale_f: float = 1.0) -> pathops.Path:
     """Crisp compact comic Hamza (ء) for ئ، ؤ، أ، إ — tuned to avoid neighbor dot collisions."""
     s = scale_f
-    return tapered_stroke(
-        [
-            (cx + 48 * s, cy + 54 * s),
-            (cx - 24 * s, cy + 62 * s),
-            (cx - 40 * s, cy + 8 * s),
-            (cx + 46 * s, cy - 12 * s),
-            (cx - 56 * s, cy - 54 * s),
-        ],
-        widths=[66 * s, 74 * s, 76 * s, 72 * s, 64 * s],
-        cap_roundness=0.58,
-        samples_per_seg=14,
+    # Separate the curved head and diagonal foot to avoid a self-intersecting turn.
+    head = tapered_stroke(
+        [(cx + x * s, cy + y * s) for x, y in [(60, 82), (-24, 86), (-64, 32), (-24, -20), (52, -22)]],
+        widths=58 * s, cap_roundness=0.6, samples_per_seg=16,
     )
+    foot = tapered_stroke(
+        [(cx + 76 * s, cy - 14 * s), (cx - 82 * s, cy - 91 * s)],
+        widths=58 * s, cap_roundness=0.6, samples_per_seg=16,
+    )
+    return union([head, foot])
 
 
 # ---------------------------------------------------------------------------
@@ -245,14 +250,14 @@ def reh_fina_body() -> Tuple[pathops.Path, int]:
     adv = 392
     bridge = join_bridge(230, adv + JOIN_RIGHT_OVERLAP)
     spine = [
-        (308, 102),
-        (252, 42),
-        (174, -24),
-        (76, -74),
+        (286, 92),
+        (251, -2),
+        (176, -62),
+        (86, -78),
     ]
     sweep = tapered_stroke(
         spine,
-        widths=[186, 208, 202, 158],
+        widths=[168, 180, 178, 166],
         cap_roundness=0.58,
         samples_per_seg=22,
     )
@@ -273,7 +278,7 @@ def slit_head_blob(
 ) -> Tuple[pathops.Path, pathops.Path]:
     """Return (outer_head_blob, crisp_centered_teardrop_counter)."""
     outer = ellipse_path(cx, cy, rx, ry, angle_deg=-4.0, squircle=0.60)
-    slit = ellipse_path(cx + slit_dx, cy + slit_dy, 26.0, 42.0, angle_deg=-6.0, squircle=0.58)
+    slit = ellipse_path(cx + slit_dx, cy + slit_dy, 49.0, 58.0, angle_deg=0.0, squircle=0.58)
     return outer, slit
 
 
@@ -300,21 +305,16 @@ def almond_loop(cx: float, cy: float, rx: float = 192.0, ry: float = 136.0) -> T
 # ---------------------------------------------------------------------------
 
 def hah_isol_body() -> Tuple[pathops.Path, int]:
-    """Isolated ح/ج/چ/خ: smooth arched comic roof sweeping cleanly into a roomy open C-belly."""
-    adv = 505
+    """Shared open bowl. Keep the inner wall clear of the three-dot cluster."""
     roof = tapered_stroke(
-        [(104, 344), (244, 398), (382, 366)],
-        widths=[158, 174, 172],
-        cap_roundness=0.58,
-        samples_per_seg=22,
+        [(116, 371), (282, 409), (440, 366)],
+        widths=[150, 166, 156], cap_roundness=0.58, samples_per_seg=24,
     )
-    belly = tapered_stroke(
-        [(372, 356), (218, 250), (114, 96), (144, -48), (294, -84), (418, -28)],
-        widths=[168, 178, 194, 206, 212, 180],
-        cap_roundness=0.58,
-        samples_per_seg=24,
+    bowl = tapered_stroke(
+        [(436, 362), (218, 295), (109, 146), (128, -60), (302, -136), (456, -110)],
+        widths=[156, 158, 168, 174, 168, 148], cap_roundness=0.58, samples_per_seg=24,
     )
-    return union([roof, belly]), adv
+    return union([roof, bowl]), 560
 
 
 def hah_init_body() -> Tuple[pathops.Path, int]:
@@ -344,19 +344,10 @@ def hah_medi_body() -> Tuple[pathops.Path, int]:
 
 
 def hah_fina_body() -> Tuple[pathops.Path, int]:
-    """Final ـح/ـج/ـچ/ـخ: smooth entry from right into arched roof & roomy open C-belly."""
-    adv = 525
-    bridge = join_bridge(350, adv + JOIN_RIGHT_OVERLAP, belly_dip=-6.0)
-    entry_roof = tapered_stroke(
-        [(438, 118), (382, 348), (195, 372)],
-        widths=[182, 172, 166],
-        cap_roundness=0.58,
-        samples_per_seg=22,
+    bowl, _ = hah_isol_body()
+    adv = 650
+    entry = tapered_stroke(
+        [(432, 366), (526, 282), (542, 88)],
+        widths=[156, 152, 168], cap_roundness=0.58, samples_per_seg=24,
     )
-    belly = tapered_stroke(
-        [(274, 332), (120, 152), (132, -38), (282, -84), (414, -30)],
-        widths=[174, 192, 206, 212, 180],
-        cap_roundness=0.58,
-        samples_per_seg=24,
-    )
-    return union([bridge, entry_roof, belly]), adv
+    return union([bowl, entry, join_bridge(542, adv + JOIN_RIGHT_OVERLAP)]), adv

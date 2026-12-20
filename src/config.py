@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 FAMILY_NAME = "Pofak"
-VERSION = "1.400"
+VERSION = "1.500"
 DESIGNER = "Pofak Type Lab"
 LICENSE_NAME = "SIL Open Font License 1.1"
 
@@ -40,7 +40,7 @@ SHADOW_DY = -46.0           # Offset 3D shadow Y shift (down)
 SHADOW_STEPS = 10           # Ultra-smooth extrusion steps
 
 # Companion Lighter Display weight ("Pofak Bold") optical slimming
-BOLD_ERODE_RADIUS = 8.5     # Gentle optical slimming on main bodies (dots stay plump!)
+BOLD_ERODE_RADIUS = 14.0     # Gentle optical slimming on main bodies (dots stay plump!)
 BOLD_DOT_ERODE_RADIUS = 2.5 # Preserves dot fullness so dots never shrink to pinpricks
 BOLD_EXTRA_TRACKING = 20    # Subtle breathing room on non-connecting glyphs in Bold cut
 

@@ -1,13 +1,15 @@
-"""Render 4 studio-grade promotional posters & diagrams for the Pofak GitHub repository."""
+"""Render Pofak specimen posters, social artwork and layer diagrams."""
 
 from __future__ import annotations
 
 import base64
+import math
 import subprocess
 from pathlib import Path
 from typing import List, Tuple
 
 import uharfbuzz as hb
+from resvg_py import svg_to_bytes
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
@@ -145,7 +147,7 @@ def render_hero_banner() -> Path:
         _layered("«فونت آزاد فارسی و انگلیسی»", 0.068, 1066, 152, fill=C_RED),
         _layered("پُفَک!", 0.245, 1066, 396, fill=C_RED),
         _layered("POFAK 2026", 0.130, 1066, 566, fill=C_CREAM, direction="ltr", script="latn", language="en"),
-        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "SIL OFL 1.1 · 249 GLYPHS · 6 FONTS · COLR 3D", C_YELLOW, 0.032, 1066, 668, direction="ltr", script="latn", language="en")[0],
+        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "SIL OFL 1.1 · 377 GLYPHS · 6 FONTS · COLR 3D", C_YELLOW, 0.032, 1066, 668, direction="ltr", script="latn", language="en")[0],
     ]
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">\n' + "\n".join(elems) + "\n</svg>"
     out_png = ASSETS_DIR / "hero-banner.png"
@@ -321,13 +323,98 @@ def render_layers_diagram() -> Path:
     return out_png
 
 
+def _puff() -> str:
+    art = []
+    # A scalloped puff with diamond highlights echoing the Persian dots.
+    lobes = [(800 + 352 * math.cos(i * math.pi / 6), 1025 + 352 * math.sin(i * math.pi / 6))
+             for i in range(12)]
+    for radius, offset, color in [(168, 26, C_INK), (168, 0, C_INK), (152, 0, C_RED)]:
+        for x, y in lobes:
+            art.append(f'<circle cx="{x + offset}" cy="{y + offset}" r="{radius}" fill="{color}"/>')
+        art.append(f'<circle cx="800" cy="1025" r="360" fill="{color}"/>')
+    art.append('<g transform="translate(800,1030) rotate(9) translate(-800,-1030)">')
+    for x in (661, 939):
+        art.append(f'<rect x="{x-60}" y="824" width="120" height="225" rx="60" fill="{C_INK}"/>')
+        art.append(_star_svg(x - 8, 891, 34, C_CREAM))
+    art.append(f'<path d="M532 1092 Q800 1460 1068 1092 M495 1121L570 1065 M1030 1065L1105 1121" '
+               f'fill="none" stroke="{C_INK}" stroke-width="37" stroke-linecap="round"/></g>')
+    return "".join(art)
+
+
+def render_social_card() -> Path:
+    """Landscape artwork for the release post and website link previews."""
+    art = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840">',
+        f'<rect width="1600" height="840" fill="{C_YELLOW}"/>',
+        '<g transform="translate(398 420) scale(.59) translate(-800 -1025)">',
+        _puff(), '</g>',
+    ]
+    for x, y, r in [(136, 129, 53), (630, 117, 31), (668, 699, 51), (110, 667, 29)]:
+        art.append(_star_svg(x, y, r))
+    font = FONT_DIR / "Pofak-Regular.ttf"
+    latin = ("ltr", "latn", "en")
+    art.append('<g transform="translate(1140 377) rotate(-5)">')
+    for word, width, y, color, args in [
+        ("پفک!", 645, -12, C_RED, ("rtl", "arab", "fa")),
+        ("POFAK", 746, 239, C_CREAM, latin),
+    ]:
+        _, advance = _shape_svg(font, word, color, 1, 0, 0, *args)
+        art.append(_layered(word, width / advance, 0, y, color, C_INK, C_INK, *args))
+    art.append('</g>')
+    art.append(f'<rect x="782" y="696" width="718" height="84" rx="42" fill="{C_INK}"/>')
+    art.append(_shape_svg(font, "V1.5", C_YELLOW, .052, 870, 755, *latin)[0])
+    art.append(_star_svg(960, 738, 18, C_RED))
+    art.append(_shape_svg(font, "فونت آزاد فارسی و انگلیسی", C_CREAM, .052, 1222, 753)[0])
+    art.append('</svg>')
+    path = ASSETS_DIR / "pofak-social-1.5.png"
+    path.write_bytes(svg_to_bytes(svg_string="".join(art)))
+    return path
+
+
+def render_launch_poster() -> Path:
+    """4:5 release print. Fit the shaped advances so all lettering uses Pofak."""
+    W, H = 1600, 2000
+    art = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+           f'<rect width="{W}" height="{H}" fill="{C_YELLOW}"/>']
+
+    def line(text, width, x, y, color, latin=False, layered=False):
+        args = ("ltr", "latn", "en") if latin else ("rtl", "arab", "fa")
+        font = FONT_DIR / "Pofak-Regular.ttf"
+        _, units = _shape_svg(font, text, color, 1, 0, 0, *args)
+        if layered:
+            art.append(_layered(text, width / units, x, y, color, C_INK, C_INK, *args))
+        else:
+            art.append(_shape_svg(font, text, color, width / units, x, y, *args)[0])
+
+    line("TYPE SPECIMEN   /   1.5", 520, 330, 106, C_INK, True)
+    line("فونت نمایشی فارسی و انگلیسی", 604, 1226, 104, C_INK)
+    art.append(f'<path d="M72 146H1528" stroke="{C_INK}" stroke-width="8"/>')
+
+    art.append(_puff())
+    for x, y, size in [(157, 862, 85), (237, 752, 31), (1464, 878, 82), (1397, 1112, 48), (152, 1316, 50)]:
+        art.append(_star_svg(x, y, size, C_INK))
+    art.append('<g transform="translate(800,514) rotate(-6) translate(-800,-514)">')
+    line("پفک!", 1100, 790, 700, C_CREAM, layered=True)
+    art.append('</g><g transform="translate(800,1580) rotate(-6) translate(-800,-1580)">')
+    line("POFAK", 1370, 786, 1695, C_CREAM, True, True)
+    art.append('</g>')
+    art.append(f'<path d="M72 1840H1528" stroke="{C_INK}" stroke-width="8"/>')
+    line("POFAK.AMIRALIBG.XYZ", 574, 360, 1940, C_INK, True)
+    line("۶ فونت آزاد و رایگان", 480, 1288, 1938, C_INK)
+    art.append(_star_svg(800, 1917, 42, C_RED))
+    art.append('</svg>')
+    path = ASSETS_DIR / "pofak-1.5.png"
+    path.write_bytes(svg_to_bytes(svg_string="".join(art)))
+    return path
+
+
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     p1 = render_hero_banner()
     p2 = render_farsi_poster()
     p3 = render_bilingual_poster()
     p4 = render_layers_diagram()
-    print("Generated all 4 posters:", p1, p2, p3, p4)
+    print("Generated posters:", p1, p2, p3, p4, render_launch_poster(), render_social_card())
 
 
 if __name__ == "__main__":

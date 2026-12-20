@@ -41,6 +41,7 @@ PERSIAN_LETTERS: Dict[str, Tuple[int, str]] = {
     "vav": (0x0648, "right"),
     "vavHamza": (0x0624, "right"),
     "heh": (0x0647, "dual"),
+    "hehHamza": (0x06C0, "right"),
     "tehMarbuta": (0x0629, "right"),
     "farsiYeh": (0x06CC, "dual"),
     "yehHamza": (0x0626, "dual"),
@@ -50,7 +51,7 @@ UNICODE_ALIASES: Dict[int, str] = {
     0x064A: "farsiYeh",
     0x0649: "farsiYeh",
     0x0643: "kaf",
-    0x06C0: "heh",
+    0x00A0: "space",
     0x06C1: "heh",
     0x06BE: "heh",
     0x0660: "zeroPersian",
@@ -127,18 +128,11 @@ def build_features_fea(
 
     # Mandatory Lam-Alef ligatures
     rlig_rules: List[str] = []
-    if {"lam.init", "alef.fina", "lam_alef"} <= gset:
-        rlig_rules.append("    sub lam.init alef.fina by lam_alef;")
-    if {"lam.medi", "alef.fina", "lam_alef.fina"} <= gset:
-        rlig_rules.append("    sub lam.medi alef.fina by lam_alef.fina;")
-    if {"lam.init", "alefMadda.fina", "lam_alefMadda"} <= gset:
-        rlig_rules.append("    sub lam.init alefMadda.fina by lam_alefMadda;")
-    if {"lam.medi", "alefMadda.fina", "lam_alefMadda.fina"} <= gset:
-        rlig_rules.append("    sub lam.medi alefMadda.fina by lam_alefMadda.fina;")
-    if {"lam.init", "alefHamzaAbove.fina", "lam_alef"} <= gset:
-        rlig_rules.append("    sub lam.init alefHamzaAbove.fina by lam_alef;")
-    if {"lam.medi", "alefHamzaAbove.fina", "lam_alef.fina"} <= gset:
-        rlig_rules.append("    sub lam.medi alefHamzaAbove.fina by lam_alef.fina;")
+    for alef in ("alef", "alefMadda", "alefHamzaAbove", "alefHamzaBelow"):
+        for form, suffix in (("init", ""), ("medi", ".fina")):
+            first, second, result = f"lam.{form}", f"{alef}.fina", f"lam_{alef}{suffix}"
+            if {first, second, result} <= gset:
+                rlig_rules.append(f"    sub {first} {second} by {result};")
 
     if rlig_rules:
         lines += [
@@ -191,6 +185,16 @@ def build_features_fea(
             "",
         ]
 
+    # Apply dot choices after joining and contextual clearance substitutions.
+    for tag in ("ss01", "tnum"):
+        suffix = "." + tag
+        alternates = sorted(n for n in gset if n.endswith(suffix))
+        if alternates:
+            lines.append(f"feature {tag} {{")
+            for alt in alternates:
+                lines.append(f"    sub {alt.removesuffix(suffix)} by {alt};")
+            lines.append(f"}} {tag};")
+
     # OpenType GPOS mark positioning (Persian diacritics َ ِ ُ ّ ْ ً ٍ ٌ ٰ)
     if base_anchors and (top_marks or bot_marks):
         lines.append("feature mark {")
@@ -230,7 +234,10 @@ def build_features_fea(
             lines.append("    lookup kern_rtl {")
             lines.append("        lookupflag RightToLeft IgnoreMarks;")
             for a, b, val in valid_rtl:
-                lines.append(f"        pos {a} {b} {val};")
+                for left in (a, a + ".ss01"):
+                    for right in (b, b + ".ss01"):
+                        if left in gset and right in gset:
+                            lines.append(f"        pos {left} {right} {val};")
             lines.append("    } kern_rtl;")
         if valid_ltr:
             lines.append("    lookup kern_ltr {")

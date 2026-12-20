@@ -12,6 +12,46 @@
     <string>A_.c_out.glif</string>
     <key>A.c_shd</key>
     <string>A_.c_shd.glif</string>
+    <key>Aacute</key>
+    <string>A_acute.glif</string>
+    <key>Aacute.c_fil</key>
+    <string>A_acute.c_fil.glif</string>
+    <key>Aacute.c_out</key>
+    <string>A_acute.c_out.glif</string>
+    <key>Aacute.c_shd</key>
+    <string>A_acute.c_shd.glif</string>
+    <key>Acircumflex</key>
+    <string>A_circumflex.glif</string>
+    <key>Acircumflex.c_fil</key>
+    <string>A_circumflex.c_fil.glif</string>
+    <key>Acircumflex.c_out</key>
+    <string>A_circumflex.c_out.glif</string>
+    <key>Acircumflex.c_shd</key>
+    <string>A_circumflex.c_shd.glif</string>
+    <key>Adiaeresis</key>
+    <string>A_diaeresis.glif</string>
+    <key>Adiaeresis.c_fil</key>
+    <string>A_diaeresis.c_fil.glif</string>
+    <key>Adiaeresis.c_out</key>
+    <string>A_diaeresis.c_out.glif</string>
+    <key>Adiaeresis.c_shd</key>
+    <string>A_diaeresis.c_shd.glif</string>
+    <key>Agrave</key>
+    <string>A_grave.glif</string>
+    <key>Agrave.c_fil</key>
+    <string>A_grave.c_fil.glif</string>
+    <key>Agrave.c_out</key>
+    <string>A_grave.c_out.glif</string>
+    <key>Agrave.c_shd</key>
+    <string>A_grave.c_shd.glif</string>
+    <key>Atilde</key>
+    <string>A_tilde.glif</string>
+    <key>Atilde.c_fil</key>
+    <string>A_tilde.c_fil.glif</string>
+    <key>Atilde.c_out</key>
+    <string>A_tilde.c_out.glif</string>
+    <key>Atilde.c_shd</key>
+    <string>A_tilde.c_shd.glif</string>
     <key>B</key>
     <string>B_.glif</string>
     <key>B.c_fil</key>
@@ -28,6 +68,14 @@
     <string>C_.c_out.glif</string>
     <key>C.c_shd</key>
     <string>C_.c_shd.glif</string>
+    <key>Ccedilla</key>
+    <string>C_cedilla.glif</string>
+    <key>Ccedilla.c_fil</key>
+    <string>C_cedilla.c_fil.glif</string>
+    <key>Ccedilla.c_out</key>
+    <string>C_cedilla.c_out.glif</string>
+    <key>Ccedilla.c_shd</key>
+    <string>C_cedilla.c_shd.glif</string>
     <key>D</key>
     <string>D_.glif</string>
     <key>D.c_fil</key>
@@ -44,6 +92,38 @@
     <string>E_.c_out.glif</string>
     <key>E.c_shd</key>
     <string>E_.c_shd.glif</string>
+    <key>Eacute</key>
+    <string>E_acute.glif</string>
+    <key>Eacute.c_fil</key>
+    <string>E_acute.c_fil.glif</string>
+    <key>Eacute.c_out</key>
+    <string>E_acute.c_out.glif</string>
+    <key>Eacute.c_shd</key>
+    <string>E_acute.c_shd.glif</string>
+    <key>Ecircumflex</key>
+    <string>E_circumflex.glif</string>
+    <key>Ecircumflex.c_fil</key>
+    <string>E_circumflex.c_fil.glif</string>
+    <key>Ecircumflex.c_out</key>
+    <string>E_circumflex.c_out.glif</string>
+    <key>Ecircumflex.c_shd</key>
+    <string>E_circumflex.c_shd.glif</string>
+    <key>Ediaeresis</key>
+    <string>E_diaeresis.glif</string>
+    <key>Ediaeresis.c_fil</key>
+    <string>E_diaeresis.c_fil.glif</string>
+    <key>Ediaeresis.c_out</key>
+    <string>E_diaeresis.c_out.glif</string>
+    <key>Ediaeresis.c_shd</key>
+    <string>E_diaeresis.c_shd.glif</string>
+    <key>Egrave</key>
+    <string>E_grave.glif</string>
+    <key>Egrave.c_fil</key>
+    <string>E_grave.c_fil.glif</string>
+    <key>Egrave.c_out</key>
+    <string>E_grave.c_out.glif</string>
+    <key>Egrave.c_shd</key>
+    <string>E_grave.c_shd.glif</string>
     <key>F</key>
     <string>F_.glif</string>
     <key>F.c_fil</key>
@@ -76,6 +156,38 @@
     <string>I_.c_out.glif</string>
     <key>I.c_shd</key>
     <string>I_.c_shd.glif</string>
+    <key>Iacute</key>
+    <string>I_acute.glif</string>
+    <key>Iacute.c_fil</key>
+    <string>I_acute.c_fil.glif</string>
+    <key>Iacute.c_out</key>
+    <string>I_acute.c_out.glif</string>
+    <key>Iacute.c_shd</key>
+    <string>I_acute.c_shd.glif</string>
+    <key>Icircumflex</key>
+    <string>I_circumflex.glif</string>
+    <key>Icircumflex.c_fil</key>
+    <string>I_circumflex.c_fil.glif</string>
+    <key>Icircumflex.c_out</key>
+    <string>I_circumflex.c_out.glif</string>
+    <key>Icircumflex.c_shd</key>
+    <string>I_circumflex.c_shd.glif</string>
+    <key>Idiaeresis</key>
+    <string>I_diaeresis.glif</string>
+    <key>Idiaeresis.c_fil</key>
+    <string>I_diaeresis.c_fil.glif</string>
+    <key>Idiaeresis.c_out</key>
+    <string>I_diaeresis.c_out.glif</string>
+    <key>Idiaeresis.c_shd</key>
+    <string>I_diaeresis.c_shd.glif</string>
+    <key>Igrave</key>
+    <string>I_grave.glif</string>
+    <key>Igrave.c_fil</key>
+    <string>I_grave.c_fil.glif</string>
+    <key>Igrave.c_out</key>
+    <string>I_grave.c_out.glif</string>
+    <key>Igrave.c_shd</key>
+    <string>I_grave.c_shd.glif</string>
     <key>J</key>
     <string>J_.glif</string>
     <key>J.c_fil</key>
@@ -116,6 +228,14 @@
     <string>N_.c_out.glif</string>
     <key>N.c_shd</key>
     <string>N_.c_shd.glif</string>
+    <key>Ntilde</key>
+    <string>N_tilde.glif</string>
+    <key>Ntilde.c_fil</key>
+    <string>N_tilde.c_fil.glif</string>
+    <key>Ntilde.c_out</key>
+    <string>N_tilde.c_out.glif</string>
+    <key>Ntilde.c_shd</key>
+    <string>N_tilde.c_shd.glif</string>
     <key>O</key>
     <string>O_.glif</string>
     <key>O.c_fil</key>
@@ -124,6 +244,46 @@
     <string>O_.c_out.glif</string>
     <key>O.c_shd</key>
     <string>O_.c_shd.glif</string>
+    <key>Oacute</key>
+    <string>O_acute.glif</string>
+    <key>Oacute.c_fil</key>
+    <string>O_acute.c_fil.glif</string>
+    <key>Oacute.c_out</key>
+    <string>O_acute.c_out.glif</string>
+    <key>Oacute.c_shd</key>
+    <string>O_acute.c_shd.glif</string>
+    <key>Ocircumflex</key>
+    <string>O_circumflex.glif</string>
+    <key>Ocircumflex.c_fil</key>
+    <string>O_circumflex.c_fil.glif</string>
+    <key>Ocircumflex.c_out</key>
+    <string>O_circumflex.c_out.glif</string>
+    <key>Ocircumflex.c_shd</key>
+    <string>O_circumflex.c_shd.glif</string>
+    <key>Odiaeresis</key>
+    <string>O_diaeresis.glif</string>
+    <key>Odiaeresis.c_fil</key>
+    <string>O_diaeresis.c_fil.glif</string>
+    <key>Odiaeresis.c_out</key>
+    <string>O_diaeresis.c_out.glif</string>
+    <key>Odiaeresis.c_shd</key>
+    <string>O_diaeresis.c_shd.glif</string>
+    <key>Ograve</key>
+    <string>O_grave.glif</string>
+    <key>Ograve.c_fil</key>
+    <string>O_grave.c_fil.glif</string>
+    <key>Ograve.c_out</key>
+    <string>O_grave.c_out.glif</string>
+    <key>Ograve.c_shd</key>
+    <string>O_grave.c_shd.glif</string>
+    <key>Otilde</key>
+    <string>O_tilde.glif</string>
+    <key>Otilde.c_fil</key>
+    <string>O_tilde.c_fil.glif</string>
+    <key>Otilde.c_out</key>
+    <string>O_tilde.c_out.glif</string>
+    <key>Otilde.c_shd</key>
+    <string>O_tilde.c_shd.glif</string>
     <key>P</key>
     <string>P_.glif</string>
     <key>P.c_fil</key>
@@ -172,6 +332,38 @@
     <string>U_.c_out.glif</string>
     <key>U.c_shd</key>
     <string>U_.c_shd.glif</string>
+    <key>Uacute</key>
+    <string>U_acute.glif</string>
+    <key>Uacute.c_fil</key>
+    <string>U_acute.c_fil.glif</string>
+    <key>Uacute.c_out</key>
+    <string>U_acute.c_out.glif</string>
+    <key>Uacute.c_shd</key>
+    <string>U_acute.c_shd.glif</string>
+    <key>Ucircumflex</key>
+    <string>U_circumflex.glif</string>
+    <key>Ucircumflex.c_fil</key>
+    <string>U_circumflex.c_fil.glif</string>
+    <key>Ucircumflex.c_out</key>
+    <string>U_circumflex.c_out.glif</string>
+    <key>Ucircumflex.c_shd</key>
+    <string>U_circumflex.c_shd.glif</string>
+    <key>Udiaeresis</key>
+    <string>U_diaeresis.glif</string>
+    <key>Udiaeresis.c_fil</key>
+    <string>U_diaeresis.c_fil.glif</string>
+    <key>Udiaeresis.c_out</key>
+    <string>U_diaeresis.c_out.glif</string>
+    <key>Udiaeresis.c_shd</key>
+    <string>U_diaeresis.c_shd.glif</string>
+    <key>Ugrave</key>
+    <string>U_grave.glif</string>
+    <key>Ugrave.c_fil</key>
+    <string>U_grave.c_fil.glif</string>
+    <key>Ugrave.c_out</key>
+    <string>U_grave.c_out.glif</string>
+    <key>Ugrave.c_shd</key>
+    <string>U_grave.c_shd.glif</string>
     <key>V</key>
     <string>V_.glif</string>
     <key>V.c_fil</key>
@@ -204,6 +396,14 @@
     <string>Y_.c_out.glif</string>
     <key>Y.c_shd</key>
     <string>Y_.c_shd.glif</string>
+    <key>Yacute</key>
+    <string>Y_acute.glif</string>
+    <key>Yacute.c_fil</key>
+    <string>Y_acute.c_fil.glif</string>
+    <key>Yacute.c_out</key>
+    <string>Y_acute.c_out.glif</string>
+    <key>Yacute.c_shd</key>
+    <string>Y_acute.c_shd.glif</string>
     <key>Z</key>
     <string>Z_.glif</string>
     <key>Z.c_fil</key>
@@ -220,6 +420,38 @@
     <string>a.c_out.glif</string>
     <key>a.c_shd</key>
     <string>a.c_shd.glif</string>
+    <key>aacute</key>
+    <string>aacute.glif</string>
+    <key>aacute.c_fil</key>
+    <string>aacute.c_fil.glif</string>
+    <key>aacute.c_out</key>
+    <string>aacute.c_out.glif</string>
+    <key>aacute.c_shd</key>
+    <string>aacute.c_shd.glif</string>
+    <key>acircumflex</key>
+    <string>acircumflex.glif</string>
+    <key>acircumflex.c_fil</key>
+    <string>acircumflex.c_fil.glif</string>
+    <key>acircumflex.c_out</key>
+    <string>acircumflex.c_out.glif</string>
+    <key>acircumflex.c_shd</key>
+    <string>acircumflex.c_shd.glif</string>
+    <key>adiaeresis</key>
+    <string>adiaeresis.glif</string>
+    <key>adiaeresis.c_fil</key>
+    <string>adiaeresis.c_fil.glif</string>
+    <key>adiaeresis.c_out</key>
+    <string>adiaeresis.c_out.glif</string>
+    <key>adiaeresis.c_shd</key>
+    <string>adiaeresis.c_shd.glif</string>
+    <key>agrave</key>
+    <string>agrave.glif</string>
+    <key>agrave.c_fil</key>
+    <string>agrave.c_fil.glif</string>
+    <key>agrave.c_out</key>
+    <string>agrave.c_out.glif</string>
+    <key>agrave.c_shd</key>
+    <string>agrave.c_shd.glif</string>
     <key>ain</key>
     <string>ain.glif</string>
     <key>ain.c_fil</key>
@@ -340,6 +572,14 @@
     <string>arabicC_omma.c_out.glif</string>
     <key>arabicComma.c_shd</key>
     <string>arabicC_omma.c_shd.glif</string>
+    <key>arabicDecimal</key>
+    <string>arabicD_ecimal.glif</string>
+    <key>arabicDecimal.c_fil</key>
+    <string>arabicD_ecimal.c_fil.glif</string>
+    <key>arabicDecimal.c_out</key>
+    <string>arabicD_ecimal.c_out.glif</string>
+    <key>arabicDecimal.c_shd</key>
+    <string>arabicD_ecimal.c_shd.glif</string>
     <key>arabicPercent</key>
     <string>arabicP_ercent.glif</string>
     <key>arabicPercent.c_fil</key>
@@ -380,6 +620,14 @@
     <string>at.c_out.glif</string>
     <key>at.c_shd</key>
     <string>at.c_shd.glif</string>
+    <key>atilde</key>
+    <string>atilde.glif</string>
+    <key>atilde.c_fil</key>
+    <string>atilde.c_fil.glif</string>
+    <key>atilde.c_out</key>
+    <string>atilde.c_out.glif</string>
+    <key>atilde.c_shd</key>
+    <string>atilde.c_shd.glif</string>
     <key>b</key>
     <string>b.glif</string>
     <key>b.c_fil</key>
@@ -428,6 +676,22 @@
     <string>beh.medi.c_out.glif</string>
     <key>beh.medi.c_shd</key>
     <string>beh.medi.c_shd.glif</string>
+    <key>bracketleft</key>
+    <string>bracketleft.glif</string>
+    <key>bracketleft.c_fil</key>
+    <string>bracketleft.c_fil.glif</string>
+    <key>bracketleft.c_out</key>
+    <string>bracketleft.c_out.glif</string>
+    <key>bracketleft.c_shd</key>
+    <string>bracketleft.c_shd.glif</string>
+    <key>bracketright</key>
+    <string>bracketright.glif</string>
+    <key>bracketright.c_fil</key>
+    <string>bracketright.c_fil.glif</string>
+    <key>bracketright.c_out</key>
+    <string>bracketright.c_out.glif</string>
+    <key>bracketright.c_shd</key>
+    <string>bracketright.c_shd.glif</string>
     <key>c</key>
     <string>c.glif</string>
     <key>c.c_fil</key>
@@ -436,6 +700,14 @@
     <string>c.c_out.glif</string>
     <key>c.c_shd</key>
     <string>c.c_shd.glif</string>
+    <key>ccedilla</key>
+    <string>ccedilla.glif</string>
+    <key>ccedilla.c_fil</key>
+    <string>ccedilla.c_fil.glif</string>
+    <key>ccedilla.c_out</key>
+    <string>ccedilla.c_out.glif</string>
+    <key>ccedilla.c_shd</key>
+    <string>ccedilla.c_shd.glif</string>
     <key>colon</key>
     <string>colon.glif</string>
     <key>colon.c_fil</key>
@@ -524,6 +796,22 @@
     <string>dammatan.c_out.glif</string>
     <key>dammatan.c_shd</key>
     <string>dammatan.c_shd.glif</string>
+    <key>divide</key>
+    <string>divide.glif</string>
+    <key>divide.c_fil</key>
+    <string>divide.c_fil.glif</string>
+    <key>divide.c_out</key>
+    <string>divide.c_out.glif</string>
+    <key>divide.c_shd</key>
+    <string>divide.c_shd.glif</string>
+    <key>dollar</key>
+    <string>dollar.glif</string>
+    <key>dollar.c_fil</key>
+    <string>dollar.c_fil.glif</string>
+    <key>dollar.c_out</key>
+    <string>dollar.c_out.glif</string>
+    <key>dollar.c_shd</key>
+    <string>dollar.c_shd.glif</string>
     <key>e</key>
     <string>e.glif</string>
     <key>e.c_fil</key>
@@ -532,6 +820,38 @@
     <string>e.c_out.glif</string>
     <key>e.c_shd</key>
     <string>e.c_shd.glif</string>
+    <key>eacute</key>
+    <string>eacute.glif</string>
+    <key>eacute.c_fil</key>
+    <string>eacute.c_fil.glif</string>
+    <key>eacute.c_out</key>
+    <string>eacute.c_out.glif</string>
+    <key>eacute.c_shd</key>
+    <string>eacute.c_shd.glif</string>
+    <key>ecircumflex</key>
+    <string>ecircumflex.glif</string>
+    <key>ecircumflex.c_fil</key>
+    <string>ecircumflex.c_fil.glif</string>
+    <key>ecircumflex.c_out</key>
+    <string>ecircumflex.c_out.glif</string>
+    <key>ecircumflex.c_shd</key>
+    <string>ecircumflex.c_shd.glif</string>
+    <key>ediaeresis</key>
+    <string>ediaeresis.glif</string>
+    <key>ediaeresis.c_fil</key>
+    <string>ediaeresis.c_fil.glif</string>
+    <key>ediaeresis.c_out</key>
+    <string>ediaeresis.c_out.glif</string>
+    <key>ediaeresis.c_shd</key>
+    <string>ediaeresis.c_shd.glif</string>
+    <key>egrave</key>
+    <string>egrave.glif</string>
+    <key>egrave.c_fil</key>
+    <string>egrave.c_fil.glif</string>
+    <key>egrave.c_out</key>
+    <string>egrave.c_out.glif</string>
+    <key>egrave.c_shd</key>
+    <string>egrave.c_shd.glif</string>
     <key>eight</key>
     <string>eight.glif</string>
     <key>eight.c_fil</key>
@@ -540,6 +860,14 @@
     <string>eight.c_out.glif</string>
     <key>eight.c_shd</key>
     <string>eight.c_shd.glif</string>
+    <key>eight.tnum</key>
+    <string>eight.tnum.glif</string>
+    <key>eight.tnum.c_fil</key>
+    <string>eight.tnum.c_fil.glif</string>
+    <key>eight.tnum.c_out</key>
+    <string>eight.tnum.c_out.glif</string>
+    <key>eight.tnum.c_shd</key>
+    <string>eight.tnum.c_shd.glif</string>
     <key>eightPersian</key>
     <string>eightP_ersian.glif</string>
     <key>eightPersian.c_fil</key>
@@ -548,6 +876,46 @@
     <string>eightP_ersian.c_out.glif</string>
     <key>eightPersian.c_shd</key>
     <string>eightP_ersian.c_shd.glif</string>
+    <key>eightPersian.tnum</key>
+    <string>eightP_ersian.tnum.glif</string>
+    <key>eightPersian.tnum.c_fil</key>
+    <string>eightP_ersian.tnum.c_fil.glif</string>
+    <key>eightPersian.tnum.c_out</key>
+    <string>eightP_ersian.tnum.c_out.glif</string>
+    <key>eightPersian.tnum.c_shd</key>
+    <string>eightP_ersian.tnum.c_shd.glif</string>
+    <key>ellipsis</key>
+    <string>ellipsis.glif</string>
+    <key>ellipsis.c_fil</key>
+    <string>ellipsis.c_fil.glif</string>
+    <key>ellipsis.c_out</key>
+    <string>ellipsis.c_out.glif</string>
+    <key>ellipsis.c_shd</key>
+    <string>ellipsis.c_shd.glif</string>
+    <key>emdash</key>
+    <string>emdash.glif</string>
+    <key>emdash.c_fil</key>
+    <string>emdash.c_fil.glif</string>
+    <key>emdash.c_out</key>
+    <string>emdash.c_out.glif</string>
+    <key>emdash.c_shd</key>
+    <string>emdash.c_shd.glif</string>
+    <key>endash</key>
+    <string>endash.glif</string>
+    <key>endash.c_fil</key>
+    <string>endash.c_fil.glif</string>
+    <key>endash.c_out</key>
+    <string>endash.c_out.glif</string>
+    <key>endash.c_shd</key>
+    <string>endash.c_shd.glif</string>
+    <key>equal</key>
+    <string>equal.glif</string>
+    <key>equal.c_fil</key>
+    <string>equal.c_fil.glif</string>
+    <key>equal.c_out</key>
+    <string>equal.c_out.glif</string>
+    <key>equal.c_shd</key>
+    <string>equal.c_shd.glif</string>
     <key>exclam</key>
     <string>exclam.glif</string>
     <key>exclam.c_fil</key>
@@ -596,6 +964,22 @@
     <string>farsiY_eh.init.calt.c_out.glif</string>
     <key>farsiYeh.init.calt.c_shd</key>
     <string>farsiY_eh.init.calt.c_shd.glif</string>
+    <key>farsiYeh.init.calt.ss01</key>
+    <string>farsiY_eh.init.calt.ss01.glif</string>
+    <key>farsiYeh.init.calt.ss01.c_fil</key>
+    <string>farsiY_eh.init.calt.ss01.c_fil.glif</string>
+    <key>farsiYeh.init.calt.ss01.c_out</key>
+    <string>farsiY_eh.init.calt.ss01.c_out.glif</string>
+    <key>farsiYeh.init.calt.ss01.c_shd</key>
+    <string>farsiY_eh.init.calt.ss01.c_shd.glif</string>
+    <key>farsiYeh.init.ss01</key>
+    <string>farsiY_eh.init.ss01.glif</string>
+    <key>farsiYeh.init.ss01.c_fil</key>
+    <string>farsiY_eh.init.ss01.c_fil.glif</string>
+    <key>farsiYeh.init.ss01.c_out</key>
+    <string>farsiY_eh.init.ss01.c_out.glif</string>
+    <key>farsiYeh.init.ss01.c_shd</key>
+    <string>farsiY_eh.init.ss01.c_shd.glif</string>
     <key>farsiYeh.medi</key>
     <string>farsiY_eh.medi.glif</string>
     <key>farsiYeh.medi.c_fil</key>
@@ -604,6 +988,14 @@
     <string>farsiY_eh.medi.c_out.glif</string>
     <key>farsiYeh.medi.c_shd</key>
     <string>farsiY_eh.medi.c_shd.glif</string>
+    <key>farsiYeh.medi.ss01</key>
+    <string>farsiY_eh.medi.ss01.glif</string>
+    <key>farsiYeh.medi.ss01.c_fil</key>
+    <string>farsiY_eh.medi.ss01.c_fil.glif</string>
+    <key>farsiYeh.medi.ss01.c_out</key>
+    <string>farsiY_eh.medi.ss01.c_out.glif</string>
+    <key>farsiYeh.medi.ss01.c_shd</key>
+    <string>farsiY_eh.medi.ss01.c_shd.glif</string>
     <key>fatha</key>
     <string>fatha.glif</string>
     <key>fatha.c_fil</key>
@@ -660,6 +1052,14 @@
     <string>five.c_out.glif</string>
     <key>five.c_shd</key>
     <string>five.c_shd.glif</string>
+    <key>five.tnum</key>
+    <string>five.tnum.glif</string>
+    <key>five.tnum.c_fil</key>
+    <string>five.tnum.c_fil.glif</string>
+    <key>five.tnum.c_out</key>
+    <string>five.tnum.c_out.glif</string>
+    <key>five.tnum.c_shd</key>
+    <string>five.tnum.c_shd.glif</string>
     <key>fivePersian</key>
     <string>fiveP_ersian.glif</string>
     <key>fivePersian.c_fil</key>
@@ -668,6 +1068,14 @@
     <string>fiveP_ersian.c_out.glif</string>
     <key>fivePersian.c_shd</key>
     <string>fiveP_ersian.c_shd.glif</string>
+    <key>fivePersian.tnum</key>
+    <string>fiveP_ersian.tnum.glif</string>
+    <key>fivePersian.tnum.c_fil</key>
+    <string>fiveP_ersian.tnum.c_fil.glif</string>
+    <key>fivePersian.tnum.c_out</key>
+    <string>fiveP_ersian.tnum.c_out.glif</string>
+    <key>fivePersian.tnum.c_shd</key>
+    <string>fiveP_ersian.tnum.c_shd.glif</string>
     <key>four</key>
     <string>four.glif</string>
     <key>four.c_fil</key>
@@ -676,6 +1084,14 @@
     <string>four.c_out.glif</string>
     <key>four.c_shd</key>
     <string>four.c_shd.glif</string>
+    <key>four.tnum</key>
+    <string>four.tnum.glif</string>
+    <key>four.tnum.c_fil</key>
+    <string>four.tnum.c_fil.glif</string>
+    <key>four.tnum.c_out</key>
+    <string>four.tnum.c_out.glif</string>
+    <key>four.tnum.c_shd</key>
+    <string>four.tnum.c_shd.glif</string>
     <key>fourPersian</key>
     <string>fourP_ersian.glif</string>
     <key>fourPersian.c_fil</key>
@@ -684,6 +1100,14 @@
     <string>fourP_ersian.c_out.glif</string>
     <key>fourPersian.c_shd</key>
     <string>fourP_ersian.c_shd.glif</string>
+    <key>fourPersian.tnum</key>
+    <string>fourP_ersian.tnum.glif</string>
+    <key>fourPersian.tnum.c_fil</key>
+    <string>fourP_ersian.tnum.c_fil.glif</string>
+    <key>fourPersian.tnum.c_out</key>
+    <string>fourP_ersian.tnum.c_out.glif</string>
+    <key>fourPersian.tnum.c_shd</key>
+    <string>fourP_ersian.tnum.c_shd.glif</string>
     <key>g</key>
     <string>g.glif</string>
     <key>g.c_fil</key>
@@ -820,6 +1244,22 @@
     <string>hamza.c_out.glif</string>
     <key>hamza.c_shd</key>
     <string>hamza.c_shd.glif</string>
+    <key>hamzaAbove</key>
+    <string>hamzaA_bove.glif</string>
+    <key>hamzaAbove.c_fil</key>
+    <string>hamzaA_bove.c_fil.glif</string>
+    <key>hamzaAbove.c_out</key>
+    <string>hamzaA_bove.c_out.glif</string>
+    <key>hamzaAbove.c_shd</key>
+    <string>hamzaA_bove.c_shd.glif</string>
+    <key>hamzaBelow</key>
+    <string>hamzaB_elow.glif</string>
+    <key>hamzaBelow.c_fil</key>
+    <string>hamzaB_elow.c_fil.glif</string>
+    <key>hamzaBelow.c_out</key>
+    <string>hamzaB_elow.c_out.glif</string>
+    <key>hamzaBelow.c_shd</key>
+    <string>hamzaB_elow.c_shd.glif</string>
     <key>heh</key>
     <string>heh.glif</string>
     <key>heh.c_fil</key>
@@ -852,6 +1292,22 @@
     <string>heh.medi.c_out.glif</string>
     <key>heh.medi.c_shd</key>
     <string>heh.medi.c_shd.glif</string>
+    <key>hehHamza</key>
+    <string>hehH_amza.glif</string>
+    <key>hehHamza.c_fil</key>
+    <string>hehH_amza.c_fil.glif</string>
+    <key>hehHamza.c_out</key>
+    <string>hehH_amza.c_out.glif</string>
+    <key>hehHamza.c_shd</key>
+    <string>hehH_amza.c_shd.glif</string>
+    <key>hehHamza.fina</key>
+    <string>hehH_amza.fina.glif</string>
+    <key>hehHamza.fina.c_fil</key>
+    <string>hehH_amza.fina.c_fil.glif</string>
+    <key>hehHamza.fina.c_out</key>
+    <string>hehH_amza.fina.c_out.glif</string>
+    <key>hehHamza.fina.c_shd</key>
+    <string>hehH_amza.fina.c_shd.glif</string>
     <key>hyphen</key>
     <string>hyphen.glif</string>
     <key>hyphen.c_fil</key>
@@ -868,6 +1324,38 @@
     <string>i.c_out.glif</string>
     <key>i.c_shd</key>
     <string>i.c_shd.glif</string>
+    <key>iacute</key>
+    <string>iacute.glif</string>
+    <key>iacute.c_fil</key>
+    <string>iacute.c_fil.glif</string>
+    <key>iacute.c_out</key>
+    <string>iacute.c_out.glif</string>
+    <key>iacute.c_shd</key>
+    <string>iacute.c_shd.glif</string>
+    <key>icircumflex</key>
+    <string>icircumflex.glif</string>
+    <key>icircumflex.c_fil</key>
+    <string>icircumflex.c_fil.glif</string>
+    <key>icircumflex.c_out</key>
+    <string>icircumflex.c_out.glif</string>
+    <key>icircumflex.c_shd</key>
+    <string>icircumflex.c_shd.glif</string>
+    <key>idiaeresis</key>
+    <string>idiaeresis.glif</string>
+    <key>idiaeresis.c_fil</key>
+    <string>idiaeresis.c_fil.glif</string>
+    <key>idiaeresis.c_out</key>
+    <string>idiaeresis.c_out.glif</string>
+    <key>idiaeresis.c_shd</key>
+    <string>idiaeresis.c_shd.glif</string>
+    <key>igrave</key>
+    <string>igrave.glif</string>
+    <key>igrave.c_fil</key>
+    <string>igrave.c_fil.glif</string>
+    <key>igrave.c_out</key>
+    <string>igrave.c_out.glif</string>
+    <key>igrave.c_shd</key>
+    <string>igrave.c_shd.glif</string>
     <key>j</key>
     <string>j.glif</string>
     <key>j.c_fil</key>
@@ -924,6 +1412,22 @@
     <string>jeh.fina.c_out.glif</string>
     <key>jeh.fina.c_shd</key>
     <string>jeh.fina.c_shd.glif</string>
+    <key>jeh.fina.ss01</key>
+    <string>jeh.fina.ss01.glif</string>
+    <key>jeh.fina.ss01.c_fil</key>
+    <string>jeh.fina.ss01.c_fil.glif</string>
+    <key>jeh.fina.ss01.c_out</key>
+    <string>jeh.fina.ss01.c_out.glif</string>
+    <key>jeh.fina.ss01.c_shd</key>
+    <string>jeh.fina.ss01.c_shd.glif</string>
+    <key>jeh.ss01</key>
+    <string>jeh.ss01.glif</string>
+    <key>jeh.ss01.c_fil</key>
+    <string>jeh.ss01.c_fil.glif</string>
+    <key>jeh.ss01.c_out</key>
+    <string>jeh.ss01.c_out.glif</string>
+    <key>jeh.ss01.c_shd</key>
+    <string>jeh.ss01.c_shd.glif</string>
     <key>k</key>
     <string>k.glif</string>
     <key>k.c_fil</key>
@@ -1076,6 +1580,38 @@
     <string>lam_alef.fina.c_out.glif</string>
     <key>lam_alef.fina.c_shd</key>
     <string>lam_alef.fina.c_shd.glif</string>
+    <key>lam_alefHamzaAbove</key>
+    <string>lam_alefH_amzaA_bove.glif</string>
+    <key>lam_alefHamzaAbove.c_fil</key>
+    <string>lam_alefH_amzaA_bove.c_fil.glif</string>
+    <key>lam_alefHamzaAbove.c_out</key>
+    <string>lam_alefH_amzaA_bove.c_out.glif</string>
+    <key>lam_alefHamzaAbove.c_shd</key>
+    <string>lam_alefH_amzaA_bove.c_shd.glif</string>
+    <key>lam_alefHamzaAbove.fina</key>
+    <string>lam_alefH_amzaA_bove.fina.glif</string>
+    <key>lam_alefHamzaAbove.fina.c_fil</key>
+    <string>lam_alefH_amzaA_bove.fina.c_fil.glif</string>
+    <key>lam_alefHamzaAbove.fina.c_out</key>
+    <string>lam_alefH_amzaA_bove.fina.c_out.glif</string>
+    <key>lam_alefHamzaAbove.fina.c_shd</key>
+    <string>lam_alefH_amzaA_bove.fina.c_shd.glif</string>
+    <key>lam_alefHamzaBelow</key>
+    <string>lam_alefH_amzaB_elow.glif</string>
+    <key>lam_alefHamzaBelow.c_fil</key>
+    <string>lam_alefH_amzaB_elow.c_fil.glif</string>
+    <key>lam_alefHamzaBelow.c_out</key>
+    <string>lam_alefH_amzaB_elow.c_out.glif</string>
+    <key>lam_alefHamzaBelow.c_shd</key>
+    <string>lam_alefH_amzaB_elow.c_shd.glif</string>
+    <key>lam_alefHamzaBelow.fina</key>
+    <string>lam_alefH_amzaB_elow.fina.glif</string>
+    <key>lam_alefHamzaBelow.fina.c_fil</key>
+    <string>lam_alefH_amzaB_elow.fina.c_fil.glif</string>
+    <key>lam_alefHamzaBelow.fina.c_out</key>
+    <string>lam_alefH_amzaB_elow.fina.c_out.glif</string>
+    <key>lam_alefHamzaBelow.fina.c_shd</key>
+    <string>lam_alefH_amzaB_elow.fina.c_shd.glif</string>
     <key>lam_alefMadda</key>
     <string>lam_alefM_adda.glif</string>
     <key>lam_alefMadda.c_fil</key>
@@ -1132,6 +1668,22 @@
     <string>meem.medi.c_out.glif</string>
     <key>meem.medi.c_shd</key>
     <string>meem.medi.c_shd.glif</string>
+    <key>minus</key>
+    <string>minus.glif</string>
+    <key>minus.c_fil</key>
+    <string>minus.c_fil.glif</string>
+    <key>minus.c_out</key>
+    <string>minus.c_out.glif</string>
+    <key>minus.c_shd</key>
+    <string>minus.c_shd.glif</string>
+    <key>multiply</key>
+    <string>multiply.glif</string>
+    <key>multiply.c_fil</key>
+    <string>multiply.c_fil.glif</string>
+    <key>multiply.c_out</key>
+    <string>multiply.c_out.glif</string>
+    <key>multiply.c_shd</key>
+    <string>multiply.c_shd.glif</string>
     <key>n</key>
     <string>n.glif</string>
     <key>n.c_fil</key>
@@ -1148,6 +1700,14 @@
     <string>nine.c_out.glif</string>
     <key>nine.c_shd</key>
     <string>nine.c_shd.glif</string>
+    <key>nine.tnum</key>
+    <string>nine.tnum.glif</string>
+    <key>nine.tnum.c_fil</key>
+    <string>nine.tnum.c_fil.glif</string>
+    <key>nine.tnum.c_out</key>
+    <string>nine.tnum.c_out.glif</string>
+    <key>nine.tnum.c_shd</key>
+    <string>nine.tnum.c_shd.glif</string>
     <key>ninePersian</key>
     <string>nineP_ersian.glif</string>
     <key>ninePersian.c_fil</key>
@@ -1156,6 +1716,14 @@
     <string>nineP_ersian.c_out.glif</string>
     <key>ninePersian.c_shd</key>
     <string>nineP_ersian.c_shd.glif</string>
+    <key>ninePersian.tnum</key>
+    <string>nineP_ersian.tnum.glif</string>
+    <key>ninePersian.tnum.c_fil</key>
+    <string>nineP_ersian.tnum.c_fil.glif</string>
+    <key>ninePersian.tnum.c_out</key>
+    <string>nineP_ersian.tnum.c_out.glif</string>
+    <key>ninePersian.tnum.c_shd</key>
+    <string>nineP_ersian.tnum.c_shd.glif</string>
     <key>noon</key>
     <string>noon.glif</string>
     <key>noon.c_fil</key>
@@ -1196,6 +1764,14 @@
     <string>noon.medi.c_out.glif</string>
     <key>noon.medi.c_shd</key>
     <string>noon.medi.c_shd.glif</string>
+    <key>ntilde</key>
+    <string>ntilde.glif</string>
+    <key>ntilde.c_fil</key>
+    <string>ntilde.c_fil.glif</string>
+    <key>ntilde.c_out</key>
+    <string>ntilde.c_out.glif</string>
+    <key>ntilde.c_shd</key>
+    <string>ntilde.c_shd.glif</string>
     <key>numbersign</key>
     <string>numbersign.glif</string>
     <key>numbersign.c_fil</key>
@@ -1212,6 +1788,38 @@
     <string>o.c_out.glif</string>
     <key>o.c_shd</key>
     <string>o.c_shd.glif</string>
+    <key>oacute</key>
+    <string>oacute.glif</string>
+    <key>oacute.c_fil</key>
+    <string>oacute.c_fil.glif</string>
+    <key>oacute.c_out</key>
+    <string>oacute.c_out.glif</string>
+    <key>oacute.c_shd</key>
+    <string>oacute.c_shd.glif</string>
+    <key>ocircumflex</key>
+    <string>ocircumflex.glif</string>
+    <key>ocircumflex.c_fil</key>
+    <string>ocircumflex.c_fil.glif</string>
+    <key>ocircumflex.c_out</key>
+    <string>ocircumflex.c_out.glif</string>
+    <key>ocircumflex.c_shd</key>
+    <string>ocircumflex.c_shd.glif</string>
+    <key>odiaeresis</key>
+    <string>odiaeresis.glif</string>
+    <key>odiaeresis.c_fil</key>
+    <string>odiaeresis.c_fil.glif</string>
+    <key>odiaeresis.c_out</key>
+    <string>odiaeresis.c_out.glif</string>
+    <key>odiaeresis.c_shd</key>
+    <string>odiaeresis.c_shd.glif</string>
+    <key>ograve</key>
+    <string>ograve.glif</string>
+    <key>ograve.c_fil</key>
+    <string>ograve.c_fil.glif</string>
+    <key>ograve.c_out</key>
+    <string>ograve.c_out.glif</string>
+    <key>ograve.c_shd</key>
+    <string>ograve.c_shd.glif</string>
     <key>one</key>
     <string>one.glif</string>
     <key>one.c_fil</key>
@@ -1220,6 +1828,14 @@
     <string>one.c_out.glif</string>
     <key>one.c_shd</key>
     <string>one.c_shd.glif</string>
+    <key>one.tnum</key>
+    <string>one.tnum.glif</string>
+    <key>one.tnum.c_fil</key>
+    <string>one.tnum.c_fil.glif</string>
+    <key>one.tnum.c_out</key>
+    <string>one.tnum.c_out.glif</string>
+    <key>one.tnum.c_shd</key>
+    <string>one.tnum.c_shd.glif</string>
     <key>onePersian</key>
     <string>oneP_ersian.glif</string>
     <key>onePersian.c_fil</key>
@@ -1228,6 +1844,22 @@
     <string>oneP_ersian.c_out.glif</string>
     <key>onePersian.c_shd</key>
     <string>oneP_ersian.c_shd.glif</string>
+    <key>onePersian.tnum</key>
+    <string>oneP_ersian.tnum.glif</string>
+    <key>onePersian.tnum.c_fil</key>
+    <string>oneP_ersian.tnum.c_fil.glif</string>
+    <key>onePersian.tnum.c_out</key>
+    <string>oneP_ersian.tnum.c_out.glif</string>
+    <key>onePersian.tnum.c_shd</key>
+    <string>oneP_ersian.tnum.c_shd.glif</string>
+    <key>otilde</key>
+    <string>otilde.glif</string>
+    <key>otilde.c_fil</key>
+    <string>otilde.c_fil.glif</string>
+    <key>otilde.c_out</key>
+    <string>otilde.c_out.glif</string>
+    <key>otilde.c_shd</key>
+    <string>otilde.c_shd.glif</string>
     <key>p</key>
     <string>p.glif</string>
     <key>p.c_fil</key>
@@ -1268,6 +1900,14 @@
     <string>peh.fina.c_out.glif</string>
     <key>peh.fina.c_shd</key>
     <string>peh.fina.c_shd.glif</string>
+    <key>peh.fina.ss01</key>
+    <string>peh.fina.ss01.glif</string>
+    <key>peh.fina.ss01.c_fil</key>
+    <string>peh.fina.ss01.c_fil.glif</string>
+    <key>peh.fina.ss01.c_out</key>
+    <string>peh.fina.ss01.c_out.glif</string>
+    <key>peh.fina.ss01.c_shd</key>
+    <string>peh.fina.ss01.c_shd.glif</string>
     <key>peh.init</key>
     <string>peh.init.glif</string>
     <key>peh.init.c_fil</key>
@@ -1284,6 +1924,22 @@
     <string>peh.init.calt.c_out.glif</string>
     <key>peh.init.calt.c_shd</key>
     <string>peh.init.calt.c_shd.glif</string>
+    <key>peh.init.calt.ss01</key>
+    <string>peh.init.calt.ss01.glif</string>
+    <key>peh.init.calt.ss01.c_fil</key>
+    <string>peh.init.calt.ss01.c_fil.glif</string>
+    <key>peh.init.calt.ss01.c_out</key>
+    <string>peh.init.calt.ss01.c_out.glif</string>
+    <key>peh.init.calt.ss01.c_shd</key>
+    <string>peh.init.calt.ss01.c_shd.glif</string>
+    <key>peh.init.ss01</key>
+    <string>peh.init.ss01.glif</string>
+    <key>peh.init.ss01.c_fil</key>
+    <string>peh.init.ss01.c_fil.glif</string>
+    <key>peh.init.ss01.c_out</key>
+    <string>peh.init.ss01.c_out.glif</string>
+    <key>peh.init.ss01.c_shd</key>
+    <string>peh.init.ss01.c_shd.glif</string>
     <key>peh.medi</key>
     <string>peh.medi.glif</string>
     <key>peh.medi.c_fil</key>
@@ -1292,6 +1948,22 @@
     <string>peh.medi.c_out.glif</string>
     <key>peh.medi.c_shd</key>
     <string>peh.medi.c_shd.glif</string>
+    <key>peh.medi.ss01</key>
+    <string>peh.medi.ss01.glif</string>
+    <key>peh.medi.ss01.c_fil</key>
+    <string>peh.medi.ss01.c_fil.glif</string>
+    <key>peh.medi.ss01.c_out</key>
+    <string>peh.medi.ss01.c_out.glif</string>
+    <key>peh.medi.ss01.c_shd</key>
+    <string>peh.medi.ss01.c_shd.glif</string>
+    <key>peh.ss01</key>
+    <string>peh.ss01.glif</string>
+    <key>peh.ss01.c_fil</key>
+    <string>peh.ss01.c_fil.glif</string>
+    <key>peh.ss01.c_out</key>
+    <string>peh.ss01.c_out.glif</string>
+    <key>peh.ss01.c_shd</key>
+    <string>peh.ss01.c_shd.glif</string>
     <key>percent</key>
     <string>percent.glif</string>
     <key>percent.c_fil</key>
@@ -1348,6 +2020,14 @@
     <string>qaf.fina.c_out.glif</string>
     <key>qaf.fina.c_shd</key>
     <string>qaf.fina.c_shd.glif</string>
+    <key>qaf.fina.ss01</key>
+    <string>qaf.fina.ss01.glif</string>
+    <key>qaf.fina.ss01.c_fil</key>
+    <string>qaf.fina.ss01.c_fil.glif</string>
+    <key>qaf.fina.ss01.c_out</key>
+    <string>qaf.fina.ss01.c_out.glif</string>
+    <key>qaf.fina.ss01.c_shd</key>
+    <string>qaf.fina.ss01.c_shd.glif</string>
     <key>qaf.init</key>
     <string>qaf.init.glif</string>
     <key>qaf.init.c_fil</key>
@@ -1356,6 +2036,14 @@
     <string>qaf.init.c_out.glif</string>
     <key>qaf.init.c_shd</key>
     <string>qaf.init.c_shd.glif</string>
+    <key>qaf.init.ss01</key>
+    <string>qaf.init.ss01.glif</string>
+    <key>qaf.init.ss01.c_fil</key>
+    <string>qaf.init.ss01.c_fil.glif</string>
+    <key>qaf.init.ss01.c_out</key>
+    <string>qaf.init.ss01.c_out.glif</string>
+    <key>qaf.init.ss01.c_shd</key>
+    <string>qaf.init.ss01.c_shd.glif</string>
     <key>qaf.medi</key>
     <string>qaf.medi.glif</string>
     <key>qaf.medi.c_fil</key>
@@ -1364,6 +2052,22 @@
     <string>qaf.medi.c_out.glif</string>
     <key>qaf.medi.c_shd</key>
     <string>qaf.medi.c_shd.glif</string>
+    <key>qaf.medi.ss01</key>
+    <string>qaf.medi.ss01.glif</string>
+    <key>qaf.medi.ss01.c_fil</key>
+    <string>qaf.medi.ss01.c_fil.glif</string>
+    <key>qaf.medi.ss01.c_out</key>
+    <string>qaf.medi.ss01.c_out.glif</string>
+    <key>qaf.medi.ss01.c_shd</key>
+    <string>qaf.medi.ss01.c_shd.glif</string>
+    <key>qaf.ss01</key>
+    <string>qaf.ss01.glif</string>
+    <key>qaf.ss01.c_fil</key>
+    <string>qaf.ss01.c_fil.glif</string>
+    <key>qaf.ss01.c_out</key>
+    <string>qaf.ss01.c_out.glif</string>
+    <key>qaf.ss01.c_shd</key>
+    <string>qaf.ss01.c_shd.glif</string>
     <key>question</key>
     <string>question.glif</string>
     <key>question.c_fil</key>
@@ -1380,6 +2084,38 @@
     <string>quotedbl.c_out.glif</string>
     <key>quotedbl.c_shd</key>
     <string>quotedbl.c_shd.glif</string>
+    <key>quotedblleft</key>
+    <string>quotedblleft.glif</string>
+    <key>quotedblleft.c_fil</key>
+    <string>quotedblleft.c_fil.glif</string>
+    <key>quotedblleft.c_out</key>
+    <string>quotedblleft.c_out.glif</string>
+    <key>quotedblleft.c_shd</key>
+    <string>quotedblleft.c_shd.glif</string>
+    <key>quotedblright</key>
+    <string>quotedblright.glif</string>
+    <key>quotedblright.c_fil</key>
+    <string>quotedblright.c_fil.glif</string>
+    <key>quotedblright.c_out</key>
+    <string>quotedblright.c_out.glif</string>
+    <key>quotedblright.c_shd</key>
+    <string>quotedblright.c_shd.glif</string>
+    <key>quoteleft</key>
+    <string>quoteleft.glif</string>
+    <key>quoteleft.c_fil</key>
+    <string>quoteleft.c_fil.glif</string>
+    <key>quoteleft.c_out</key>
+    <string>quoteleft.c_out.glif</string>
+    <key>quoteleft.c_shd</key>
+    <string>quoteleft.c_shd.glif</string>
+    <key>quoteright</key>
+    <string>quoteright.glif</string>
+    <key>quoteright.c_fil</key>
+    <string>quoteright.c_fil.glif</string>
+    <key>quoteright.c_out</key>
+    <string>quoteright.c_out.glif</string>
+    <key>quoteright.c_shd</key>
+    <string>quoteright.c_shd.glif</string>
     <key>quotesingle</key>
     <string>quotesingle.glif</string>
     <key>quotesingle.c_fil</key>
@@ -1500,6 +2236,14 @@
     <string>seven.c_out.glif</string>
     <key>seven.c_shd</key>
     <string>seven.c_shd.glif</string>
+    <key>seven.tnum</key>
+    <string>seven.tnum.glif</string>
+    <key>seven.tnum.c_fil</key>
+    <string>seven.tnum.c_fil.glif</string>
+    <key>seven.tnum.c_out</key>
+    <string>seven.tnum.c_out.glif</string>
+    <key>seven.tnum.c_shd</key>
+    <string>seven.tnum.c_shd.glif</string>
     <key>sevenPersian</key>
     <string>sevenP_ersian.glif</string>
     <key>sevenPersian.c_fil</key>
@@ -1508,6 +2252,14 @@
     <string>sevenP_ersian.c_out.glif</string>
     <key>sevenPersian.c_shd</key>
     <string>sevenP_ersian.c_shd.glif</string>
+    <key>sevenPersian.tnum</key>
+    <string>sevenP_ersian.tnum.glif</string>
+    <key>sevenPersian.tnum.c_fil</key>
+    <string>sevenP_ersian.tnum.c_fil.glif</string>
+    <key>sevenPersian.tnum.c_out</key>
+    <string>sevenP_ersian.tnum.c_out.glif</string>
+    <key>sevenPersian.tnum.c_shd</key>
+    <string>sevenP_ersian.tnum.c_shd.glif</string>
     <key>shadda</key>
     <string>shadda.glif</string>
     <key>shadda.c_fil</key>
@@ -1532,6 +2284,14 @@
     <string>sheen.fina.c_out.glif</string>
     <key>sheen.fina.c_shd</key>
     <string>sheen.fina.c_shd.glif</string>
+    <key>sheen.fina.ss01</key>
+    <string>sheen.fina.ss01.glif</string>
+    <key>sheen.fina.ss01.c_fil</key>
+    <string>sheen.fina.ss01.c_fil.glif</string>
+    <key>sheen.fina.ss01.c_out</key>
+    <string>sheen.fina.ss01.c_out.glif</string>
+    <key>sheen.fina.ss01.c_shd</key>
+    <string>sheen.fina.ss01.c_shd.glif</string>
     <key>sheen.init</key>
     <string>sheen.init.glif</string>
     <key>sheen.init.c_fil</key>
@@ -1540,6 +2300,14 @@
     <string>sheen.init.c_out.glif</string>
     <key>sheen.init.c_shd</key>
     <string>sheen.init.c_shd.glif</string>
+    <key>sheen.init.ss01</key>
+    <string>sheen.init.ss01.glif</string>
+    <key>sheen.init.ss01.c_fil</key>
+    <string>sheen.init.ss01.c_fil.glif</string>
+    <key>sheen.init.ss01.c_out</key>
+    <string>sheen.init.ss01.c_out.glif</string>
+    <key>sheen.init.ss01.c_shd</key>
+    <string>sheen.init.ss01.c_shd.glif</string>
     <key>sheen.medi</key>
     <string>sheen.medi.glif</string>
     <key>sheen.medi.c_fil</key>
@@ -1548,6 +2316,22 @@
     <string>sheen.medi.c_out.glif</string>
     <key>sheen.medi.c_shd</key>
     <string>sheen.medi.c_shd.glif</string>
+    <key>sheen.medi.ss01</key>
+    <string>sheen.medi.ss01.glif</string>
+    <key>sheen.medi.ss01.c_fil</key>
+    <string>sheen.medi.ss01.c_fil.glif</string>
+    <key>sheen.medi.ss01.c_out</key>
+    <string>sheen.medi.ss01.c_out.glif</string>
+    <key>sheen.medi.ss01.c_shd</key>
+    <string>sheen.medi.ss01.c_shd.glif</string>
+    <key>sheen.ss01</key>
+    <string>sheen.ss01.glif</string>
+    <key>sheen.ss01.c_fil</key>
+    <string>sheen.ss01.c_fil.glif</string>
+    <key>sheen.ss01.c_out</key>
+    <string>sheen.ss01.c_out.glif</string>
+    <key>sheen.ss01.c_shd</key>
+    <string>sheen.ss01.c_shd.glif</string>
     <key>six</key>
     <string>six.glif</string>
     <key>six.c_fil</key>
@@ -1556,6 +2340,14 @@
     <string>six.c_out.glif</string>
     <key>six.c_shd</key>
     <string>six.c_shd.glif</string>
+    <key>six.tnum</key>
+    <string>six.tnum.glif</string>
+    <key>six.tnum.c_fil</key>
+    <string>six.tnum.c_fil.glif</string>
+    <key>six.tnum.c_out</key>
+    <string>six.tnum.c_out.glif</string>
+    <key>six.tnum.c_shd</key>
+    <string>six.tnum.c_shd.glif</string>
     <key>sixPersian</key>
     <string>sixP_ersian.glif</string>
     <key>sixPersian.c_fil</key>
@@ -1564,6 +2356,14 @@
     <string>sixP_ersian.c_out.glif</string>
     <key>sixPersian.c_shd</key>
     <string>sixP_ersian.c_shd.glif</string>
+    <key>sixPersian.tnum</key>
+    <string>sixP_ersian.tnum.glif</string>
+    <key>sixPersian.tnum.c_fil</key>
+    <string>sixP_ersian.tnum.c_fil.glif</string>
+    <key>sixPersian.tnum.c_out</key>
+    <string>sixP_ersian.tnum.c_out.glif</string>
+    <key>sixPersian.tnum.c_shd</key>
+    <string>sixP_ersian.tnum.c_shd.glif</string>
     <key>slash</key>
     <string>slash.glif</string>
     <key>slash.c_fil</key>
@@ -1638,6 +2438,14 @@
     <string>tcheh.fina.c_out.glif</string>
     <key>tcheh.fina.c_shd</key>
     <string>tcheh.fina.c_shd.glif</string>
+    <key>tcheh.fina.ss01</key>
+    <string>tcheh.fina.ss01.glif</string>
+    <key>tcheh.fina.ss01.c_fil</key>
+    <string>tcheh.fina.ss01.c_fil.glif</string>
+    <key>tcheh.fina.ss01.c_out</key>
+    <string>tcheh.fina.ss01.c_out.glif</string>
+    <key>tcheh.fina.ss01.c_shd</key>
+    <string>tcheh.fina.ss01.c_shd.glif</string>
     <key>tcheh.init</key>
     <string>tcheh.init.glif</string>
     <key>tcheh.init.c_fil</key>
@@ -1646,6 +2454,14 @@
     <string>tcheh.init.c_out.glif</string>
     <key>tcheh.init.c_shd</key>
     <string>tcheh.init.c_shd.glif</string>
+    <key>tcheh.init.ss01</key>
+    <string>tcheh.init.ss01.glif</string>
+    <key>tcheh.init.ss01.c_fil</key>
+    <string>tcheh.init.ss01.c_fil.glif</string>
+    <key>tcheh.init.ss01.c_out</key>
+    <string>tcheh.init.ss01.c_out.glif</string>
+    <key>tcheh.init.ss01.c_shd</key>
+    <string>tcheh.init.ss01.c_shd.glif</string>
     <key>tcheh.medi</key>
     <string>tcheh.medi.glif</string>
     <key>tcheh.medi.c_fil</key>
@@ -1654,6 +2470,22 @@
     <string>tcheh.medi.c_out.glif</string>
     <key>tcheh.medi.c_shd</key>
     <string>tcheh.medi.c_shd.glif</string>
+    <key>tcheh.medi.ss01</key>
+    <string>tcheh.medi.ss01.glif</string>
+    <key>tcheh.medi.ss01.c_fil</key>
+    <string>tcheh.medi.ss01.c_fil.glif</string>
+    <key>tcheh.medi.ss01.c_out</key>
+    <string>tcheh.medi.ss01.c_out.glif</string>
+    <key>tcheh.medi.ss01.c_shd</key>
+    <string>tcheh.medi.ss01.c_shd.glif</string>
+    <key>tcheh.ss01</key>
+    <string>tcheh.ss01.glif</string>
+    <key>tcheh.ss01.c_fil</key>
+    <string>tcheh.ss01.c_fil.glif</string>
+    <key>tcheh.ss01.c_out</key>
+    <string>tcheh.ss01.c_out.glif</string>
+    <key>tcheh.ss01.c_shd</key>
+    <string>tcheh.ss01.c_shd.glif</string>
     <key>teh</key>
     <string>teh.glif</string>
     <key>teh.c_fil</key>
@@ -1670,6 +2502,14 @@
     <string>teh.fina.c_out.glif</string>
     <key>teh.fina.c_shd</key>
     <string>teh.fina.c_shd.glif</string>
+    <key>teh.fina.ss01</key>
+    <string>teh.fina.ss01.glif</string>
+    <key>teh.fina.ss01.c_fil</key>
+    <string>teh.fina.ss01.c_fil.glif</string>
+    <key>teh.fina.ss01.c_out</key>
+    <string>teh.fina.ss01.c_out.glif</string>
+    <key>teh.fina.ss01.c_shd</key>
+    <string>teh.fina.ss01.c_shd.glif</string>
     <key>teh.init</key>
     <string>teh.init.glif</string>
     <key>teh.init.c_fil</key>
@@ -1686,6 +2526,22 @@
     <string>teh.init.calt.c_out.glif</string>
     <key>teh.init.calt.c_shd</key>
     <string>teh.init.calt.c_shd.glif</string>
+    <key>teh.init.calt.ss01</key>
+    <string>teh.init.calt.ss01.glif</string>
+    <key>teh.init.calt.ss01.c_fil</key>
+    <string>teh.init.calt.ss01.c_fil.glif</string>
+    <key>teh.init.calt.ss01.c_out</key>
+    <string>teh.init.calt.ss01.c_out.glif</string>
+    <key>teh.init.calt.ss01.c_shd</key>
+    <string>teh.init.calt.ss01.c_shd.glif</string>
+    <key>teh.init.ss01</key>
+    <string>teh.init.ss01.glif</string>
+    <key>teh.init.ss01.c_fil</key>
+    <string>teh.init.ss01.c_fil.glif</string>
+    <key>teh.init.ss01.c_out</key>
+    <string>teh.init.ss01.c_out.glif</string>
+    <key>teh.init.ss01.c_shd</key>
+    <string>teh.init.ss01.c_shd.glif</string>
     <key>teh.medi</key>
     <string>teh.medi.glif</string>
     <key>teh.medi.c_fil</key>
@@ -1694,6 +2550,22 @@
     <string>teh.medi.c_out.glif</string>
     <key>teh.medi.c_shd</key>
     <string>teh.medi.c_shd.glif</string>
+    <key>teh.medi.ss01</key>
+    <string>teh.medi.ss01.glif</string>
+    <key>teh.medi.ss01.c_fil</key>
+    <string>teh.medi.ss01.c_fil.glif</string>
+    <key>teh.medi.ss01.c_out</key>
+    <string>teh.medi.ss01.c_out.glif</string>
+    <key>teh.medi.ss01.c_shd</key>
+    <string>teh.medi.ss01.c_shd.glif</string>
+    <key>teh.ss01</key>
+    <string>teh.ss01.glif</string>
+    <key>teh.ss01.c_fil</key>
+    <string>teh.ss01.c_fil.glif</string>
+    <key>teh.ss01.c_out</key>
+    <string>teh.ss01.c_out.glif</string>
+    <key>teh.ss01.c_shd</key>
+    <string>teh.ss01.c_shd.glif</string>
     <key>tehMarbuta</key>
     <string>tehM_arbuta.glif</string>
     <key>tehMarbuta.c_fil</key>
@@ -1710,6 +2582,22 @@
     <string>tehM_arbuta.fina.c_out.glif</string>
     <key>tehMarbuta.fina.c_shd</key>
     <string>tehM_arbuta.fina.c_shd.glif</string>
+    <key>tehMarbuta.fina.ss01</key>
+    <string>tehM_arbuta.fina.ss01.glif</string>
+    <key>tehMarbuta.fina.ss01.c_fil</key>
+    <string>tehM_arbuta.fina.ss01.c_fil.glif</string>
+    <key>tehMarbuta.fina.ss01.c_out</key>
+    <string>tehM_arbuta.fina.ss01.c_out.glif</string>
+    <key>tehMarbuta.fina.ss01.c_shd</key>
+    <string>tehM_arbuta.fina.ss01.c_shd.glif</string>
+    <key>tehMarbuta.ss01</key>
+    <string>tehM_arbuta.ss01.glif</string>
+    <key>tehMarbuta.ss01.c_fil</key>
+    <string>tehM_arbuta.ss01.c_fil.glif</string>
+    <key>tehMarbuta.ss01.c_out</key>
+    <string>tehM_arbuta.ss01.c_out.glif</string>
+    <key>tehMarbuta.ss01.c_shd</key>
+    <string>tehM_arbuta.ss01.c_shd.glif</string>
     <key>thal</key>
     <string>thal.glif</string>
     <key>thal.c_fil</key>
@@ -1742,6 +2630,14 @@
     <string>theh.fina.c_out.glif</string>
     <key>theh.fina.c_shd</key>
     <string>theh.fina.c_shd.glif</string>
+    <key>theh.fina.ss01</key>
+    <string>theh.fina.ss01.glif</string>
+    <key>theh.fina.ss01.c_fil</key>
+    <string>theh.fina.ss01.c_fil.glif</string>
+    <key>theh.fina.ss01.c_out</key>
+    <string>theh.fina.ss01.c_out.glif</string>
+    <key>theh.fina.ss01.c_shd</key>
+    <string>theh.fina.ss01.c_shd.glif</string>
     <key>theh.init</key>
     <string>theh.init.glif</string>
     <key>theh.init.c_fil</key>
@@ -1750,6 +2646,14 @@
     <string>theh.init.c_out.glif</string>
     <key>theh.init.c_shd</key>
     <string>theh.init.c_shd.glif</string>
+    <key>theh.init.ss01</key>
+    <string>theh.init.ss01.glif</string>
+    <key>theh.init.ss01.c_fil</key>
+    <string>theh.init.ss01.c_fil.glif</string>
+    <key>theh.init.ss01.c_out</key>
+    <string>theh.init.ss01.c_out.glif</string>
+    <key>theh.init.ss01.c_shd</key>
+    <string>theh.init.ss01.c_shd.glif</string>
     <key>theh.medi</key>
     <string>theh.medi.glif</string>
     <key>theh.medi.c_fil</key>
@@ -1758,6 +2662,22 @@
     <string>theh.medi.c_out.glif</string>
     <key>theh.medi.c_shd</key>
     <string>theh.medi.c_shd.glif</string>
+    <key>theh.medi.ss01</key>
+    <string>theh.medi.ss01.glif</string>
+    <key>theh.medi.ss01.c_fil</key>
+    <string>theh.medi.ss01.c_fil.glif</string>
+    <key>theh.medi.ss01.c_out</key>
+    <string>theh.medi.ss01.c_out.glif</string>
+    <key>theh.medi.ss01.c_shd</key>
+    <string>theh.medi.ss01.c_shd.glif</string>
+    <key>theh.ss01</key>
+    <string>theh.ss01.glif</string>
+    <key>theh.ss01.c_fil</key>
+    <string>theh.ss01.c_fil.glif</string>
+    <key>theh.ss01.c_out</key>
+    <string>theh.ss01.c_out.glif</string>
+    <key>theh.ss01.c_shd</key>
+    <string>theh.ss01.c_shd.glif</string>
     <key>three</key>
     <string>three.glif</string>
     <key>three.c_fil</key>
@@ -1766,6 +2686,14 @@
     <string>three.c_out.glif</string>
     <key>three.c_shd</key>
     <string>three.c_shd.glif</string>
+    <key>three.tnum</key>
+    <string>three.tnum.glif</string>
+    <key>three.tnum.c_fil</key>
+    <string>three.tnum.c_fil.glif</string>
+    <key>three.tnum.c_out</key>
+    <string>three.tnum.c_out.glif</string>
+    <key>three.tnum.c_shd</key>
+    <string>three.tnum.c_shd.glif</string>
     <key>threePersian</key>
     <string>threeP_ersian.glif</string>
     <key>threePersian.c_fil</key>
@@ -1774,6 +2702,14 @@
     <string>threeP_ersian.c_out.glif</string>
     <key>threePersian.c_shd</key>
     <string>threeP_ersian.c_shd.glif</string>
+    <key>threePersian.tnum</key>
+    <string>threeP_ersian.tnum.glif</string>
+    <key>threePersian.tnum.c_fil</key>
+    <string>threeP_ersian.tnum.c_fil.glif</string>
+    <key>threePersian.tnum.c_out</key>
+    <string>threeP_ersian.tnum.c_out.glif</string>
+    <key>threePersian.tnum.c_shd</key>
+    <string>threeP_ersian.tnum.c_shd.glif</string>
     <key>two</key>
     <string>two.glif</string>
     <key>two.c_fil</key>
@@ -1782,6 +2718,14 @@
     <string>two.c_out.glif</string>
     <key>two.c_shd</key>
     <string>two.c_shd.glif</string>
+    <key>two.tnum</key>
+    <string>two.tnum.glif</string>
+    <key>two.tnum.c_fil</key>
+    <string>two.tnum.c_fil.glif</string>
+    <key>two.tnum.c_out</key>
+    <string>two.tnum.c_out.glif</string>
+    <key>two.tnum.c_shd</key>
+    <string>two.tnum.c_shd.glif</string>
     <key>twoPersian</key>
     <string>twoP_ersian.glif</string>
     <key>twoPersian.c_fil</key>
@@ -1790,6 +2734,14 @@
     <string>twoP_ersian.c_out.glif</string>
     <key>twoPersian.c_shd</key>
     <string>twoP_ersian.c_shd.glif</string>
+    <key>twoPersian.tnum</key>
+    <string>twoP_ersian.tnum.glif</string>
+    <key>twoPersian.tnum.c_fil</key>
+    <string>twoP_ersian.tnum.c_fil.glif</string>
+    <key>twoPersian.tnum.c_out</key>
+    <string>twoP_ersian.tnum.c_out.glif</string>
+    <key>twoPersian.tnum.c_shd</key>
+    <string>twoP_ersian.tnum.c_shd.glif</string>
     <key>u</key>
     <string>u.glif</string>
     <key>u.c_fil</key>
@@ -1798,6 +2750,46 @@
     <string>u.c_out.glif</string>
     <key>u.c_shd</key>
     <string>u.c_shd.glif</string>
+    <key>uacute</key>
+    <string>uacute.glif</string>
+    <key>uacute.c_fil</key>
+    <string>uacute.c_fil.glif</string>
+    <key>uacute.c_out</key>
+    <string>uacute.c_out.glif</string>
+    <key>uacute.c_shd</key>
+    <string>uacute.c_shd.glif</string>
+    <key>ucircumflex</key>
+    <string>ucircumflex.glif</string>
+    <key>ucircumflex.c_fil</key>
+    <string>ucircumflex.c_fil.glif</string>
+    <key>ucircumflex.c_out</key>
+    <string>ucircumflex.c_out.glif</string>
+    <key>ucircumflex.c_shd</key>
+    <string>ucircumflex.c_shd.glif</string>
+    <key>udiaeresis</key>
+    <string>udiaeresis.glif</string>
+    <key>udiaeresis.c_fil</key>
+    <string>udiaeresis.c_fil.glif</string>
+    <key>udiaeresis.c_out</key>
+    <string>udiaeresis.c_out.glif</string>
+    <key>udiaeresis.c_shd</key>
+    <string>udiaeresis.c_shd.glif</string>
+    <key>ugrave</key>
+    <string>ugrave.glif</string>
+    <key>ugrave.c_fil</key>
+    <string>ugrave.c_fil.glif</string>
+    <key>ugrave.c_out</key>
+    <string>ugrave.c_out.glif</string>
+    <key>ugrave.c_shd</key>
+    <string>ugrave.c_shd.glif</string>
+    <key>underscore</key>
+    <string>underscore.glif</string>
+    <key>underscore.c_fil</key>
+    <string>underscore.c_fil.glif</string>
+    <key>underscore.c_out</key>
+    <string>underscore.c_out.glif</string>
+    <key>underscore.c_shd</key>
+    <string>underscore.c_shd.glif</string>
     <key>uni200C</key>
     <string>uni200C_.glif</string>
     <key>uni200D</key>
@@ -1866,6 +2858,22 @@
     <string>y.c_out.glif</string>
     <key>y.c_shd</key>
     <string>y.c_shd.glif</string>
+    <key>yacute</key>
+    <string>yacute.glif</string>
+    <key>yacute.c_fil</key>
+    <string>yacute.c_fil.glif</string>
+    <key>yacute.c_out</key>
+    <string>yacute.c_out.glif</string>
+    <key>yacute.c_shd</key>
+    <string>yacute.c_shd.glif</string>
+    <key>ydiaeresis</key>
+    <string>ydiaeresis.glif</string>
+    <key>ydiaeresis.c_fil</key>
+    <string>ydiaeresis.c_fil.glif</string>
+    <key>ydiaeresis.c_out</key>
+    <string>ydiaeresis.c_out.glif</string>
+    <key>ydiaeresis.c_shd</key>
+    <string>ydiaeresis.c_shd.glif</string>
     <key>yehHamza</key>
     <string>yehH_amza.glif</string>
     <key>yehHamza.c_fil</key>
@@ -1962,6 +2970,14 @@
     <string>zero.c_out.glif</string>
     <key>zero.c_shd</key>
     <string>zero.c_shd.glif</string>
+    <key>zero.tnum</key>
+    <string>zero.tnum.glif</string>
+    <key>zero.tnum.c_fil</key>
+    <string>zero.tnum.c_fil.glif</string>
+    <key>zero.tnum.c_out</key>
+    <string>zero.tnum.c_out.glif</string>
+    <key>zero.tnum.c_shd</key>
+    <string>zero.tnum.c_shd.glif</string>
     <key>zeroPersian</key>
     <string>zeroP_ersian.glif</string>
     <key>zeroPersian.c_fil</key>
@@ -1970,5 +2986,13 @@
     <string>zeroP_ersian.c_out.glif</string>
     <key>zeroPersian.c_shd</key>
     <string>zeroP_ersian.c_shd.glif</string>
+    <key>zeroPersian.tnum</key>
+    <string>zeroP_ersian.tnum.glif</string>
+    <key>zeroPersian.tnum.c_fil</key>
+    <string>zeroP_ersian.tnum.c_fil.glif</string>
+    <key>zeroPersian.tnum.c_out</key>
+    <string>zeroP_ersian.tnum.c_out.glif</string>
+    <key>zeroPersian.tnum.c_shd</key>
+    <string>zeroP_ersian.tnum.c_shd.glif</string>
   </dict>
 </plist>

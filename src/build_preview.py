@@ -52,7 +52,7 @@ def _build_html(
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pofak Open-Source Typeface v1.2 — Farsi + English + Numbers</title>
+<title>Pofak Open-Source Typeface v1.5 — Farsi + English + Numbers</title>
 <style>
   @font-face {{
     font-family: 'Pofak';
@@ -210,7 +210,7 @@ def _build_html(
     font-size: var(--size);
     line-height: 1.46;
     text-align: center;
-    font-feature-settings: "kern" 1, "calt" 1;
+    font-feature-settings: "kern" 1, "calt" 1, "ss01" var(--ss01, 0), "tnum" var(--tnum, 0);
   }}
 
   .stacked-text .layer {{
@@ -319,6 +319,7 @@ def _build_html(
     <button class="chip-btn active" data-text="عشق، آرامش و خوشحالی!&#10;چراغِ صبح و شب">عشق، آرامش و صبح</button>
     <button class="chip-btn" data-text="«تایپوگرافی» و «گرافیک»!&#10;POFAK 2026">گیومه + انگلیسی</button>
     <button class="chip-btn" data-text="ســلام، تــهران و پــفکِ مَحَبَّت!">کشیده + اعراب</button>
+    <button class="chip-btn" data-text="چشمک، شیرینی، خانهٔ ما، ۱۲٫۵٪">نقطه و همزه</button>
     <button class="chip-btn" data-text="«تئو» گفت: ببین، شیرینی و پشتیبانی!">چیدمان نقطه‌ها (calt)</button>
     <button class="chip-btn" data-text="POFAK DISPLAY 2026!&#10;open source">English + 2026</button>
     <button class="chip-btn" data-text="۰۱۲۳۴۵۶۷۸۹ ٪&#10;0123456789 %">اعداد فارسی و انگلیسی</button>
@@ -349,6 +350,8 @@ def _build_html(
     <button class="chip-btn active" id="btnFill">Fill</button>
     <button class="chip-btn active" id="btnOutline">Outline</button>
     <button class="chip-btn active" id="btnShadow">3D Shadow</button>
+    <button class="chip-btn" aria-pressed="false" data-feature="ss01">Separate dots</button>
+    <button class="chip-btn" aria-pressed="false" data-feature="tnum">Tabular digits</button>
     <button class="chip-btn" id="btnBold">Bold Cut</button>
     <button class="chip-btn" id="btnThemeClassic">Yellow + Red</button>
     <button class="chip-btn" id="btnThemeRiso">Riso Cream</button>
@@ -357,7 +360,7 @@ def _build_html(
 
   <div class="specimen-grid">
     <div class="solid-specimen">
-      <div class="label">Pofak Black (Headline) vs Pofak Bold (Readable Body Companion)</div>
+      <div class="label">Pofak Regular (Headline) vs Pofak Bold (Readable Body Companion)</div>
       <div class="solid-line" dir="rtl">پفک بلک: «طراحی پوستر، تیتر و هویت بصری» ۱۴۰۵ · ۰۱۲۳۴۵۶۷۸۹</div>
       <div class="solid-line bold-cut" dir="rtl">پفک بولد: «طراحی پوستر، تیتر و هویت بصری» ۱۴۰۵ · آ ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی لا</div>
     </div>
@@ -369,7 +372,7 @@ def _build_html(
   </div>
 
   <div class="alphabet-note">
-    247 Glyphs · 4 Fonts (Black, Bold Text, Outline, 3D Shadow) · calt + rlig + Kashida + Persian Diacritics · SIL OFL 1.1
+    377 Glyphs · 6 Fonts · calt + rlig + Kashida + Persian Diacritics · SIL OFL 1.1
   </div>
 </div>
 
@@ -439,6 +442,14 @@ def _build_html(
   bindToggle('btnFill', 'hide-fill');
   bindToggle('btnOutline', 'hide-outline');
   bindToggle('btnShadow', 'hide-shadow');
+
+  document.querySelectorAll('[data-feature]').forEach((btn) => {{
+    btn.addEventListener('click', () => {{
+      const enabled = btn.classList.toggle('active');
+      btn.setAttribute('aria-pressed', String(enabled));
+      liveStack.style.setProperty('--' + btn.dataset.feature, enabled ? '1' : '0');
+    }});
+  }});
 
   const btnBold = document.getElementById('btnBold');
   btnBold.addEventListener('click', () => {{

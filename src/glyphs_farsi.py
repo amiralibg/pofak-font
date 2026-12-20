@@ -14,10 +14,8 @@ from components import (
     boat_isol_body,
     deep_bowl_fina_body,
     deep_bowl_isol_body,
-    dot_double,
+    DotStyle,
     dot_single,
-    dot_triple_above,
-    dot_triple_below,
     hah_fina_body,
     hah_init_body,
     hah_isol_body,
@@ -118,8 +116,8 @@ def build_alef_family() -> List[GlyphDef]:
         _g("alefMadda.fina", adv_f, union([short_fina, mark_madda(130, 742)])),
         _g("alefHamzaAbove", 268, union([short_isol, mark_hamza(132, 755, 0.85)]), 0x0623),
         _g("alefHamzaAbove.fina", adv_f, union([short_fina, mark_hamza(130, 755, 0.85)])),
-        _g("alefHamzaBelow", 264, union([isol_path, mark_hamza(132, -118, 0.85)]), 0x0625),
-        _g("alefHamzaBelow.fina", adv_f, union([fina_path, mark_hamza(130, -118, 0.85)])),
+        _g("alefHamzaBelow", 264, union([isol_path, mark_hamza(132, -146, 0.85)]), 0x0625),
+        _g("alefHamzaBelow.fina", adv_f, union([fina_path, mark_hamza(130, -146, 0.85)])),
     ]
 
 
@@ -127,7 +125,7 @@ def build_alef_family() -> List[GlyphDef]:
 # 2. BEH (ب), PEH (پ), TEH (ت), THEH (ث) - dual-joining
 # ---------------------------------------------------------------------------
 
-def build_beh_family() -> List[GlyphDef]:
+def build_beh_family(dots: DotStyle) -> List[GlyphDef]:
     glyphs: List[GlyphDef] = []
 
     b_isol, w_bi = boat_isol_body()
@@ -144,24 +142,24 @@ def build_beh_family() -> List[GlyphDef]:
     glyphs.append(_g("beh.fina", w_bf, union([b_fina, dot_single(252, -110)])))
 
     # PEH (3 dots below + calt wide alternate)
-    glyphs.append(_g("peh", w_bi, union([b_isol, dot_triple_below(268, -102)]), 0x067E))
-    glyphs.append(_g("peh.init", w_bn, union([b_init, dot_triple_below(162, -100)])))
-    glyphs.append(_g("peh.init.calt", w_bnw, union([b_init_w, dot_triple_below(204, -100)])))
-    glyphs.append(_g("peh.medi", w_bm, union([b_medi, dot_triple_below(116, -100)])))
-    glyphs.append(_g("peh.fina", w_bf, union([b_fina, dot_triple_below(236, -102)])))
+    glyphs.append(_g("peh", w_bi, union([b_isol, dots.triple_below(268, -102)]), 0x067E))
+    glyphs.append(_g("peh.init", w_bn, union([b_init, dots.triple_below(162, -100)])))
+    glyphs.append(_g("peh.init.calt", w_bnw, union([b_init_w, dots.triple_below(204, -100)])))
+    glyphs.append(_g("peh.medi", w_bm, union([b_medi, dots.triple_below(116, -100)])))
+    glyphs.append(_g("peh.fina", w_bf, union([b_fina, dots.triple_below(236, -102)])))
 
     # TEH (2-dot bar above + calt wide alternate for clusters like تئو / تی / تن)
-    glyphs.append(_g("teh", w_bi, union([b_isol, dot_double(268, 412)]), 0x062A))
-    glyphs.append(_g("teh.init", w_bn, union([b_init, dot_double(164, 434, width_scale=0.86)])))
-    glyphs.append(_g("teh.init.calt", w_bnw, union([b_init_w, dot_double(206, 438, width_scale=0.86)])))
-    glyphs.append(_g("teh.medi", w_bm, union([b_medi, dot_double(116, 428, width_scale=0.84)])))
-    glyphs.append(_g("teh.fina", w_bf, union([b_fina, dot_double(252, 412)])))
+    glyphs.append(_g("teh", w_bi, union([b_isol, dots.double(268, 412)]), 0x062A))
+    glyphs.append(_g("teh.init", w_bn, union([b_init, dots.double(164, 434, width_scale=0.86)])))
+    glyphs.append(_g("teh.init.calt", w_bnw, union([b_init_w, dots.double(206, 438, width_scale=0.86)])))
+    glyphs.append(_g("teh.medi", w_bm, union([b_medi, dots.double(116, 428, width_scale=0.84)])))
+    glyphs.append(_g("teh.fina", w_bf, union([b_fina, dots.double(252, 412)])))
 
     # THEH (3 dots above: bar + diamond)
-    glyphs.append(_g("theh", w_bi, union([b_isol, dot_triple_above(268, 410)]), 0x062B))
-    glyphs.append(_g("theh.init", w_bn, union([b_init, dot_triple_above(164, 432)])))
-    glyphs.append(_g("theh.medi", w_bm, union([b_medi, dot_triple_above(116, 426)])))
-    glyphs.append(_g("theh.fina", w_bf, union([b_fina, dot_triple_above(252, 410)])))
+    glyphs.append(_g("theh", w_bi, union([b_isol, dots.triple_above(268, 410)]), 0x062B))
+    glyphs.append(_g("theh.init", w_bn, union([b_init, dots.triple_above(164, 432)])))
+    glyphs.append(_g("theh.medi", w_bm, union([b_medi, dots.triple_above(116, 426)])))
+    glyphs.append(_g("theh.fina", w_bf, union([b_fina, dots.triple_above(252, 410)])))
 
     return glyphs
 
@@ -170,7 +168,7 @@ def build_beh_family() -> List[GlyphDef]:
 # 3. JEEM (ج), TCHEH (چ), HAH (ح), KHAH (خ) - dual-joining
 # ---------------------------------------------------------------------------
 
-def build_hah_family() -> List[GlyphDef]:
+def build_hah_family(dots: DotStyle) -> List[GlyphDef]:
     h_isol, w_hi = hah_isol_body()
     h_init, w_hn = hah_init_body()
     h_medi, w_hm = hah_medi_body()
@@ -183,15 +181,15 @@ def build_hah_family() -> List[GlyphDef]:
         _g("hah.medi", w_hm, h_medi),
         _g("hah.fina", w_hf, h_fina),
         # JEEM (1 dot nestled cleanly inside open C-belly in isol/fina, below in init/medi)
-        _g("jeem", w_hi, union([h_isol, dot_single(296, 134, scale_factor=0.86)]), 0x062C),
+        _g("jeem", w_hi, union([h_isol, dot_single(332, 104, scale_factor=0.90)]), 0x062C),
         _g("jeem.init", w_hn, union([h_init, dot_single(212, -110)])),
         _g("jeem.medi", w_hm, union([h_medi, dot_single(206, -110)])),
-        _g("jeem.fina", w_hf, union([h_fina, dot_single(294, 126, scale_factor=0.86)])),
+        _g("jeem.fina", w_hf, union([h_fina, dot_single(332, 104, scale_factor=0.90)])),
         # TCHEH (3 dots cleanly positioned inside/below)
-        _g("tcheh", w_hi, union([h_isol, dot_double(298, 152, width_scale=0.72), dot_single(298, 52, scale_factor=0.72)]), 0x0686),
-        _g("tcheh.init", w_hn, union([h_init, dot_triple_below(212, -104)])),
-        _g("tcheh.medi", w_hm, union([h_medi, dot_triple_below(206, -104)])),
-        _g("tcheh.fina", w_hf, union([h_fina, dot_double(296, 146, width_scale=0.72), dot_single(296, 46, scale_factor=0.72)])),
+        _g("tcheh", w_hi, union([h_isol, dots.double(332, 156, width_scale=0.72), dot_single(332, 39, scale_factor=0.72)]), 0x0686),
+        _g("tcheh.init", w_hn, union([h_init, dots.triple_below(212, -104)])),
+        _g("tcheh.medi", w_hm, union([h_medi, dots.triple_below(206, -104)])),
+        _g("tcheh.fina", w_hf, union([h_fina, dots.double(332, 156, width_scale=0.72), dot_single(332, 39, scale_factor=0.72)])),
         # KHAH (1 dot cleanly lifted above hood crest — zero Outline collision!)
         _g("khah", w_hi, union([h_isol, dot_single(244, 578)]), 0x062E),
         _g("khah.init", w_hn, union([h_init, dot_single(258, 576)])),
@@ -230,7 +228,7 @@ def build_dal_family() -> List[GlyphDef]:
 # 5. REH (ر), ZEH (ز), JEH (ژ) - right-joining
 # ---------------------------------------------------------------------------
 
-def build_reh_family() -> List[GlyphDef]:
+def build_reh_family(dots: DotStyle) -> List[GlyphDef]:
     r_isol, w_ri = reh_isol_body()
     r_fina, w_rf = reh_fina_body()
 
@@ -239,8 +237,8 @@ def build_reh_family() -> List[GlyphDef]:
         _g("reh.fina", w_rf, r_fina),
         _g("zeh", w_ri, union([r_isol, dot_single(236, 472)]), 0x0632),
         _g("zeh.fina", w_rf, union([r_fina, dot_single(244, 340)])),
-        _g("jeh", w_ri, union([r_isol, dot_triple_above(236, 466)]), 0x0698),
-        _g("jeh.fina", w_rf, union([r_fina, dot_triple_above(242, 344)])),
+        _g("jeh", w_ri, union([r_isol, dots.triple_above(236, 466)]), 0x0698),
+        _g("jeh.fina", w_rf, union([r_fina, dots.triple_above(242, 344)])),
     ]
 
 
@@ -281,7 +279,7 @@ def _seen_full(connect_right: bool) -> Tuple[pathops.Path, int]:
     return diff(body, valleys), adv
 
 
-def build_seen_family() -> List[GlyphDef]:
+def build_seen_family(dots: DotStyle) -> List[GlyphDef]:
     s_isol, w_so = _seen_full(False)
     s_init, w_si = _seen_three_teeth(False, True)
     s_medi, w_sm = _seen_three_teeth(True, True)
@@ -292,10 +290,10 @@ def build_seen_family() -> List[GlyphDef]:
         _g("seen.init", w_si, s_init),
         _g("seen.medi", w_sm, s_medi),
         _g("seen.fina", w_sf, s_fina),
-        _g("sheen", w_so, union([s_isol, dot_triple_above(468, 456)]), 0x0634),
-        _g("sheen.init", w_si, union([s_init, dot_triple_above(246, 456)])),
-        _g("sheen.medi", w_sm, union([s_medi, dot_triple_above(246, 456)])),
-        _g("sheen.fina", w_sf, union([s_fina, dot_triple_above(468, 456)])),
+        _g("sheen", w_so, union([s_isol, dots.triple_above(468, 456)]), 0x0634),
+        _g("sheen.init", w_si, union([s_init, dots.triple_above(246, 456)])),
+        _g("sheen.medi", w_sm, union([s_medi, dots.triple_above(246, 456)])),
+        _g("sheen.fina", w_sf, union([s_fina, dots.triple_above(468, 456)])),
     ]
 
 
@@ -424,7 +422,7 @@ def build_ain_family() -> List[GlyphDef]:
         radii=[55, 55, 76, 76],
         tension=0.64,
     )
-    slit_m = slit_cut([(126, 282), (174, 240), (220, 282)], widths=[30.0, 36.0, 30.0])
+    slit_m = slit_cut([(126, 282), (174, 240), (220, 282)], widths=[58.0, 68.0, 58.0])
     body_am = diff(union([bridge_m, crown_m]), [slit_m])
 
     # Final (ـع): crown connected from right sweeping smoothly into clean open C-belly!
@@ -441,7 +439,7 @@ def build_ain_family() -> List[GlyphDef]:
         cap_roundness=0.58,
         samples_per_seg=22,
     )
-    slit_fc = slit_cut([(212, 294), (258, 254), (300, 294)], widths=[28.0, 34.0, 28.0])
+    slit_fc = slit_cut([(212, 294), (258, 254), (300, 294)], widths=[58.0, 68.0, 58.0])
     body_af = diff(union([bridge_f, crown_f, belly_f]), [slit_fc])
 
     return [
@@ -460,7 +458,7 @@ def build_ain_family() -> List[GlyphDef]:
 # 10. FEH (ف) & QAF (ق) - dual-joining (Feh=wide boat + 1 dot, Qaf=deep bowl + 2-dot bar!)
 # ---------------------------------------------------------------------------
 
-def build_feh_qaf() -> List[GlyphDef]:
+def build_feh_qaf(dots: DotStyle) -> List[GlyphDef]:
     # --- Shared init & medi slit-head bodies (generous join clearance so outlines NEVER stab neighbors!) ---
     adv_init = 355
     bridge_i = join_bridge(-JOIN_OVERLAP, 230)
@@ -504,7 +502,7 @@ def build_feh_qaf() -> List[GlyphDef]:
         samples_per_seg=20,
     )
     head_qo, slit_qo = slit_head_blob(338, 296, rx=150, ry=146, slit_dx=2, slit_dy=6)
-    qaf_isol = union([diff(union([bowl_qo, head_qo]), [slit_qo]), dot_double(336, 548, width_scale=0.94)])
+    qaf_isol = union([diff(union([bowl_qo, head_qo]), [slit_qo]), dots.double(336, 548, width_scale=0.94)])
 
     adv_qf = 542
     bridge_qf = join_bridge(340, adv_qf + JOIN_RIGHT_OVERLAP)
@@ -515,7 +513,7 @@ def build_feh_qaf() -> List[GlyphDef]:
         samples_per_seg=22,
     )
     head_qf, slit_qf = slit_head_blob(344, 272, rx=148, ry=146, slit_dx=2, slit_dy=8)
-    qaf_fina = union([diff(union([bridge_qf, bowl_qf, head_qf]), [slit_qf]), dot_double(342, 528, width_scale=0.94)])
+    qaf_fina = union([diff(union([bridge_qf, bowl_qf, head_qf]), [slit_qf]), dots.double(342, 528, width_scale=0.94)])
 
     return [
         _g("feh", adv_fo, feh_isol, 0x0641),
@@ -523,8 +521,8 @@ def build_feh_qaf() -> List[GlyphDef]:
         _g("feh.medi", adv_medi, union([base_medi, dot_single(188, 484)])),
         _g("feh.fina", adv_ff, feh_fina),
         _g("qaf", adv_qo, qaf_isol, 0x0642),
-        _g("qaf.init", adv_init, union([base_init, dot_double(206, 508, width_scale=0.95)])),
-        _g("qaf.medi", adv_medi, union([base_medi, dot_double(188, 478, width_scale=0.92)])),
+        _g("qaf.init", adv_init, union([base_init, dots.double(206, 508, width_scale=0.95)])),
+        _g("qaf.medi", adv_medi, union([base_medi, dots.double(188, 478, width_scale=0.92)])),
         _g("qaf.fina", adv_qf, qaf_fina),
     ]
 
@@ -690,8 +688,8 @@ def build_lam_and_ligatures() -> List[GlyphDef]:
     )
     la_isol = union([la_left, la_right])
     # Clean centered teardrop counter inside the bottom cradle + smooth open V-valley at top
-    la_slit = ellipse_path(236, 152, 26, 40, angle_deg=0.0, squircle=0.58)
-    la_v = ellipse_path(246, 590, 34, 128, angle_deg=0.0, squircle=0.58)
+    la_slit = ellipse_path(236, 152, 45, 54, angle_deg=0.0, squircle=0.58)
+    la_v = ellipse_path(246, 590, 49, 132, angle_deg=0.0, squircle=0.58)
     la_isol = diff(la_isol, [la_slit, la_v])
 
     adv_laf = 542
@@ -709,6 +707,10 @@ def build_lam_and_ligatures() -> List[GlyphDef]:
         _g("lam.fina", adv_lf, lam_fina),
         _g("lam_alef", adv_la, la_isol, 0xFEFB),
         _g("lam_alef.fina", adv_laf, la_fina, 0xFEFC),
+        _g("lam_alefHamzaAbove", adv_la, union([la_isol, mark_hamza(116, 852, 0.8)]), 0xFEF7),
+        _g("lam_alefHamzaAbove.fina", adv_laf, union([la_fina, mark_hamza(116, 852, 0.8)]), 0xFEF8),
+        _g("lam_alefHamzaBelow", adv_la, union([la_isol, mark_hamza(236, -146, 0.8)]), 0xFEF9),
+        _g("lam_alefHamzaBelow.fina", adv_laf, union([la_fina, mark_hamza(236, -146, 0.8)]), 0xFEFA),
         _g("lam_alefMadda", adv_la, la_madda_isol, 0xFEF5),
         _g("lam_alefMadda.fina", adv_laf, la_madda_fina, 0xFEF6),
     ]
@@ -727,19 +729,19 @@ def build_meem() -> List[GlyphDef]:
         samples_per_seg=22,
     )
     dome_m = ellipse_path(232, 220, 166, 150, angle_deg=-6.0, squircle=0.60)
-    eye_o = ellipse_path(232, 214, 34, 24, angle_deg=-10.0, squircle=0.58)
+    eye_o = ellipse_path(232, 214, 56, 45, angle_deg=0, squircle=0.58)
     body_o = diff(union([tail_m, dome_m]), [eye_o])
 
     adv_init = 345
     bridge_i = join_bridge(-JOIN_OVERLAP, 210)
     dome_i = ellipse_path(196, 174, 152, 160, angle_deg=-8.0, squircle=0.60)
-    eye_i = ellipse_path(202, 176, 32, 26, angle_deg=-10.0, squircle=0.58)
+    eye_i = ellipse_path(202, 176, 54, 46, angle_deg=0, squircle=0.58)
     body_i = diff(union([bridge_i, dome_i]), [eye_i])
 
     adv_medi = 360
     bridge_m = join_bridge(-JOIN_OVERLAP, adv_medi + JOIN_RIGHT_OVERLAP)
     lobe_m = ellipse_path(180, 114, 136, 146, angle_deg=-4.0, squircle=0.60)
-    eye_m = ellipse_path(180, 108, 30, 24, angle_deg=-6.0, squircle=0.58)
+    eye_m = ellipse_path(180, 108, 50, 44, angle_deg=0, squircle=0.58)
     body_m = diff(union([bridge_m, lobe_m]), [eye_m])
 
     adv_fina = 445
@@ -751,7 +753,7 @@ def build_meem() -> List[GlyphDef]:
         samples_per_seg=22,
     )
     lobe_f = ellipse_path(248, 174, 156, 146, angle_deg=-6.0, squircle=0.60)
-    eye_f = ellipse_path(238, 172, 32, 24, angle_deg=-8.0, squircle=0.58)
+    eye_f = ellipse_path(238, 172, 54, 44, angle_deg=0, squircle=0.58)
     body_f = diff(union([bridge_f, tail_f, lobe_f]), [eye_f])
 
     return [
@@ -801,8 +803,8 @@ def build_vav_family() -> List[GlyphDef]:
     return [
         _g("vav", adv_i, body_i, 0x0648),
         _g("vav.fina", adv_f, body_f),
-        _g("vavHamza", adv_i, union([body_i, mark_hamza(206, 535, 0.84)]), 0x0624),
-        _g("vavHamza.fina", adv_f, union([body_f, mark_hamza(220, 520, 0.84)])),
+        _g("vavHamza", adv_i, union([body_i, mark_hamza(206, 574, 0.84)]), 0x0624),
+        _g("vavHamza.fina", adv_f, union([body_f, mark_hamza(220, 566, 0.84)])),
     ]
 
 
@@ -810,12 +812,12 @@ def build_vav_family() -> List[GlyphDef]:
 # 16. HEH (ه) + TEH MARBUTA (ة) - dual-joining (refined smooth teardrop & butterfly!)
 # ---------------------------------------------------------------------------
 
-def build_heh_family() -> List[GlyphDef]:
+def build_heh_family(dots: DotStyle) -> List[GlyphDef]:
     # Isolated ه: plump balanced Persian oval with crisp centered teardrop counter
     adv_isol = 355
     body_o = diff(
         ellipse_path(178, 202, 160, 184, angle_deg=-5.0, squircle=0.60),
-        [ellipse_path(178, 202, 30.0, 46.0, angle_deg=-5.0, squircle=0.58)],
+        [ellipse_path(178, 202, 56, 72, angle_deg=0, squircle=0.58)],
     )
 
     # Initial هـ: smooth plump Persian teardrop dome flowing onto baseline (safe left clearance!)
@@ -823,7 +825,7 @@ def build_heh_family() -> List[GlyphDef]:
     bridge_i = join_bridge(-JOIN_OVERLAP, 260)
     dome_i = ellipse_path(224, 214, 170, 200, angle_deg=-10.0, squircle=0.60)
     cushion_i = rounded_poly([(72, 0), (382, 0), (382, 206), (72, 176)], radii=[24, 92, 58, 18], tension=0.62)
-    eye_i = ellipse_path(236, 224, 34.0, 44.0, angle_deg=-12.0, squircle=0.58)
+    eye_i = ellipse_path(236, 224, 54, 66, angle_deg=0, squircle=0.58)
     body_i = diff(union([bridge_i, cushion_i, dome_i]), [eye_i])
 
     # Medial ـهـ: smooth symmetrical butterfly / figure-8 with crisp centered counters & safe join margins!
@@ -834,8 +836,8 @@ def build_heh_family() -> List[GlyphDef]:
     body_m = diff(
         union([bridge_m, upper_puff, lower_drop]),
         [
-            ellipse_path(186, 256, 26.0, 34.0, angle_deg=-4.0, squircle=0.58),
-            ellipse_path(180, 18, 26.0, 32.0, angle_deg=4.0, squircle=0.58),
+            ellipse_path(186, 256, 46, 48, angle_deg=0, squircle=0.58),
+            ellipse_path(180, 18, 46, 46, angle_deg=0, squircle=0.58),
         ],
     )
 
@@ -844,7 +846,7 @@ def build_heh_family() -> List[GlyphDef]:
     bridge_f = join_bridge(185, adv_fina + JOIN_RIGHT_OVERLAP)
     stem_f = tapered_stroke([(232, 94), (218, 260)], widths=[172, 166], cap_roundness=0.58, samples_per_seg=16)
     head_f = ellipse_path(156, 272, 148, 152, angle_deg=14.0, squircle=0.60)
-    eye_f = ellipse_path(154, 274, 26.0, 38.0, angle_deg=14.0, squircle=0.58)
+    eye_f = ellipse_path(154, 274, 48, 56, angle_deg=0, squircle=0.58)
     body_f = diff(union([bridge_f, stem_f, head_f]), [eye_f])
 
     return [
@@ -852,8 +854,10 @@ def build_heh_family() -> List[GlyphDef]:
         _g("heh.init", adv_init, body_i),
         _g("heh.medi", adv_medi, body_m),
         _g("heh.fina", adv_fina, body_f),
-        _g("tehMarbuta", adv_isol, union([body_o, dot_double(178, 476, width_scale=0.92)]), 0x0629),
-        _g("tehMarbuta.fina", adv_fina, union([body_f, dot_double(158, 514, width_scale=0.92)])),
+        _g("hehHamza", adv_isol, union([body_o, mark_hamza(178, 544, 0.82)]), 0x06C0),
+        _g("hehHamza.fina", adv_fina, union([body_f, mark_hamza(182, 583, 0.82)])),
+        _g("tehMarbuta", adv_isol, union([body_o, dots.double(178, 476, width_scale=0.92)]), 0x0629),
+        _g("tehMarbuta.fina", adv_fina, union([body_f, dots.double(158, 514, width_scale=0.92)])),
     ]
 
 
@@ -861,7 +865,7 @@ def build_heh_family() -> List[GlyphDef]:
 # 17. FARSI YEH (ی) + YEH WITH HAMZA (ئ) - pure fluid Persian S-swan curves!
 # ---------------------------------------------------------------------------
 
-def build_yeh_family() -> List[GlyphDef]:
+def build_yeh_family(dots: DotStyle) -> List[GlyphDef]:
     y_init, w_yn = tooth_init_body()
     y_init_w, w_ynw = tooth_init_body(extra_width=32)
     y_medi, w_ym = tooth_medi_body()
@@ -888,14 +892,14 @@ def build_yeh_family() -> List[GlyphDef]:
 
     return [
         _g("farsiYeh", adv_isol, body_yi, 0x06CC),
-        _g("farsiYeh.init", w_yn, union([y_init, dot_double(162, -104, width_scale=0.82)])),
-        _g("farsiYeh.init.calt", w_ynw, union([y_init_w, dot_double(204, -104, width_scale=0.80)])),
-        _g("farsiYeh.medi", w_ym, union([y_medi, dot_double(116, -104, width_scale=0.80)])),
+        _g("farsiYeh.init", w_yn, union([y_init, dots.double(162, -104, width_scale=0.82)])),
+        _g("farsiYeh.init.calt", w_ynw, union([y_init_w, dots.double(204, -104, width_scale=0.80)])),
+        _g("farsiYeh.medi", w_ym, union([y_medi, dots.double(116, -104, width_scale=0.80)])),
         _g("farsiYeh.fina", adv_fina, body_yf),
         # YEH WITH HAMZA (ئ — compact crisp Hamza preventing collisions in تئو / نامه‌ای!)
         _g("yehHamza", adv_isol, union([body_yi, mark_hamza(244, 434, 0.78)]), 0x0626),
-        _g("yehHamza.init", w_yn, union([y_init, mark_hamza(166, 466, 0.76)])),
-        _g("yehHamza.medi", w_ym, union([y_medi, mark_hamza(116, 462, 0.74)])),
+        _g("yehHamza.init", w_yn, union([y_init, mark_hamza(166, 484, 0.76)])),
+        _g("yehHamza.medi", w_ym, union([y_medi, mark_hamza(116, 480, 0.74)])),
         _g("yehHamza.fina", adv_fina, union([body_yf, mark_hamza(244, 424, 0.78)])),
     ]
 
@@ -948,7 +952,7 @@ def build_persian_digits() -> List[GlyphDef]:
         radii=[115, 115, 128, 124, 128],
         tension=0.64,
     )
-    five_slit = slit_cut([(240, 392), (240, 212)], widths=[42.0, 48.0])
+    five_slit = slit_cut([(240, 392), (240, 212)], widths=[80.0, 84.0])
     five_notch = slit_cut([(240, -10), (240, 74)], widths=[48.0, 30.0])
     glyphs.append(_g("fivePersian", 480, diff(five_body, [five_slit, five_notch]), 0x06F5))
 
@@ -1101,6 +1105,10 @@ def build_farsi_punctuation() -> List[GlyphDef]:
     pct_dots = union([dot_single(130, 490, 1.15), dot_single(380, 170, 1.15)])
     glyphs.append(_g("arabicPercent", 510, union([pct_slash, pct_dots]), 0x066A))
 
+    decimal = tapered_stroke([(85, 42), (178, 151)], widths=[90, 90], cap_roundness=0.6)
+    glyphs.append(_g("arabicDecimal", 264, decimal, 0x066B))
+    glyphs.append(_g("hamzaAbove", 0, mark_hamza(0, 102, 0.82), 0x0654, True, "top"))
+    glyphs.append(_g("hamzaBelow", 0, mark_hamza(0, -102, 0.82), 0x0655, True, "bottom"))
     glyphs.append(_g("hamza", 295, mark_hamza(148, 225, 1.06), 0x0621))
 
     return glyphs
@@ -1150,24 +1158,31 @@ def build_farsi_kern_pairs() -> List[Tuple[str, str, int]]:
 
 def build_all_farsi_glyphs() -> Dict[str, GlyphDef]:
     all_list: List[GlyphDef] = []
+    def add_dotted(builder):
+        standard = builder(DotStyle())
+        all_list.extend(standard)
+        for base, alternate in zip(standard, builder(DotStyle(separate=True)), strict=True):
+            if base.path != alternate.path:
+                all_list.append(_g(base.name + ".ss01", base.width, alternate.path))
+
     all_list.extend(build_farsi_punctuation())
     all_list.extend(build_kashida_and_diacritics())
     all_list.extend(build_alef_family())
-    all_list.extend(build_beh_family())
-    all_list.extend(build_hah_family())
+    add_dotted(build_beh_family)
+    add_dotted(build_hah_family)
     all_list.extend(build_dal_family())
-    all_list.extend(build_reh_family())
-    all_list.extend(build_seen_family())
+    add_dotted(build_reh_family)
+    add_dotted(build_seen_family)
     all_list.extend(build_sad_family())
     all_list.extend(build_tah_family())
     all_list.extend(build_ain_family())
-    all_list.extend(build_feh_qaf())
+    add_dotted(build_feh_qaf)
     all_list.extend(build_kaf_gaf())
     all_list.extend(build_lam_and_ligatures())
     all_list.extend(build_meem())
     all_list.extend(build_noon())
     all_list.extend(build_vav_family())
-    all_list.extend(build_heh_family())
-    all_list.extend(build_yeh_family())
+    add_dotted(build_heh_family)
+    add_dotted(build_yeh_family)
     all_list.extend(build_persian_digits())
     return {g.name: g for g in all_list}

@@ -18,3 +18,7 @@ preview:
 
 clean:
 	rm -rf dist proofs/*.png proofs/*.svg preview/embed.html
+
+.PHONY: test
+test:
+	$(PYTHON) -m unittest discover -s tests

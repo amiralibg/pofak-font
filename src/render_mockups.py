@@ -1,4 +1,4 @@
-"""Composite genuine HarfBuzz-rendered Pofak v1.4 typography onto real-world editorial photography."""
+"""Composite genuine HarfBuzz-rendered Pofak v1.5 typography onto real-world editorial photography."""
 
 from __future__ import annotations
 

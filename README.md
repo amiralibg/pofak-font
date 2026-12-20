@@ -8,7 +8,7 @@
 
 **Pofak** is an open-source, ultra-smooth cartoon-pop bilingual display typeface for **Farsi & English**, engineered in Python (`skia-pathops`, `ufoLib2`, `ufo2ft`, `fontTools`) with Taubin curvature smoothing, Philip Schneider least-squares cubic Bézier fitting, and optical concave-corner filleting. Released under the **SIL Open Font License 1.1**.
 
-It ships as a **6-font family** with **249 glyphs**: full 32-letter Farsi, English (`A–Z`, `a–z`), Persian & Western digits (`۰–۹`, `0–9`), authentic Persian comma (`،`) and thousands separator (`٬`), mandatory `لا` ligatures, stretchable Kashida (`ـ`), all 9 Persian diacritics (`َ ِ ُ ّ ْ ً ٍ ٌ ٰ`), and automatic contextual dot-clearance alternates (`calt`).
+It ships as a **6-font family** with **377 glyphs**: full 32-letter Farsi, English (`A–Z`, `a–z`), Persian & Western digits (`۰–۹`, `0–9`), authentic Persian comma (`،`) and thousands separator (`٬`), mandatory `لا` ligatures, stretchable Kashida (`ـ`), 11 combining marks (`َ ِ ُ ّ ْ ً ٍ ٌ ٰ ٔ ٕ`), and automatic contextual dot-clearance alternates (`calt`).
 
 ---
 
@@ -50,9 +50,14 @@ All display layers share identical glyph advance widths, vertical metrics, and O
 
 ## OpenType Features
 
+Version 1.5 opens the counters in Persian and Latin, separates the dots from the bowls of ج and چ, and supports both خانهٔ and خانۀ. Decimal prices such as ۱۲٫۵٪ now render directly. The family keeps its existing file names and weights.
+
+- **`ss01`** replaces merged dot bars with separate rounded diamonds. The default bars stay clearer at small sizes.
+- **`tnum`** gives Persian and Western digits equal advances for columns of numbers. Use `font-variant-numeric: tabular-nums` in CSS or combine both options with `font-feature-settings: "ss01" 1, "tnum" 1`.
+
 - **`COLR` / `CPAL` (v0)** — pre-stacked 3D multi-color font (`Pofak-Color`) with 3 curated palettes + CSS `@font-palette-values` customization
 - **`isol`, `init`, `medi`, `fina`** — full Persian contextual joining across all 32 letters + `آ، أ، إ، ئ، ؤ، ة`
-- **`rlig`** — mandatory Lam-Alef ligatures (`لا`, `ـلا`, `لآ`, `ـلآ`)
+- **`rlig`** — mandatory Lam-Alef ligatures (`لا`, `لآ`, `لأ`, `لإ` and connected forms)
 - **`calt`** — automatic dot-clearance alternates for crowded Persian tooth pairs (`تئو`, `تایپ`, `ببین`, `شیرینی`, `پشتیبانی`)
 - **`mark`, `mkmk`** — automatic top/bottom diacritic positioning and Shadda stacking (`پُفَک`, `مَحَبَّت`, `چراغِ`)
 - **`kern`** — separate RTL Persian and LTR Latin kerning lookups

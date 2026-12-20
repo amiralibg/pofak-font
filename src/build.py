@@ -1,4 +1,4 @@
-"""Master compiler for Pofak Bilingual Display v1.4.
+"""Master compiler for Pofak Bilingual Display v1.5.
 
 Compiles 6 coordinated fonts with identical metrics & Persian/Latin OpenType shaping:
   1. Pofak-Color   (COLR/CPAL pre-stacked 3D Color Font — works out of the box!)
@@ -79,7 +79,7 @@ def _compute_persian_mark_anchors(
     mark_glyphs: Dict[str, str] = {}
     base_anchors: Dict[str, Tuple[Tuple[int, int], Tuple[int, int]]] = {}
 
-    persian_prefixes = set(PERSIAN_LETTERS.keys()) | {"lam_alef", "lam_alefMadda", "kashida"}
+    persian_prefixes = set(PERSIAN_LETTERS.keys()) | {"lam_alef", "lam_alefMadda", "lam_alefHamzaAbove", "lam_alefHamzaBelow", "kashida"}
 
     for name, gdef in glyph_defs.items():
         if gdef.is_mark and gdef.mark_anchor:
@@ -100,6 +100,7 @@ def _compute_persian_mark_anchors(
 
 
 def _is_left_connecting(gname: str) -> bool:
+    gname = gname.removesuffix(".ss01")
     return (
         gname.endswith(".init")
         or gname.endswith(".medi")
@@ -109,6 +110,7 @@ def _is_left_connecting(gname: str) -> bool:
 
 
 def _is_right_connecting(gname: str) -> bool:
+    gname = gname.removesuffix(".ss01")
     return gname.endswith(".medi") or gname.endswith(".fina") or gname == "kashida"
 
 
@@ -116,7 +118,7 @@ def _init_ufo_info(font: ufoLib2.Font, family_name: str, style_name: str, weight
     font.info.familyName = family_name
     font.info.styleName = style_name
     font.info.versionMajor = 1
-    font.info.versionMinor = 400
+    font.info.versionMinor = 500
     font.info.copyright = f"Copyright 2026 {DESIGNER} (SIL Open Font License 1.1)"
     font.info.openTypeNameDesigner = DESIGNER
     font.info.openTypeNameLicense = "SIL Open Font License, Version 1.1"
@@ -125,7 +127,7 @@ def _init_ufo_info(font: ufoLib2.Font, family_name: str, style_name: str, weight
     font.info.unitsPerEm = UPM
     font.info.ascender = ASCENDER
     font.info.descender = DESCENDER
-    font.info.capHeight = 675
+    font.info.capHeight = 670
     font.info.xHeight = X_HEIGHT
 
     # Identical vertical metrics across all layers & weights for exact pixel alignment
@@ -290,10 +292,18 @@ def _save_woff2(ttf_path: Path, woff2_path: Path) -> None:
 
 
 def main() -> None:
-    print("1/5 Building Pofak v1.4 full bilingual glyph set (32 Farsi + لا + Kashida + calt + erab + English + Numbers)...")
+    print("1/5 Building Pofak v1.5 full bilingual glyph set (32 Farsi + لا + Kashida + calt + erab + English + Numbers)...")
     glyph_defs: Dict[str, GlyphDef] = {}
     glyph_defs.update(build_all_farsi_glyphs())
     glyph_defs.update(build_all_latin_glyphs())
+
+    # A shared advance keeps mixed-script prices and tables aligned.
+    digits = [g for g in glyph_defs.values() if g.unicode in range(48, 58)
+              or g.unicode in range(0x06F0, 0x06FA)]
+    cell = max(g.width for g in digits)
+    for digit in digits:
+        name = digit.name + ".tnum"
+        glyph_defs[name] = GlyphDef(name, cell, translate(digit.path, (cell - digit.width) / 2, 0))
 
     fill_paths: Dict[str, pathops.Path] = {}
     bold_paths: Dict[str, pathops.Path] = {}
@@ -493,13 +503,13 @@ def main() -> None:
         f"TTF ({color_ttf_path.stat().st_size // 1024} KB), WOFF2 ({color_woff2_path.stat().st_size // 1024} KB)"
     )
 
-    print("5/5 Exporting individual layered SVGs & release ZIP bundle (v1.4)...")
+    print("5/5 Exporting individual layered SVGs & release ZIP bundle (v1.5)...")
     _export_svgs(glyph_defs, fill_paths, outline_paths, shadow_paths)
 
     for old_zip in DIST_DIR.glob("pofak-font-*.zip"):
         old_zip.unlink()
 
-    zip_path = DIST_DIR / "pofak-font-v1.4.zip"
+    zip_path = DIST_DIR / "pofak-font-v1.5.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         for ext, folder in [("otf", "OTF"), ("ttf", "TTF"), ("woff2", "WOFF2")]:
             for fpath in sorted(FONT_DIR.glob(f"*.{ext}")):
