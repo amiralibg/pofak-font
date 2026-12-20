@@ -1,144 +1,152 @@
 <p align="center">
-  <img src="assets/hero-banner.png" alt="Pofak — Open-Source Bilingual Farsi & Latin Comic Display Font" width="100%" />
+  <a href="https://pofak.amiralibg.xyz/#tester">
+    <img src="assets/pofak-social-1.5.png" alt="پفک، فونت آزاد فارسی و انگلیسی • Pofak 1.5" width="100%">
+  </a>
 </p>
 
-# Pofak (پُفَک)
+<h1 align="center">پُفَک · Pofak</h1>
 
-**Live Demo & Download Website:** [https://pofak.amiralibg.xyz](https://pofak.amiralibg.xyz)
+<p align="center" dir="rtl">
+  <a href="https://pofak.amiralibg.xyz/#tester"><strong>پفک رو امتحان کنید</strong></a> ·
+  <a href="https://pofak.amiralibg.xyz/downloads/pofak-font-v1.5.zip"><strong>دانلود هر ۶ فونت</strong></a> ·
+  <a href="https://pofak.amiralibg.xyz/#showcase">گالری</a>
+</p>
 
-**Pofak** is an open-source, ultra-smooth cartoon-pop bilingual display typeface for **Farsi & English**, engineered in Python (`skia-pathops`, `ufoLib2`, `ufo2ft`, `fontTools`) with Taubin curvature smoothing, Philip Schneider least-squares cubic Bézier fitting, and optical concave-corner filleting. Released under the **SIL Open Font License 1.1**.
+<p dir="rtl">
+  هر از گاهی یه ایده میاد تو ذهنم و می‌رم می‌سازمش. پفک هم یکی از همون ایده‌ها بود :)
+</p>
+<p dir="rtl">
+  دلم یه فونت تپل و بامزه می‌خواست که وقتی فارسی و انگلیسی رو کنار هم می‌نویسم، به هم بیان. چیزی که تو ذهنم بود پیدا نکردم، گفتم بذار خودم امتحان کنم. کارم طراحی فونت نیست، ولی انقدر از ساختن پفک لذت بردم که حیفم اومد فقط برای خودم نگهش دارم.
+</p>
+<p dir="rtl">
+  پفک آزاده و رایگان. توی سایت می‌تونید اسمتون رو باهاش بنویسید، رنگ‌ها رو عوض کنید و حتی بدون نصب فونت، خروجی PNG بگیرید. اگه جایی حرفی بد نشسته یا نقطه‌ای گم شده، <a href="https://github.com/amiralibg/pofak-font/issues/new">همون کلمه رو با یه اسکرین‌شات برام بفرستید</a>. خیلی کمک می‌کنه!
+</p>
 
-It ships as a **6-font family** with **377 glyphs**: full 32-letter Farsi, English (`A–Z`, `a–z`), Persian & Western digits (`۰–۹`, `0–9`), authentic Persian comma (`،`) and thousands separator (`٬`), mandatory `لا` ligatures, stretchable Kashida (`ـ`), 11 combining marks (`َ ِ ُ ّ ْ ً ٍ ٌ ٰ ٔ ٕ`), and automatic contextual dot-clearance alternates (`calt`).
+## Try Pofak
 
----
+Pofak is a free, open-source display typeface for Persian and English. I made it because I wanted the two scripts to feel at home together on the same poster.
 
-## Single-File Ready-to-Use & Stackable Cuts
+**[Try it in your browser](https://pofak.amiralibg.xyz/#tester)** · **[Download v1.5 (ZIP)](https://pofak.amiralibg.xyz/downloads/pofak-font-v1.5.zip)** · [Browse the glyphs](https://pofak.amiralibg.xyz/#glyphs)
+
+Type a name or pick a sample, choose a style and a palette, then save a **1600 × 900 PNG**. The tester can export a transparent background. Hover over the wordmark or tap it to see how the layers fit together.
 
 <p align="center">
-  <img src="assets/poster-layers.png" alt="Pofak Regular, Hollow Outline, Single-File 3D, and COLR Color styles" width="100%" />
+  <img src="assets/mockup-vinyl.jpg" alt="Persian lettering on a yellow record sleeve" width="48%">
+  <img src="assets/mockup-cup.jpg" alt="Pofak lettering on a takeaway coffee cup" width="48%">
 </p>
 
-| Font | Role | Formats |
-| --- | --- | --- |
-| **`Pofak-Color`** *(Recommended)* | **Single-file pre-stacked OpenType `COLR`/`CPAL` 3D Color Font** — Fill + Outline + 3D Shadow ready out of the box with 3 built-in palettes | `.ttf`, `.woff2`, `.ufo` |
-| **`Pofak-3D`** | **Single-file monochrome Hollow 3D Sticker font** — 100% readable standalone in every app (including video editors without COLR support) | `.otf`, `.ttf`, `.woff2`, `.ufo` |
-| `Pofak-Regular` | Ultra-heavy solid display fill with sculpted internal counters | `.otf`, `.ttf`, `.woff2`, `.ufo` |
-| `Pofak-Bold` | Lighter, cleaner display cut for subheadings, badges, and short captions | `.otf`, `.ttf`, `.woff2`, `.ufo` |
-| `Pofak-Outline` | Hollow comic ink outline — readable standalone and seamlessly stackable with `Pofak-Regular` | `.otf`, `.ttf`, `.woff2`, `.ufo` |
-| `Pofak-Shadow` | Offset 3D extruded shadow ribbon for custom 3-color stacking | `.otf`, `.ttf`, `.woff2`, `.ufo` |
+## Which file should I use?
 
-All display layers share identical glyph advance widths, vertical metrics, and OpenType shaping tables so both single-file `Pofak-Color` and custom multi-layer stacks align to the subpixel across Figma, Illustrator, Photoshop, macOS, and CSS.
+Install a **TTF** for desktop use or use **WOFF2** on the web. The ZIP also includes **OTF** files for the five monochrome styles.
 
----
+| Style | Best for |
+| --- | --- |
+| [Color](dist/fonts/Pofak-Color.ttf) | Ready-made 3D lettering in apps that support COLR/CPAL color fonts |
+| [3D](dist/fonts/Pofak-3D.ttf) | A hollow, single-color version with a built-in shadow |
+| [Regular](dist/fonts/Pofak-Regular.ttf) | The heaviest solid lettering, for titles and posters |
+| [Bold](dist/fonts/Pofak-Bold.ttf) | A lighter cut with more spacing, for smaller headings and short captions |
+| [Outline](dist/fonts/Pofak-Outline.ttf) | Hollow letters or a separately colored border |
+| [Shadow](dist/fonts/Pofak-Shadow.ttf) | The bottom layer of a custom 3D design |
 
-## In the Real World & Posters
+To build your own palette in a design app, duplicate the same text twice. Align all three copies at the same size and position, with **Shadow** at the back, **Outline** in the middle and **Regular** on top.
 
-<p align="center">
-  <img src="assets/mockup-wheatpaste.jpg" alt="Pofak Tehran Street Wheatpaste Poster" width="48%" />
-  <img src="assets/mockup-vinyl.jpg" alt="Pofak Vinyl Record Cover" width="48%" />
-</p>
-<p align="center">
-  <img src="assets/mockup-tote.jpg" alt="Pofak Screenprinted Canvas Tote Bag" width="48%" />
-  <img src="assets/mockup-cup.jpg" alt="Pofak Cafe Takeaway Cup" width="48%" />
-</p>
-<p align="center">
-  <img src="assets/poster-farsi.png" alt="Pofak Farsi Typography Poster" width="48%" />
-  <img src="assets/poster-bilingual.png" alt="Pofak Bilingual Specimen Poster" width="48%" />
-</p>
+![Regular, Outline, 3D and Color shown side by side](assets/poster-layers.png)
 
----
+## What changed in 1.5?
 
-## OpenType Features
+I opened up the spaces inside letters like **م** and **ه**, gave the dots in **ج** and **چ** more room, and redrew Latin shapes including **G** and **N**. Both spellings of **خانهٔ** and **خانۀ** now work, as do decimal values like **۱۲٫۵٪**.
 
-Version 1.5 opens the counters in Persian and Latin, separates the dots from the bowls of ج and چ, and supports both خانهٔ and خانۀ. Decimal prices such as ۱۲٫۵٪ now render directly. The family keeps its existing file names and weights.
+Pofak covers all 32 Persian letters, English upper- and lowercase letters, common accented Latin characters, Persian and Western digits, punctuation and 11 combining marks.
 
-- **`ss01`** replaces merged dot bars with separate rounded diamonds. The default bars stay clearer at small sizes.
-- **`tnum`** gives Persian and Western digits equal advances for columns of numbers. Use `font-variant-numeric: tabular-nums` in CSS or combine both options with `font-feature-settings: "ss01" 1, "tnum" 1`.
+| OpenType feature | What it does |
+| --- | --- |
+| `ss01` | Switches joined dot bars to separate diamonds. Try **پفک** or **شیرینی**. |
+| `tnum` | Gives digits equal widths so columns of prices line up. |
+| `calt` | Adjusts spacing around crowded dots in words like **ببین**. |
+| `rlig` | Forms **لا، لآ، لأ، لإ** and their connected forms. |
+| `mark`, `mkmk` | Positions vowel marks and stacked marks in words like **پُفَک**. |
+| `kern` | Adjusts spacing between Persian and Latin letter pairs within each script. |
 
-- **`COLR` / `CPAL` (v0)** — pre-stacked 3D multi-color font (`Pofak-Color`) with 3 curated palettes + CSS `@font-palette-values` customization
-- **`isol`, `init`, `medi`, `fina`** — full Persian contextual joining across all 32 letters + `آ، أ، إ، ئ، ؤ، ة`
-- **`rlig`** — mandatory Lam-Alef ligatures (`لا`, `لآ`, `لأ`, `لإ` and connected forms)
-- **`calt`** — automatic dot-clearance alternates for crowded Persian tooth pairs (`تئو`, `تایپ`, `ببین`, `شیرینی`, `پشتیبانی`)
-- **`mark`, `mkmk`** — automatic top/bottom diacritic positioning and Shadda stacking (`پُفَک`, `مَحَبَّت`, `چراغِ`)
-- **`kern`** — separate RTL Persian and LTR Latin kerning lookups
-- **Kashida (`ـ` U+0640)** — seamless stretchable baseline bar for display lettering (`ســلام`, `تــهران`)
+The first two options are available under **تنظیمات بیشتر** in the tester. Persian joining is automatic. To stretch a connection, insert a kashida (`ـ`), as in **ســلام**.
 
----
+## Use Pofak on the web
 
-## Quick Web Usage
-
-### Option 1 — Single-File `Pofak-Color` (Zero Stacking!)
+Copy [Pofak-Color.woff2](dist/fonts/Pofak-Color.woff2) into your site's `/fonts/` directory.
 
 ```css
 @font-face {
-  font-family: 'Pofak Color';
-  src: url('dist/fonts/Pofak-Color.woff2') format('woff2');
+  font-family: "Pofak Color";
+  src: url("/fonts/Pofak-Color.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
 }
 
 .headline {
-  font-family: 'Pofak Color', sans-serif;
+  font-family: "Pofak Color", sans-serif;
+  font-weight: 900;
+  font-feature-settings: "ss01" 1;
 }
-
-/* Optional: override Fill (0), Outline (1), Shadow (2) colors */
-@font-palette-values --cream {
-  font-family: 'Pofak Color';
-  override-colors: 0 #FEF6E9, 1 #141414, 2 #141414;
-}
-.headline-cream { font-palette: --cream; }
 ```
 
-### Option 2 — Custom 3-Layer Stack (CSS / Figma)
+```html
+<h1 class="headline" lang="fa" dir="rtl">سلام، تهران!</h1>
+```
+
+<details>
+<summary>Customize the colors or stack three monochrome fonts</summary>
+
+Pofak Color includes three palettes. To choose your own colors, override palette entries 0 (fill), 1 (outline) and 2 (shadow).
 
 ```css
-@font-face { font-family: 'Pofak'; src: url('dist/fonts/Pofak-Regular.woff2') format('woff2'); }
-@font-face { font-family: 'Pofak Outline'; src: url('dist/fonts/Pofak-Outline.woff2') format('woff2'); }
-@font-face { font-family: 'Pofak Shadow'; src: url('dist/fonts/Pofak-Shadow.woff2') format('woff2'); }
-
-.pofak-stack {
-  display: inline-grid;
-  font-feature-settings: "kern" 1, "calt" 1;
+@font-palette-values --cream {
+  font-family: "Pofak Color";
+  override-colors: 0 #fef6e9, 1 #141414, 2 #e8312a;
 }
+
+.headline { font-palette: --cream; }
+```
+
+For independent layers, copy the following three WOFF2 files into `/fonts/`. Keep the decorative copies hidden from screen readers.
+
+```css
+@font-face { font-family: "Pofak"; src: url("/fonts/Pofak-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pofak Outline"; src: url("/fonts/Pofak-Outline.woff2") format("woff2"); }
+@font-face { font-family: "Pofak Shadow"; src: url("/fonts/Pofak-Shadow.woff2") format("woff2"); }
+
+.pofak-stack { display: inline-grid; font-weight: normal; }
 .pofak-stack > span { grid-area: 1 / 1; }
-.pofak-stack .shadow  { font-family: 'Pofak Shadow', sans-serif; color: #141414; }
-.pofak-stack .outline { font-family: 'Pofak Outline', sans-serif; color: #141414; }
-.pofak-stack .fill    { font-family: 'Pofak', sans-serif; color: #E8312A; }
+.pofak-stack .shadow  { font-family: "Pofak Shadow"; color: #141414; }
+.pofak-stack .outline { font-family: "Pofak Outline"; color: #141414; }
+.pofak-stack .fill    { font-family: "Pofak"; color: #e8312a; }
 ```
 
-> Do **not** include `"isol" 1, "init" 1, "medi" 1, "fina" 1` in CSS `font-feature-settings`; browsers handle Arabic/Persian positional shaping automatically.
-
----
-
-## Build From Source
-
-Requires Python 3.11+ and [`uv`](https://docs.astral.sh/uv/) (plus ImageMagick `magick` to render PNG posters).
-
-```bash
-uv venv .venv
-uv pip install --python .venv/bin/python -e .
-make all
+```html
+<span class="pofak-stack" lang="fa" dir="rtl">
+  <span class="shadow" aria-hidden="true">پفک</span>
+  <span class="outline" aria-hidden="true">پفک</span>
+  <span class="fill">پفک</span>
+</span>
 ```
 
-```bash
-make build    # Compile UFO3, OTF, TTF, WOFF2, COLR/CPAL, and release ZIP into dist/
-make posters  # Render promotional posters into assets/
-make preview  # Build standalone interactive tester at preview/index.html
+</details>
+
+## Build and test
+
+The font generator uses Python 3.11+, [uv](https://docs.astral.sh/uv/) and Make. Start in the repository root.
+
+```sh
+uv sync --no-install-project
+make build
+make test
+make preview
 ```
 
----
+Open [preview/index.html](preview/index.html) locally to try the embedded fonts. To regenerate the artwork, install ImageMagick with the `magick` command and run `make posters`. Run `.venv/bin/python src/render_mockups.py` for the photographic mockups.
 
-## Repository Structure
+The [Persian](src/glyphs_farsi.py) and [Latin](src/glyphs_latin.py) drawings use [shared components](src/components.py) and [geometry routines](src/geometry.py). The [OpenType rules](src/opentype.py) handle shaping. The [build script](src/build.py) generates [font files](dist/fonts/), [editable UFOs](dist/ufo/) and [SVGs](dist/svg/).
 
-- `src/config.py` — family metrics, palette tokens, weight slimming, outline/shadow constants
-- `src/geometry.py` — Taubin smoothing, Philip Schneider least-squares cubic Bézier fitter, optical concave filleting, hollow outline & 3D builders
-- `src/components.py` — shared Persian letterform primitives
-- `src/glyphs_farsi.py` — 32 Farsi letters, `لا` ligatures, Kashida, diacritics, `calt` alternates, Persian digits & punctuation
-- `src/glyphs_latin.py` — English `A–Z`, `a–z`, `0–9`, and punctuation
-- `src/opentype.py` — Adobe FEA generator (`GSUB`, `GPOS`, `GDEF`)
-- `dist/fonts/` — ready-to-install `.otf`, `.ttf`, `.woff2` binaries (including `Pofak-Color` & `Pofak-3D`)
-- `dist/ufo/` — editable UFO3 masters for Glyphs, RoboFont, or FontForge
-- `web/` — live showcase & download website deployed at [pofak.amiralibg.xyz](https://pofak.amiralibg.xyz)
-- `assets/` — showcase posters, font-cut diagram, and mascot artwork
+## Feedback and license
 
-## License
+If a letter looks off, [open an issue](https://github.com/amiralibg/pofak-font/issues/new) with the exact text, font style, app and a screenshot. For source changes, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Released under the [SIL Open Font License 1.1](OFL.txt) — 100% free and open source.
+Pofak is released under the [SIL Open Font License 1.1](OFL.txt).
