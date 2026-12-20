@@ -428,7 +428,7 @@
 
     /* Type tester */
     #tester .sec-head { align-items: center; margin-bottom: 20px; }
-    .reset-studio, .studio button, .studio select, .studio input, .studio summary { cursor: pointer; }
+    .reset-studio, .studio button, .studio input, .studio summary { cursor: pointer; }
     .reset-studio {
       display: inline-flex; align-items: center; gap: 6px; padding: 8px;
       border: 0; background: none; color: inherit; font-size: 14px; font-weight: 700;
@@ -456,9 +456,40 @@
       grid-area: preview; min-width: 0; align-self: start;
       padding: 20px 24px 12px; display: grid; gap: 14px;
     }
-    .writing select {
-      border: 0; font: inherit; color: var(--ink); background: transparent;
-      padding-block: 6px; max-width: 55%; font-size: 13px;
+    .samples { position: relative; }
+    .samples button {
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--ink); font: inherit; gap: 12px; padding: 6px 12px;
+      transition: background-color 150ms ease-out;
+    }
+    #examples {
+      min-height: 40px; background: var(--canvas); border: var(--edge);
+      border-radius: 20px; font-size: 13px;
+    }
+    #examples:hover, #examples[aria-expanded=true] { background: var(--yellow); }
+    #examples svg { transition: transform 180ms ease-out; }
+    #examples[aria-expanded=true] svg { transform: rotate(180deg); }
+    #sampleMenu {
+      position: absolute; z-index: 4; inset-inline-end: 0; top: calc(100% + 8px);
+      width: min(224px, 70vw); padding: 6px; overflow-y: auto;
+      overscroll-behavior: contain; background: var(--surface);
+      border: var(--edge); border-radius: 16px; box-shadow: 4px 4px var(--ink);
+      transform-origin: top left;
+    }
+    #sampleMenu.above { top: auto; bottom: calc(100% + 8px); transform-origin: bottom left; }
+    #sampleMenu button {
+      width: 100%; min-height: 44px; border: none; border-radius: 10px;
+      background: transparent; text-align: start;
+    }
+    #sampleMenu button:hover, #sampleMenu button:focus-visible { background: var(--canvas); }
+    #sampleMenu button:focus-visible { outline-offset: -2px; }
+    #sampleMenu button[aria-checked=true] { background: var(--yellow); }
+    #sampleMenu button[aria-checked=true]::after {
+      content: ""; width: 11px; height: 6px; border: solid currentColor;
+      border-width: 0 0 2px 2px; transform: translateY(-2px) rotate(-45deg);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #sampleMenu:not([hidden]) { animation: print-in 160ms ease-out; }
     }
     #textInput {
       display: block; width: 100%; font: 500 18px/1.6 var(--font-ui);
@@ -1225,16 +1256,21 @@
             <div class="writing">
               <div class="studio-row">
                 <label for="textInput">متن شما</label>
-                <select id="examples" aria-label="انتخاب متن نمونه">
-                  <option value="">متن‌های نمونه</option>
-                  <option value="سلام، تهران!">سلام، تهران!</option>
-                  <option value="چراغِ صبح و شب">صبح و شب</option>
-                  <option value="«تایپوگرافی» و «گرافیک»&#10;POFAK 2026">دوزبانه</option>
-                  <option value="ســلام، تــهران و پــفکِ مَحَبَّت!">کشیده و اعراب</option>
-                  <option value="چشمک، پنجره، شیرینی&#10;خانۀ ما، خانهٔ ما">نقطه و همزه</option>
-                  <option value="POFAK DISPLAY&#10;Open source">English</option>
-                  <option value="۰۱۲۳۴۵۶۷۸۹ · ۱۲٬۳۴۵٫۵٪&#10;0123456789 %">اعداد</option>
-                </select>
+                <div class="samples">
+                  <button type="button" id="examples" aria-haspopup="menu" aria-controls="sampleMenu" aria-expanded="false">
+                    <span>متن‌های نمونه</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                  <div id="sampleMenu" role="menu" aria-label="متن‌های نمونه" hidden>
+                    <button type="button" role="menuitemradio" tabindex="-1" data-text="سلام، تهران!">سلام، تهران!</button>
+                    <button type="button" role="menuitemradio" tabindex="-1" data-text="چراغِ صبح و شب">صبح و شب</button>
+                    <button type="button" role="menuitemradio" tabindex="-1" data-text="«تایپوگرافی» و «گرافیک»&#10;POFAK 2026">دوزبانه</button>
+                    <button type="button" role="menuitemradio" tabindex="-1" data-text="ســلام، تــهران و پــفکِ مَحَبَّت!">کشیده و اعراب</button>
+                    <button type="button" role="menuitemradio" tabindex="-1" data-text="چشمک، پنجره، شیرینی&#10;خانۀ ما، خانهٔ ما">نقطه و همزه</button>
+                    <button type="button" role="menuitemradio" tabindex="-1" data-text="POFAK DISPLAY&#10;Open source">English</button>
+                    <button type="button" role="menuitemradio" tabindex="-1" data-text="۰۱۲۳۴۵۶۷۸۹ · ۱۲٬۳۴۵٫۵٪&#10;0123456789 %">اعداد</button>
+                  </div>
+                </div>
               </div>
               <textarea dir="auto" rows="1" id="textInput" placeholder="اینجا بنویسید…" maxlength="600">سلام، تهران!</textarea>
             </div>
@@ -1789,17 +1825,72 @@
     window.addEventListener('resize', resizeInput);
     stage.addEventListener('click', () => input.focus());
     input.addEventListener('input', () => {
-      examples.value = '';
+      reflectSample();
       const word = input.value.normalize('NFD').replace(/\p{Mark}/gu, '').toLowerCase();
       const surprise = word === 'پفک' || word === 'pofak';
       editText(surprise);
       if (surprise) puffBurst(stage);
     });
-    examples.addEventListener('change', () => {
-      if (!examples.value) return;
-      input.value = examples.value;
-      editText(true);
+    const sampleMenu = field('sampleMenu');
+    const samples = [...sampleMenu.children];
+    const sampleLabel = examples.querySelector('span');
+    const defaultLabel = sampleLabel.textContent;
+    function reflectSample() {
+      const selected = samples.find(item => item.dataset.text === input.value);
+      for (const item of samples) item.setAttribute('aria-checked', String(item === selected));
+      sampleLabel.textContent = selected?.textContent || defaultLabel;
+    }
+    function positionSamples() {
+      if (sampleMenu.hidden) return;
+      const rect = examples.getBoundingClientRect();
+      const above = rect.top - document.querySelector('.nav').offsetHeight - 20;
+      const below = window.innerHeight - rect.bottom - 20;
+      const flip = below < sampleMenu.scrollHeight + 4 && above > below;
+      sampleMenu.classList.toggle('above', flip);
+      sampleMenu.style.maxHeight = Math.max(60, flip ? above : below) + 'px';
+    }
+    function closeSamples(restoreFocus = false) {
+      sampleMenu.hidden = true;
+      examples.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) examples.focus({ preventScroll: true });
+    }
+    function openSamples(start = sampleMenu.querySelector('[aria-checked=true]') || samples[0]) {
+      sampleMenu.hidden = false;
+      examples.setAttribute('aria-expanded', 'true');
+      positionSamples();
+      start.focus({ preventScroll: true });
+      start.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+    examples.onclick = () => sampleMenu.hidden ? openSamples() : closeSamples(true);
+    examples.onkeydown = event => {
+      if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      openSamples(event.key === 'ArrowUp' ? samples.at(-1) : samples[0]);
+    };
+    sampleMenu.onkeydown = event => {
+      const index = samples.indexOf(document.activeElement);
+      const targets = { ArrowDown: (index + 1) % samples.length,
+        ArrowUp: (index + samples.length - 1) % samples.length, Home: 0, End: samples.length - 1 };
+      if (event.key === 'Escape' || event.key === 'Tab') {
+        closeSamples(true);
+      } else if (Object.hasOwn(targets, event.key)) {
+        event.preventDefault();
+        samples[targets[event.key]].focus();
+      }
+    };
+    for (const item of samples) {
+      item.onclick = () => {
+        input.value = item.dataset.text;
+        reflectSample();
+        closeSamples(true);
+        editText(true);
+      };
+    }
+    document.addEventListener('pointerdown', event => {
+      if (!sampleMenu.hidden && !examples.parentElement.contains(event.target)) closeSamples();
     });
+    window.addEventListener('resize', positionSamples);
+    window.addEventListener('scroll', positionSamples, { passive: true });
     for (const button of styleButtons) {
       button.onclick = () => {
         if (style === button.dataset.style) return;
@@ -1843,6 +1934,8 @@
     }
     function resetStudio(animate) {
       studio.reset();
+      closeSamples();
+      reflectSample();
       field('fineTune').open = false;
       style = 'stack';
       applyPalette(palettes[0]);
