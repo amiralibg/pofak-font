@@ -37,6 +37,8 @@ def _shape_svg(
     direction: str = "rtl",
     script: str = "arab",
     language: str = "fa",
+    *,
+    separate_dots: bool = False,
 ) -> Tuple[str, float]:
     face = hb.Face(ttf_path.read_bytes())
     hb_font = hb.Font(face)
@@ -49,7 +51,7 @@ def _shape_svg(
     buf.direction = direction
     buf.script = script
     buf.language = language
-    hb.shape(hb_font, buf)
+    hb.shape(hb_font, buf, {"ss01": separate_dots})
 
     infos = buf.glyph_infos
     positions = buf.glyph_positions
@@ -83,13 +85,15 @@ def _layered(
     direction: str = "rtl",
     script: str = "arab",
     language: str = "fa",
+    *,
+    separate_dots: bool = False,
 ) -> str:
     reg = FONT_DIR / "Pofak-Regular.ttf"
     out = FONT_DIR / "Pofak-Outline.ttf"
     shd = FONT_DIR / "Pofak-Shadow.ttf"
-    g_s, _ = _shape_svg(shd, text, shadow, scale, cx, y, direction, script, language)
-    g_o, _ = _shape_svg(out, text, outline, scale, cx, y, direction, script, language)
-    g_f, _ = _shape_svg(reg, text, fill, scale, cx, y, direction, script, language)
+    g_s, _ = _shape_svg(shd, text, shadow, scale, cx, y, direction, script, language, separate_dots=separate_dots)
+    g_o, _ = _shape_svg(out, text, outline, scale, cx, y, direction, script, language, separate_dots=separate_dots)
+    g_f, _ = _shape_svg(reg, text, fill, scale, cx, y, direction, script, language, separate_dots=separate_dots)
     return "\n".join([g_s, g_o, g_f])
 
 
@@ -355,11 +359,11 @@ def render_social_card() -> Path:
     latin = ("ltr", "latn", "en")
     art.append('<g transform="translate(1140 377) rotate(-5)">')
     for word, width, y, color, args in [
-        ("پفک!", 645, -12, C_RED, ("rtl", "arab", "fa")),
-        ("POFAK", 746, 239, C_CREAM, latin),
+        ("پفک!", 555, -75, C_RED, ("rtl", "arab", "fa")),
+        ("POFAK", 704, 248, C_CREAM, latin),
     ]:
         _, advance = _shape_svg(font, word, color, 1, 0, 0, *args)
-        art.append(_layered(word, width / advance, 0, y, color, C_INK, C_INK, *args))
+        art.append(_layered(word, width / advance, 0, y, color, C_INK, C_INK, *args, separate_dots=args[1] == "arab"))
     art.append('</g>')
     art.append(f'<rect x="782" y="696" width="718" height="84" rx="42" fill="{C_INK}"/>')
     art.append(_shape_svg(font, "V1.5", C_YELLOW, .052, 870, 755, *latin)[0])
@@ -382,7 +386,7 @@ def render_launch_poster() -> Path:
         font = FONT_DIR / "Pofak-Regular.ttf"
         _, units = _shape_svg(font, text, color, 1, 0, 0, *args)
         if layered:
-            art.append(_layered(text, width / units, x, y, color, C_INK, C_INK, *args))
+            art.append(_layered(text, width / units, x, y, color, C_INK, C_INK, *args, separate_dots=args[1] == "arab"))
         else:
             art.append(_shape_svg(font, text, color, width / units, x, y, *args)[0])
 
