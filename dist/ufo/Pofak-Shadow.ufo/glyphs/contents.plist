@@ -94,6 +94,8 @@
     <string>arabicQ_uestion.glif</string>
     <key>arabicSemicolon</key>
     <string>arabicS_emicolon.glif</string>
+    <key>arabicThousands</key>
+    <string>arabicT_housands.glif</string>
     <key>at</key>
     <string>at.glif</string>
     <key>b</key>

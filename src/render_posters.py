@@ -145,7 +145,7 @@ def render_hero_banner() -> Path:
         _layered("«فونت آزاد فارسی و انگلیسی»", 0.068, 1066, 152, fill=C_RED),
         _layered("پُفَک!", 0.245, 1066, 396, fill=C_RED),
         _layered("POFAK 2026", 0.130, 1066, 566, fill=C_CREAM, direction="ltr", script="latn", language="en"),
-        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "SIL OFL 1.1 · 248 GLYPHS · 4 FONTS", C_YELLOW, 0.036, 1066, 668, direction="ltr", script="latn", language="en")[0],
+        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "SIL OFL 1.1 · 249 GLYPHS · 6 FONTS · COLR 3D", C_YELLOW, 0.032, 1066, 668, direction="ltr", script="latn", language="en")[0],
     ]
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">\n' + "\n".join(elems) + "\n</svg>"
     out_png = ASSETS_DIR / "hero-banner.png"
@@ -248,8 +248,8 @@ def render_bilingual_poster() -> Path:
         # Full 32-letter Farsi + Black vs Bold Text comparison
         _shape_svg(FONT_DIR / "Pofak-Regular.ttf", "آ ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض", C_INK, 0.068, 635, 1126)[0],
         _shape_svg(FONT_DIR / "Pofak-Regular.ttf", "ط ظ ع غ ف ق ک گ ل م ن و ه ی لا", C_INK, 0.068, 635, 1228)[0],
-        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "پفک بولد: خوانایی بالا برای متن‌ها و زیرنویس‌های فارسی!", C_RED, 0.052, 635, 1340)[0],
-        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "Pofak Bold: Clean companion weight for captions & UI.", C_INK, 0.044, 635, 1412, direction="ltr", script="latn", language="en")[0],
+        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "پفک بولد: وزن سبک‌تر برای زیرتیتر، برچسب و کپشن فارسی!", C_RED, 0.052, 635, 1340)[0],
+        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "Pofak Bold: Lighter display cut for subheadings & badges.", C_INK, 0.039, 635, 1412, direction="ltr", script="latn", language="en")[0],
     ]
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">\n' + "\n".join(elems) + "\n</svg>"
     out_png = ASSETS_DIR / "poster-bilingual.png"
@@ -265,17 +265,17 @@ def render_layers_diagram() -> Path:
     W, H = 1480, 560
     reg = FONT_DIR / "Pofak-Regular.ttf"
     out = FONT_DIR / "Pofak-Outline.ttf"
-    shd = FONT_DIR / "Pofak-Shadow.ttf"
+    f3d = FONT_DIR / "Pofak-3D.ttf"
 
     word = "پفک!"
     scale = 0.145
-    y_base = 335
+    y_base = 290
 
     cards = [
-        (46, 300, "#FFFFFF", "1. Pofak-Shadow"),
+        (46, 300, "#FFFFFF", "1. Pofak-Regular"),
         (396, 300, "#FFFFFF", "2. Pofak-Outline"),
-        (746, 300, "#FFFFFF", "3. Pofak-Regular"),
-        (1124, 310, C_YELLOW, "= Stacked 3D"),
+        (746, 300, "#FFFFFF", "3. Pofak-3D (Single)"),
+        (1124, 310, C_YELLOW, "4. Pofak-Color (COLR)"),
     ]
 
     elems = [
@@ -285,22 +285,14 @@ def render_layers_diagram() -> Path:
     ]
 
     for x, w, bg, _lbl in cards:
-        # Hard comic drop shadow + crisp solid ink border + card fill (100% renderer-proof!)
         elems.append(f'<rect x="{x+9}" y="73" width="{w}" height="388" rx="30" fill="{C_INK}"/>')
         elems.append(f'<rect x="{x-5}" y="59" width="{w+10}" height="398" rx="32" fill="{C_INK}"/>')
         elems.append(f'<rect x="{x}" y="64" width="{w}" height="388" rx="28" fill="{bg}"/>')
 
-    # + and = symbols between cards (rendered using Pofak!)
-    elems.append(_shape_svg(reg, "+", C_RED, 0.088, 371, 286, direction="ltr", script="latn", language="en")[0])
-    elems.append(_shape_svg(reg, "+", C_RED, 0.088, 721, 286, direction="ltr", script="latn", language="en")[0])
-    # Equal sign via two chunky pills
-    elems.append(f'<rect x="1062" y="242" width="44" height="16" rx="8" fill="{C_RED}" stroke="{C_INK}" stroke-width="3"/>')
-    elems.append(f'<rect x="1062" y="272" width="44" height="16" rx="8" fill="{C_RED}" stroke="{C_INK}" stroke-width="3"/>')
-
-    # Individual layers inside cards 1, 2, 3, and combined in card 4!
-    elems.append(_shape_svg(shd, word, C_INK, scale, 196, y_base)[0])
+    # Clean visual showcase: every single font cut is 100% readable standalone!
+    elems.append(_shape_svg(reg, word, C_RED, scale, 196, y_base)[0])
     elems.append(_shape_svg(out, word, C_INK, scale, 546, y_base)[0])
-    elems.append(_shape_svg(reg, word, C_RED, scale, 896, y_base)[0])
+    elems.append(_shape_svg(f3d, word, C_INK, scale, 896, y_base)[0])
     elems.append(_layered(word, scale, 1279, y_base, fill=C_RED))
 
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">\n' + "\n".join(elems) + "\n</svg>"
@@ -316,7 +308,7 @@ def render_layers_diagram() -> Path:
     except Exception:
         font_lbl = font_hdr = ImageFont.load_default()
 
-    hdr = "HOW POFAK STACKED LAYERS WORK — IDENTICAL METRICS & SHAPING ACROSS ALL 3 FONTS"
+    hdr = "READABLE STANDALONE CUTS + READY-TO-USE SINGLE-FILE COLR/CPAL 3D COLOR FONT"
     hb_box = draw.textbbox((0, 0), hdr, font=font_hdr)
     draw.text(((W - (hb_box[2] - hb_box[0])) * 0.5, 488), hdr, fill="#57534E", font=font_hdr)
 

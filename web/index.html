@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pofak (پُفَک) — Open-Source Farsi &amp; English Comic Display Font</title>
-  <meta name="description" content="Download Pofak — a free, open-source chunky bilingual Farsi &amp; English 3D layered comic display font (Black, Bold, Outline, Shadow) under SIL OFL 1.1." />
+  <meta name="description" content="Download Pofak v1.4 — a free, open-source bilingual Farsi &amp; English comic display font with ready-to-use single-file COLR 3D Color, monochrome 3D, Hollow Outline, Black, and Display Bold cuts under SIL OFL 1.1." />
   <meta property="og:title" content="Pofak (پُفَک) — Open-Source Farsi &amp; English Display Font" />
-  <meta property="og:description" content="Free 4-font layered comic display typeface for Farsi &amp; English (248 glyphs, SIL OFL 1.1)." />
-  <meta property="og:image" content="/assets/hero-banner.png" />
+  <meta property="og:description" content="Free 6-font open-source comic display typeface for Farsi &amp; English including single-file COLR 3D Color &amp; monochrome 3D cuts (249 glyphs, SIL OFL 1.1)." />
+  <meta property="og:image" content="/assets/hero-banner.png?v=1.4" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,32 +15,48 @@
   <style>
     @font-face {
       font-family: 'Pofak';
-      src: url('/fonts/Pofak-Regular.woff2') format('woff2'),
-           url('/fonts/Pofak-Regular.ttf') format('truetype');
+      src: url('/fonts/Pofak-Regular.woff2?v=1.4') format('woff2'),
+           url('/fonts/Pofak-Regular.ttf?v=1.4') format('truetype');
       font-weight: 900;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
-      font-family: 'Pofak Text';
-      src: url('/fonts/Pofak-Bold.woff2') format('woff2'),
-           url('/fonts/Pofak-Bold.ttf') format('truetype');
+      font-family: 'Pofak Bold';
+      src: url('/fonts/Pofak-Bold.woff2?v=1.4') format('woff2'),
+           url('/fonts/Pofak-Bold.ttf?v=1.4') format('truetype');
       font-weight: 700;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
+      font-family: 'Pofak 3D';
+      src: url('/fonts/Pofak-3D.woff2?v=1.4') format('woff2'),
+           url('/fonts/Pofak-3D.ttf?v=1.4') format('truetype');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
       font-family: 'Pofak Outline';
-      src: url('/fonts/Pofak-Outline.woff2') format('woff2'),
-           url('/fonts/Pofak-Outline.ttf') format('truetype');
+      src: url('/fonts/Pofak-Outline.woff2?v=1.4') format('woff2'),
+           url('/fonts/Pofak-Outline.ttf?v=1.4') format('truetype');
       font-weight: 900;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Pofak Shadow';
-      src: url('/fonts/Pofak-Shadow.woff2') format('woff2'),
-           url('/fonts/Pofak-Shadow.ttf') format('truetype');
+      src: url('/fonts/Pofak-Shadow.woff2?v=1.4') format('woff2'),
+           url('/fonts/Pofak-Shadow.ttf?v=1.4') format('truetype');
+      font-weight: 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Pofak Color';
+      src: url('/fonts/Pofak-Color.woff2?v=1.4') format('woff2'),
+           url('/fonts/Pofak-Color.ttf?v=1.4') format('truetype');
       font-weight: 900;
       font-style: normal;
       font-display: swap;
@@ -81,10 +97,23 @@
     }
 
     a { color: inherit; }
-    button, input { font-family: inherit; }
-    :focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 3px;
+    button, input, textarea { font-family: inherit; }
+
+    /* Zero outline on all form inputs */
+    input,
+    input:focus,
+    input:focus-visible,
+    textarea,
+    textarea:focus,
+    textarea:focus-visible {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
     }
 
     .container {
@@ -143,7 +172,7 @@
     }
     .nav-links a:hover { color: var(--ink); }
 
-    /* Buttons (Single chromatic accent rule!) */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -243,7 +272,7 @@
       margin: 20px 0 28px;
       font-size: 18px;
       color: var(--ink);
-      max-width: 560px;
+      max-width: 580px;
     }
     .hero-actions {
       display: flex;
@@ -255,7 +284,7 @@
       margin-top: 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       font-size: 13px;
       font-weight: 600;
       color: var(--ink-75);
@@ -331,13 +360,13 @@
     }
     #liveStack {
       font-size: var(--play-size);
-      line-height: 1.46;
+      line-height: 1.48;
       text-align: center;
     }
     #liveStack .l-shadow { color: var(--play-shadow); }
     #liveStack .l-outline { color: var(--play-outline); }
     #liveStack .l-fill { color: var(--play-fill); }
-    #liveStack.use-bold .l-fill { font-family: 'Pofak Text', sans-serif; }
+    #liveStack.use-bold .l-fill { font-family: 'Pofak Bold', sans-serif; }
     #liveStack.hide-shadow .l-shadow { opacity: 0; }
     #liveStack.hide-outline .l-outline { opacity: 0; }
     #liveStack.hide-fill .l-fill { opacity: 0; }
@@ -352,6 +381,10 @@
       padding: 14px 18px;
       font-size: 18px;
       text-align: center;
+      transition: background-color 0.15s ease;
+    }
+    .play-input:focus {
+      background: #FFFFFF;
     }
     .play-bar {
       margin-top: 14px;
@@ -418,17 +451,32 @@
       display: block;
       margin-bottom: 24px;
     }
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      direction: ltr;
+    }
     .code-box {
       position: relative;
       direction: ltr;
       background: var(--ink);
       color: var(--canvas);
       border-radius: var(--radius-card);
-      padding: 20px 24px;
+      padding: 20px 22px;
       overflow-x: auto;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.65;
+    }
+    .code-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--yellow);
+      margin-bottom: 10px;
     }
     .copy-btn {
       position: absolute;
@@ -438,8 +486,8 @@
       color: var(--ink);
       border: 2px solid var(--ink);
       border-radius: var(--radius-pill);
-      padding: 6px 14px;
-      font-size: 12px;
+      padding: 5px 12px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -447,23 +495,40 @@
     /* Downloads Grid */
     .dl-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
     }
     .dl-card {
       background: var(--surface);
       border: 3px solid var(--ink);
       border-radius: var(--radius-card);
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      position: relative;
+    }
+    .dl-card.featured {
+      background: var(--yellow);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .dl-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--ink);
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 4px;
     }
     .dl-sample {
-      font-size: 40px;
-      line-height: 1.3;
+      font-size: 46px;
+      line-height: 1.35;
       color: var(--ink);
+      font-feature-settings: "kern" 1, "calt" 1;
     }
     .dl-name {
       margin: 0;
@@ -474,8 +539,8 @@
       text-align: left;
     }
     .dl-desc {
-      margin: 4px 0 0;
-      font-size: 13px;
+      margin: 6px 0 0;
+      font-size: 13.5px;
       color: var(--ink-75);
     }
     .dl-links {
@@ -485,7 +550,7 @@
       direction: ltr;
     }
     .dl-links a {
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: var(--radius-pill);
       border: 2px solid var(--ink);
       font-family: 'Inter', sans-serif;
@@ -495,7 +560,7 @@
       background: var(--canvas);
       transition: background-color 0.14s ease;
     }
-    .dl-links a:hover { background: var(--yellow); }
+    .dl-links a:hover { background: var(--accent); color: var(--canvas); }
 
     /* Specimen & Posters */
     .specimen-card {
@@ -513,7 +578,7 @@
       line-height: 1.65;
     }
     .spec-row-bold {
-      font-family: 'Pofak Text', sans-serif;
+      font-family: 'Pofak Bold', sans-serif;
       font-size: clamp(24px, 3vw, 34px);
       line-height: 1.65;
       color: var(--accent);
@@ -578,18 +643,18 @@
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="Pofak Home">
         <span class="brand-mark">پُفَک!</span>
-        <span class="brand-sub">Pofak v1.3</span>
+        <span class="brand-sub">Pofak v1.4</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#tester">تست زنده</a>
-        <a href="#layers">لایه‌های سه‌بعدی</a>
-        <a href="#download">دانلود فونت</a>
+        <a href="#layers">نسخه‌های آماده و CSS</a>
+        <a href="#download">دانلود رایگان</a>
         <a href="#glyphs">حروف و اعداد</a>
         <a href="#posters">پوسترها</a>
         <a href="https://github.com/amiralibg/pofak-font" target="_blank" rel="noopener">GitHub</a>
       </nav>
-      <a class="btn btn-primary" href="/downloads/pofak-font-v1.3.zip" download="pofak-font-v1.3.zip">
-        دانلود رایگان v1.3
+      <a class="btn btn-primary" href="/downloads/pofak-font-v1.4.zip" download="pofak-font-v1.4.zip">
+        دانلود رایگان v1.4
       </a>
     </div>
   </header>
@@ -612,22 +677,22 @@
             </span>
           </h1>
           <p class="hero-lead">
-            فونت نمایشی کمیک و پُف‌دارِ دو‌زبانه برای پوستر، تیتر، کاور و طراحی گرافیک — با ۴ وزن و لایه هماهنگ (اصلی، بولد متنی، دورخط و سایه سه‌بعدی)، پشتیبانی کامل از حروف فارسی، انگلیسی، اعراب، کشیده و لیگچر «لا».
+            فونت نمایشی کمیک و پُف‌دارِ دو‌زبانه برای پوستر، تیتر، کاور و تامبنیل — شامل نسخه <strong>تک‌فایل رنگی سه‌بعدی آماده (COLR)</strong>، نسخه <strong>سه‌بعدی توخالی تک‌فایل</strong> و لایه‌های جداگانه با پشتیبانی کامل فارسی، انگلیسی، اعراب، کشیده و لیگچر «لا».
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="/downloads/pofak-font-v1.3.zip" download="pofak-font-v1.3.zip">
-              دانلود بسته کامل فونت (ZIP · 531 KB)
+            <a class="btn btn-primary" href="/downloads/pofak-font-v1.4.zip" download="pofak-font-v1.4.zip">
+              دانلود بسته کامل v1.4 (ZIP)
             </a>
             <a class="btn btn-ghost" href="https://github.com/amiralibg/pofak-font" target="_blank" rel="noopener">
               مشاهده سورس در GitHub
             </a>
           </div>
           <div class="hero-meta">
-            <span>248 Glyphs</span>
+            <span>249 Glyphs</span>
+            <span>·</span>
+            <span>6 Fonts (incl. COLR Color &amp; 3D)</span>
             <span>·</span>
             <span>OTF / TTF / WOFF2</span>
-            <span>·</span>
-            <span>32 Farsi + A–Z + ۰–۹ / 0–9</span>
           </div>
         </div>
         <div class="hero-art">
@@ -642,33 +707,33 @@
       <div class="container">
         <div class="sec-head">
           <h2 class="sec-title">آزمایشگاه زنده فونت پُفَک</h2>
-          <p class="sec-sub">متن دلخواه فارسی یا انگلیسی بنویسید، لایه‌ها و رنگ‌ها را تغییر دهید.</p>
+          <p class="sec-sub">متن دلخواه فارسی یا انگلیسی بنویسید، حالت تک‌لایه، توخالی یا سه‌بعدی را امتحان کنید.</p>
         </div>
 
         <div class="stage-shell">
           <div class="stage-card">
             <div class="pofak-stack" id="liveStack" dir="auto">
-              <span class="layer l-shadow" id="lShadow">عشق، آرامش و خوشحالی!
-چراغِ صبح و شب</span>
-              <span class="layer l-outline" id="lOutline">عشق، آرامش و خوشحالی!
-چراغِ صبح و شب</span>
-              <span class="layer l-fill" id="lFill">عشق، آرامش و خوشحالی!
-چراغِ صبح و شب</span>
+              <span class="layer l-shadow" id="lShadow">سلام، تهران! پُفَک و گرافیک!
+کتاب، کارگاه، رنگ و گفتگو</span>
+              <span class="layer l-outline" id="lOutline">سلام، تهران! پُفَک و گرافیک!
+کتاب، کارگاه، رنگ و گفتگو</span>
+              <span class="layer l-fill" id="lFill">سلام، تهران! پُفَک و گرافیک!
+کتاب، کارگاه، رنگ و گفتگو</span>
             </div>
           </div>
         </div>
 
         <label for="textInput" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">متن تست فونت</label>
-        <input id="textInput" class="play-input" dir="auto" type="text" value="عشق، آرامش و خوشحالی! چراغِ صبح و شب" placeholder="اینجا فارسی، اعراب، کشیده (ـ) یا English بنویسید..." />
+        <input id="textInput" class="play-input" dir="auto" type="text" value="سلام، تهران! پُفَک و گرافیک! کتاب، کارگاه، رنگ و گفتگو" placeholder="اینجا فارسی، اعراب، کشیده (ـ) یا English بنویسید..." />
 
         <div class="play-bar">
           <div class="chip-row" dir="rtl">
-            <button type="button" class="chip active" data-text="عشق، آرامش و خوشحالی!&#10;چراغِ صبح و شب">عشق و آرامش</button>
+            <button type="button" class="chip active" data-text="سلام، تهران! پُفَک و گرافیک!&#10;کتاب، کارگاه، رنگ و گفتگو">ک / گ و ویرگول</button>
+            <button type="button" class="chip" data-text="عشق، آرامش و خوشحالی!&#10;چراغِ صبح و شب">عشق و آرامش</button>
             <button type="button" class="chip" data-text="«تایپوگرافی» و «گرافیک»!&#10;POFAK 2026">گیومه + انگلیسی</button>
             <button type="button" class="chip" data-text="ســلام، تــهران و پــفکِ مَحَبَّت!">کشیده + اعراب</button>
-            <button type="button" class="chip" data-text="«تئو» گفت: ببین، شیرینی و پشتیبانی!">چیدمان نقطه‌ها</button>
             <button type="button" class="chip" data-text="POFAK DISPLAY 2026!&#10;open source">English</button>
-            <button type="button" class="chip" data-text="۰۱۲۳۴۵۶۷۸۹ ٪&#10;0123456789 %">اعداد</button>
+            <button type="button" class="chip" data-text="۰۱۲۳۴۵۶۷۸۹ · ۱۲٬۳۴۵ ٪&#10;0123456789 %">اعداد</button>
           </div>
           <div class="chip-row">
             <label class="ctrl"><span>Size</span><input id="sizeRange" type="range" min="36" max="136" value="84" /><span id="sizeVal">84px</span></label>
@@ -684,11 +749,13 @@
             <button type="button" class="chip active" id="btnFill">Fill</button>
             <button type="button" class="chip active" id="btnOutline">Outline</button>
             <button type="button" class="chip active" id="btnShadow">3D Shadow</button>
-            <button type="button" class="chip" id="btnBold">Bold Text Cut</button>
+            <button type="button" class="chip" id="btnHollow3d">Hollow 3D</button>
+            <button type="button" class="chip" id="btnBold">Display Bold</button>
           </div>
           <div class="chip-row">
             <button type="button" class="chip" id="themeYellow">Yellow + Red</button>
             <button type="button" class="chip" id="themeRiso">Red + Yellow</button>
+            <button type="button" class="chip" id="themeCream">Yellow + Cream</button>
             <button type="button" class="chip" id="themeDark">Midnight Ink</button>
           </div>
         </div>
@@ -698,21 +765,44 @@
     <section class="band" id="layers">
       <div class="container">
         <div class="sec-head">
-          <h2 class="sec-title">ساختار ۳ لایه بدون درز (Stackable Layers)</h2>
-          <p class="sec-sub">هر ۳ فونت متریک، کرنینگ و اتصالات دقیقاً یکسان دارند تا در فیگما، فتوشاپ، ایلاستریتور و CSS میلی‌متری روی هم بنشینند.</p>
+          <h2 class="sec-title">آماده در یک فایل — یا ترکیب دلخواه چندلایه</h2>
+          <p class="sec-sub">فونت <strong>Pofak-Color</strong> همه ۳ لایه را به‌صورت پیش‌فرض در یک فایل آماده دارد؛ برای برنامه‌های بدون پشتیبانی از Color Font هم <strong>Pofak-3D</strong> و <strong>Pofak-Outline</strong> کاملاً خوانا و مستقل هستند.</p>
         </div>
-        <img class="layers-img" src="/assets/poster-layers.png" alt="How Pofak Shadow, Outline, and Regular font layers stack cleanly" loading="lazy" />
-        <div class="code-box">
-          <button type="button" class="copy-btn" id="copyCss">Copy CSS</button>
-<pre id="cssCode" style="margin:0;">@font-face { font-family: 'Pofak'; src: url('Pofak-Regular.woff2') format('woff2'); }
+        <img class="layers-img" src="/assets/poster-layers.png?v=1.4" alt="Pofak Regular, Hollow Outline, single-file 3D, and COLR Color font styles" loading="lazy" />
+
+        <div class="code-grid">
+          <div class="code-box">
+            <div class="code-title">Option 1 — Single-File Pre-Stacked (COLR/CPAL)</div>
+            <button type="button" class="copy-btn" data-copy="cssColor">Copy</button>
+<pre id="cssColor" style="margin:0;">@font-face {
+  font-family: 'Pofak Color';
+  src: url('Pofak-Color.woff2') format('woff2');
+}
+
+/* Ready out of the box — zero layer stacking! */
+.headline { font-family: 'Pofak Color', sans-serif; }
+
+/* Optional: recolor Fill(0), Outline(1), Shadow(2) */
+@font-palette-values --cream {
+  font-family: 'Pofak Color';
+  override-colors: 0 #FEF6E9, 1 #141414, 2 #141414;
+}
+.headline-cream { font-palette: --cream; }</pre>
+          </div>
+
+          <div class="code-box">
+            <div class="code-title">Option 2 — Custom 3-Layer Stack (CSS / Figma)</div>
+            <button type="button" class="copy-btn" data-copy="cssStack">Copy</button>
+<pre id="cssStack" style="margin:0;">@font-face { font-family: 'Pofak'; src: url('Pofak-Regular.woff2') format('woff2'); }
 @font-face { font-family: 'Pofak Outline'; src: url('Pofak-Outline.woff2') format('woff2'); }
 @font-face { font-family: 'Pofak Shadow'; src: url('Pofak-Shadow.woff2') format('woff2'); }
 
-.pofak-stack { display: inline-grid; font-feature-settings: "kern" 1, "calt" 1; }
+.pofak-stack { display: inline-grid; }
 .pofak-stack &gt; span { grid-area: 1 / 1; }
-.pofak-stack .shadow  { font-family: 'Pofak Shadow', sans-serif; color: #141414; }
-.pofak-stack .outline { font-family: 'Pofak Outline', sans-serif; color: #141414; }
-.pofak-stack .fill    { font-family: 'Pofak', sans-serif; color: #E8312A; }</pre>
+.pofak-stack .shadow  { font-family: 'Pofak Shadow'; color: #141414; }
+.pofak-stack .outline { font-family: 'Pofak Outline'; color: #141414; }
+.pofak-stack .fill    { font-family: 'Pofak'; color: #E8312A; }</pre>
+          </div>
         </div>
       </div>
     </section>
@@ -720,62 +810,97 @@
     <section class="band" id="download">
       <div class="container">
         <div class="sec-head">
-          <h2 class="sec-title">دانلود فایل‌های فونت (رایگان و تجاری)</h2>
-          <a class="btn btn-primary" href="/downloads/pofak-font-v1.3.zip" download="pofak-font-v1.3.zip">
-            دانلود همه فایل‌ها یکجا (ZIP)
+          <div>
+            <h2 class="sec-title">دانلود فایل‌های فونت (رایگان و متن‌باز)</h2>
+            <p class="sec-sub">کاملاً آزاد و متن‌باز تحت مجوز SIL Open Font License 1.1 — رایگان برای همه پروژه‌ها.</p>
+          </div>
+          <a class="btn btn-primary" href="/downloads/pofak-font-v1.4.zip" download="pofak-font-v1.4.zip">
+            دانلود همه ۶ فونت یکجا (ZIP)
           </a>
         </div>
 
         <div class="dl-grid">
-          <article class="dl-card">
+          <article class="dl-card featured">
             <div>
-              <div class="dl-sample" style="font-family:'Pofak',sans-serif; color:var(--accent);">پُفَک!</div>
-              <h3 class="dl-name">Pofak-Regular (Black)</h3>
-              <p class="dl-desc">لایه اصلی تیتر و پوستر با ضدفرم‌های خطی تمیز.</p>
+              <span class="dl-badge">پیشنهادی · تک‌فایل آماده (Pre-Stacked)</span>
+              <div class="dl-sample" style="font-family:'Pofak Color',sans-serif;">پُفَک!</div>
+              <h3 class="dl-name">Pofak-Color (COLR/CPAL)</h3>
+              <p class="dl-desc">نسخه سه‌بعدیِ آماده در یک فایل! بدون نیاز به روی‌هم‌گذاری لایه، مستقیماً با دورخط و سایه در فتوشاپ، ایلاستریتور، فیگما، macOS و مرورگرها کار می‌کند.</p>
             </div>
             <div class="dl-links">
-              <a href="/fonts/Pofak-Regular.otf" download>OTF</a>
-              <a href="/fonts/Pofak-Regular.ttf" download>TTF</a>
-              <a href="/fonts/Pofak-Regular.woff2" download>WOFF2</a>
+              <a href="/fonts/Pofak-Color.ttf?v=1.4" download="Pofak-Color.ttf">TTF</a>
+              <a href="/fonts/Pofak-Color.woff2?v=1.4" download="Pofak-Color.woff2">WOFF2</a>
             </div>
           </article>
 
           <article class="dl-card">
             <div>
-              <div class="dl-sample" style="font-family:'Pofak Text',sans-serif;">پُفَک!</div>
-              <h3 class="dl-name">Pofak-Bold (Text Cut)</h3>
-              <p class="dl-desc">وزن خواناتر و بازتر برای زیرنویس، توضیح و چندخطی.</p>
+              <span class="dl-badge">تک‌فایل · سازگار با همه برنامه‌ها</span>
+              <div class="dl-sample" style="font-family:'Pofak 3D',sans-serif;">پُفَک!</div>
+              <h3 class="dl-name">Pofak-3D (Hollow 3D)</h3>
+              <p class="dl-desc">دورخط + سایه سه‌بعدی توخالی و کاملاً خوانا در یک فایل تک‌رنگ؛ مناسب برای همه نرم‌افزارها (حتی پریمیر، افتر افکت و کپ‌کات).</p>
             </div>
             <div class="dl-links">
-              <a href="/fonts/Pofak-Bold.otf" download>OTF</a>
-              <a href="/fonts/Pofak-Bold.ttf" download>TTF</a>
-              <a href="/fonts/Pofak-Bold.woff2" download>WOFF2</a>
+              <a href="/fonts/Pofak-3D.otf?v=1.4" download="Pofak-3D.otf">OTF</a>
+              <a href="/fonts/Pofak-3D.ttf?v=1.4" download="Pofak-3D.ttf">TTF</a>
+              <a href="/fonts/Pofak-3D.woff2?v=1.4" download="Pofak-3D.woff2">WOFF2</a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <div class="dl-sample" style="font-family:'Pofak',sans-serif; color:var(--accent);">پُفَک!</div>
+              <h3 class="dl-name">Pofak-Regular (Black)</h3>
+              <p class="dl-desc">وزن اصلی و توپُر برای تیتر، پوستر، لوگو و لایه رنگ (Fill) در ترکیب چندلایه.</p>
+            </div>
+            <div class="dl-links">
+              <a href="/fonts/Pofak-Regular.otf?v=1.4" download="Pofak-Regular.otf">OTF</a>
+              <a href="/fonts/Pofak-Regular.ttf?v=1.4" download="Pofak-Regular.ttf">TTF</a>
+              <a href="/fonts/Pofak-Regular.woff2?v=1.4" download="Pofak-Regular.woff2">WOFF2</a>
+            </div>
+          </article>
+
+          <article class="dl-card">
+            <div>
+              <div class="dl-sample" style="font-family:'Pofak Bold',sans-serif;">پُفَک!</div>
+              <h3 class="dl-name">Pofak-Bold (Display Bold)</h3>
+              <p class="dl-desc">وزن سبک‌تر نمایشی با ضدفرم‌های بازتر برای زیرتیتر، برچسب (Badge) و کپشن‌های کوتاه.</p>
+            </div>
+            <div class="dl-links">
+              <a href="/fonts/Pofak-Bold.otf?v=1.4" download="Pofak-Bold.otf">OTF</a>
+              <a href="/fonts/Pofak-Bold.ttf?v=1.4" download="Pofak-Bold.ttf">TTF</a>
+              <a href="/fonts/Pofak-Bold.woff2?v=1.4" download="Pofak-Bold.woff2">WOFF2</a>
             </div>
           </article>
 
           <article class="dl-card">
             <div>
               <div class="dl-sample" style="font-family:'Pofak Outline',sans-serif;">پُفَک!</div>
-              <h3 class="dl-name">Pofak-Outline</h3>
-              <p class="dl-desc">دورخط یکپارچه کمیک (پشت لایه Regular قرار می‌گیرد).</p>
+              <h3 class="dl-name">Pofak-Outline (Hollow)</h3>
+              <p class="dl-desc">دورخط توخالی کمیک — هم به‌تنهایی کاملاً خواناست و هم بدون درز با لایه Regular ترکیب می‌شود.</p>
             </div>
             <div class="dl-links">
-              <a href="/fonts/Pofak-Outline.otf" download>OTF</a>
-              <a href="/fonts/Pofak-Outline.ttf" download>TTF</a>
-              <a href="/fonts/Pofak-Outline.woff2" download>WOFF2</a>
+              <a href="/fonts/Pofak-Outline.otf?v=1.4" download="Pofak-Outline.otf">OTF</a>
+              <a href="/fonts/Pofak-Outline.ttf?v=1.4" download="Pofak-Outline.ttf">TTF</a>
+              <a href="/fonts/Pofak-Outline.woff2?v=1.4" download="Pofak-Outline.woff2">WOFF2</a>
             </div>
           </article>
 
           <article class="dl-card">
             <div>
-              <div class="dl-sample" style="font-family:'Pofak Shadow',sans-serif;">پُفَک!</div>
-              <h3 class="dl-name">Pofak-Shadow</h3>
-              <p class="dl-desc">سایه سه‌بعدی اکسترود شده (پشت لایه Outline قرار می‌گیرد).</p>
+              <div class="dl-sample">
+                <span class="pofak-stack" dir="rtl">
+                  <span class="layer l-shadow" style="color:#141414;">پُفَک!</span>
+                  <span class="layer l-fill" style="color:rgba(20,20,20,0.14);">پُفَک!</span>
+                </span>
+              </div>
+              <h3 class="dl-name">Pofak-Shadow (3D Layer)</h3>
+              <p class="dl-desc">نوار سایه سه‌بعدی اکسترود شده برای زمانی که می‌خواهید رنگ سایه را جدا از رنگ دورخط انتخاب کنید.</p>
             </div>
             <div class="dl-links">
-              <a href="/fonts/Pofak-Shadow.otf" download>OTF</a>
-              <a href="/fonts/Pofak-Shadow.ttf" download>TTF</a>
-              <a href="/fonts/Pofak-Shadow.woff2" download>WOFF2</a>
+              <a href="/fonts/Pofak-Shadow.otf?v=1.4" download="Pofak-Shadow.otf">OTF</a>
+              <a href="/fonts/Pofak-Shadow.ttf?v=1.4" download="Pofak-Shadow.ttf">TTF</a>
+              <a href="/fonts/Pofak-Shadow.woff2?v=1.4" download="Pofak-Shadow.woff2">WOFF2</a>
             </div>
           </article>
         </div>
@@ -785,12 +910,12 @@
     <section class="band" id="glyphs">
       <div class="container">
         <div class="sec-head">
-          <h2 class="sec-title">پوشش کامل حروف و اعداد (۲۴۸ گلیف)</h2>
-          <p class="sec-sub">۳۲ حرف فارسی، لیگچرهای لا و لآ، کشیده، ۹ اعراب فارسی، حروف بزرگ و کوچک انگلیسی و اعداد فارسی و لاتین.</p>
+          <h2 class="sec-title">پوشش کامل حروف و اعداد (۲۴۹ گلیف)</h2>
+          <p class="sec-sub">۳۲ حرف فارسی، لیگچرهای لا و لآ، کشیده، ۹ اعراب فارسی، ویرگول و جداکننده هزارگان، حروف انگلیسی و اعداد فارسی و لاتین.</p>
         </div>
         <div class="specimen-card">
           <div class="spec-row-fa">آ ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی لا</div>
-          <div class="spec-row-bold">۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ٪ « » ! ؟ ، . — ســلام پُفَکِ مَحَبَّت</div>
+          <div class="spec-row-bold">۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ٪ « » ! ؟ ، ٬ . — ســلام پُفَکِ مَحَبَّت</div>
           <div class="spec-row-en">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>a b c d e f g h i j k l m n o p q r s t u v w x y z · 0123456789</div>
         </div>
       </div>
@@ -803,8 +928,8 @@
           <p class="sec-sub">همه متن‌های داخل پوسترها مستقیماً با فایل فونت Pofak رندر شده‌اند.</p>
         </div>
         <div class="poster-grid">
-          <img src="/assets/poster-farsi.png" alt="Pofak Farsi Typography Poster" loading="lazy" />
-          <img src="/assets/poster-bilingual.png" alt="Pofak Bilingual Specimen Poster" loading="lazy" />
+          <img src="/assets/poster-farsi.png?v=1.4" alt="Pofak Farsi Typography Poster" loading="lazy" />
+          <img src="/assets/poster-bilingual.png?v=1.4" alt="Pofak Bilingual Specimen Poster" loading="lazy" />
         </div>
       </div>
     </section>
@@ -819,7 +944,7 @@
         </div>
       </div>
       <div class="footer-links">
-        <a href="/downloads/pofak-font-v1.3.zip" download="pofak-font-v1.3.zip">Download ZIP</a>
+        <a href="/downloads/pofak-font-v1.4.zip" download="pofak-font-v1.4.zip">Download ZIP</a>
         <a href="https://github.com/amiralibg/pofak-font" target="_blank" rel="noopener">GitHub Repo</a>
         <a href="https://github.com/amiralibg/pofak-font/blob/main/OFL.txt" target="_blank" rel="noopener">SIL OFL 1.1</a>
       </div>
@@ -839,6 +964,12 @@
     const shadowInput = document.getElementById('shadowColor');
     const bgInput = document.getElementById('bgColor');
     const root = document.documentElement;
+
+    const btnFill = document.getElementById('btnFill');
+    const btnOutline = document.getElementById('btnOutline');
+    const btnShadow = document.getElementById('btnShadow');
+    const btnHollow3d = document.getElementById('btnHollow3d');
+    const btnBold = document.getElementById('btnBold');
 
     function syncText(val) {
       lFill.textContent = val;
@@ -874,33 +1005,60 @@
 
     document.getElementById('themeYellow').addEventListener('click', () => setTheme('#FFD63C', '#FEF6E9', '#E8312A', '#141414', '#141414'));
     document.getElementById('themeRiso').addEventListener('click', () => setTheme('#E8312A', '#FEF6E9', '#FFD63C', '#141414', '#141414'));
+    document.getElementById('themeCream').addEventListener('click', () => setTheme('#FFD63C', '#FFD63C', '#FEF6E9', '#141414', '#141414'));
     document.getElementById('themeDark').addEventListener('click', () => setTheme('#141418', '#1F1F26', '#FEF6E9', '#141414', '#E8312A'));
 
-    function bindToggle(id, cls) {
-      const btn = document.getElementById(id);
+    function syncLayerClasses() {
+      liveStack.classList.toggle('hide-fill', !btnFill.classList.contains('active'));
+      liveStack.classList.toggle('hide-outline', !btnOutline.classList.contains('active'));
+      liveStack.classList.toggle('hide-shadow', !btnShadow.classList.contains('active'));
+      liveStack.classList.toggle('use-bold', btnBold.classList.contains('active'));
+      btnHollow3d.classList.toggle(
+        'active',
+        !btnFill.classList.contains('active') &&
+        btnOutline.classList.contains('active') &&
+        btnShadow.classList.contains('active')
+      );
+    }
+
+    [btnFill, btnOutline, btnShadow].forEach((btn) => {
       btn.addEventListener('click', () => {
         btn.classList.toggle('active');
-        liveStack.classList.toggle(cls, !btn.classList.contains('active'));
+        if (btn === btnOutline || btn === btnShadow) {
+          btnBold.classList.remove('active');
+        }
+        syncLayerClasses();
       });
-    }
-    bindToggle('btnFill', 'hide-fill');
-    bindToggle('btnOutline', 'hide-outline');
-    bindToggle('btnShadow', 'hide-shadow');
+    });
 
-    const btnBold = document.getElementById('btnBold');
-    btnBold.addEventListener('click', () => {
-      btnBold.classList.toggle('active');
-      const isBold = btnBold.classList.contains('active');
-      liveStack.classList.toggle('use-bold', isBold);
-      if (isBold) {
-        document.getElementById('btnOutline').classList.remove('active');
-        document.getElementById('btnShadow').classList.remove('active');
-        liveStack.classList.add('hide-outline', 'hide-shadow');
+    btnHollow3d.addEventListener('click', () => {
+      const next = !btnHollow3d.classList.contains('active');
+      btnBold.classList.remove('active');
+      if (next) {
+        btnFill.classList.remove('active');
+        btnOutline.classList.add('active');
+        btnShadow.classList.add('active');
       } else {
-        document.getElementById('btnOutline').classList.add('active');
-        document.getElementById('btnShadow').classList.add('active');
-        liveStack.classList.remove('hide-outline', 'hide-shadow');
+        btnFill.classList.add('active');
+        btnOutline.classList.add('active');
+        btnShadow.classList.add('active');
       }
+      syncLayerClasses();
+    });
+
+    btnBold.addEventListener('click', () => {
+      const next = !btnBold.classList.contains('active');
+      btnBold.classList.toggle('active', next);
+      if (next) {
+        btnFill.classList.add('active');
+        btnOutline.classList.remove('active');
+        btnShadow.classList.remove('active');
+      } else {
+        btnFill.classList.add('active');
+        btnOutline.classList.add('active');
+        btnShadow.classList.add('active');
+      }
+      syncLayerClasses();
     });
 
     document.querySelectorAll('[data-text]').forEach((btn) => {
@@ -913,16 +1071,18 @@
       });
     });
 
-    const copyBtn = document.getElementById('copyCss');
-    copyBtn.addEventListener('click', async () => {
-      const code = document.getElementById('cssCode').textContent;
-      try {
-        await navigator.clipboard.writeText(code);
-        copyBtn.textContent = 'Copied!';
-        setTimeout(() => { copyBtn.textContent = 'Copy CSS'; }, 1800);
-      } catch {
-        copyBtn.textContent = 'Select & copy';
-      }
+    document.querySelectorAll('[data-copy]').forEach((copyBtn) => {
+      copyBtn.addEventListener('click', async () => {
+        const targetId = copyBtn.getAttribute('data-copy');
+        const code = document.getElementById(targetId).textContent;
+        try {
+          await navigator.clipboard.writeText(code);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
+        } catch {
+          copyBtn.textContent = 'Select & copy';
+        }
+      });
     });
   </script>
 </body>

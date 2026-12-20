@@ -24,7 +24,7 @@ from geometry import (
     union,
 )
 
-JOIN_RIGHT_OVERLAP = 18
+JOIN_RIGHT_OVERLAP = 3
 
 
 # ---------------------------------------------------------------------------
@@ -131,9 +131,9 @@ def tooth_init_body(extra_width: int = 0) -> Tuple[pathops.Path, int]:
 
 def tooth_medi_body(extra_width: int = 0) -> Tuple[pathops.Path, int]:
     """Medial tooth: sleek, symmetrical rounded scallop rising cleanly from baseline."""
-    adv = 205 + extra_width
+    adv = 232 + extra_width
     bridge = join_bridge(-JOIN_OVERLAP, adv + JOIN_RIGHT_OVERLAP)
-    bump = ellipse_path(102 + extra_width * 0.5, 204, 72, 132, angle_deg=0.0, squircle=0.60)
+    bump = ellipse_path(116 + extra_width * 0.5, 200, 72, 134, angle_deg=0.0, squircle=0.60)
     return union([bridge, bump]), adv
 
 
@@ -181,39 +181,39 @@ def boat_fina_body() -> Tuple[pathops.Path, int]:
 
 def deep_bowl_isol_body() -> Tuple[pathops.Path, int]:
     """Deep, open-mouthed plump horseshoe bowl for Nun/Qaf/Seen/Sad/Lam."""
-    adv = 450
+    adv = 472
     spine = [
-        (362, 304),
-        (354, 72),
-        (226, -24),
-        (98, 72),
-        (92, 314),
+        (382, 308),
+        (372, 72),
+        (236, -24),
+        (100, 72),
+        (92, 318),
     ]
     body = tapered_stroke(
         spine,
-        widths=[178, 206, 224, 204, 176],
+        widths=[172, 202, 220, 200, 172],
         cap_roundness=0.58,
-        samples_per_seg=20,
+        samples_per_seg=22,
     )
     return body, adv
 
 
 def deep_bowl_fina_body() -> Tuple[pathops.Path, int]:
     """Final deep bowl connecting smoothly from right."""
-    adv = 465
-    bridge = join_bridge(325, adv + JOIN_RIGHT_OVERLAP, belly_dip=-6.0)
+    adv = 486
+    bridge = join_bridge(340, adv + JOIN_RIGHT_OVERLAP, belly_dip=-6.0)
     spine = [
-        (388, 114),
-        (358, 48),
-        (226, -24),
-        (98, 72),
-        (92, 314),
+        (408, 114),
+        (374, 48),
+        (236, -24),
+        (100, 72),
+        (92, 318),
     ]
     bowl = tapered_stroke(
         spine,
-        widths=[190, 206, 224, 204, 176],
+        widths=[188, 202, 220, 200, 172],
         cap_roundness=0.58,
-        samples_per_seg=20,
+        samples_per_seg=22,
     )
     return union([bridge, bowl]), adv
 
@@ -241,20 +241,20 @@ def reh_isol_body() -> Tuple[pathops.Path, int]:
 
 
 def reh_fina_body() -> Tuple[pathops.Path, int]:
-    """Final Reh / Zeh / Jeh curving smoothly down-left from baseline."""
-    adv = 335
-    bridge = join_bridge(210, adv + JOIN_RIGHT_OVERLAP, belly_dip=-4.0)
+    """Final Reh / Zeh / Jeh curving smoothly down-left from baseline (safe right clearance!)."""
+    adv = 392
+    bridge = join_bridge(230, adv + JOIN_RIGHT_OVERLAP)
     spine = [
-        (294, 102),
-        (242, 42),
-        (168, -24),
-        (72, -74),
+        (308, 102),
+        (252, 42),
+        (174, -24),
+        (76, -74),
     ]
     sweep = tapered_stroke(
         spine,
-        widths=[192, 214, 208, 160],
+        widths=[186, 208, 202, 158],
         cap_roundness=0.58,
-        samples_per_seg=20,
+        samples_per_seg=22,
     )
     return union([bridge, sweep]), adv
 
@@ -271,16 +271,9 @@ def slit_head_blob(
     slit_dx: float = 0.0,
     slit_dy: float = 0.0,
 ) -> Tuple[pathops.Path, pathops.Path]:
-    """Return (outer_head_blob, crisp_readable_teardrop_slit)."""
-    outer = ellipse_path(cx, cy, rx, ry, angle_deg=-5.0, squircle=0.62)
-    slit = slit_cut(
-        [
-            (cx + slit_dx - 14, cy + slit_dy + 42),
-            (cx + slit_dx + 6, cy + slit_dy + 2),
-            (cx + slit_dx - 10, cy + slit_dy - 40),
-        ],
-        widths=[30.0, 36.0, 26.0],
-    )
+    """Return (outer_head_blob, crisp_centered_teardrop_counter)."""
+    outer = ellipse_path(cx, cy, rx, ry, angle_deg=-4.0, squircle=0.60)
+    slit = ellipse_path(cx + slit_dx, cy + slit_dy, 26.0, 42.0, angle_deg=-6.0, squircle=0.58)
     return outer, slit
 
 
@@ -307,76 +300,63 @@ def almond_loop(cx: float, cy: float, rx: float = 192.0, ry: float = 136.0) -> T
 # ---------------------------------------------------------------------------
 
 def hah_isol_body() -> Tuple[pathops.Path, int]:
-    """Isolated ح/ج/چ/خ: smooth arched comic roof sweeping cleanly into an open C-belly."""
-    adv = 495
-    # Stroke 1: graceful arched comic roof on top
+    """Isolated ح/ج/چ/خ: smooth arched comic roof sweeping cleanly into a roomy open C-belly."""
+    adv = 505
     roof = tapered_stroke(
-        [(104, 326), (242, 382), (376, 352)],
-        widths=[164, 180, 178],
-        cap_roundness=0.56,
-        samples_per_seg=18,
-    )
-    # Stroke 2: clean sweeping deep C-belly naturally open on the right (no hacked cutouts!)
-    belly = tapered_stroke(
-        [(368, 344), (218, 242), (118, 92), (146, -42), (288, -76), (406, -24)],
-        widths=[174, 184, 200, 212, 218, 184],
+        [(104, 344), (244, 398), (382, 366)],
+        widths=[158, 174, 172],
         cap_roundness=0.58,
         samples_per_seg=22,
+    )
+    belly = tapered_stroke(
+        [(372, 356), (218, 250), (114, 96), (144, -48), (294, -84), (418, -28)],
+        widths=[168, 178, 194, 206, 212, 180],
+        cap_roundness=0.58,
+        samples_per_seg=24,
     )
     return union([roof, belly]), adv
 
 
 def hah_init_body() -> Tuple[pathops.Path, int]:
-    """Initial حـ/جـ/چـ/خـ: silky arched Persian brow flowing seamlessly into unbroken baseline."""
-    adv = 435
-    bridge = join_bridge(-JOIN_OVERLAP, 338)
-    roof = tapered_stroke(
-        [(104, 332), (248, 378), (354, 286), (295, 114)],
-        widths=[162, 178, 182, 188],
+    """Initial حـ/جـ/چـ/خـ: graceful open-mouthed Persian arch gliding onto unbroken baseline."""
+    adv = 475
+    bridge = join_bridge(-JOIN_OVERLAP, 365)
+    arch = tapered_stroke(
+        [(98, 356), (248, 404), (382, 298), (332, 108)],
+        widths=[152, 168, 174, 180],
         cap_roundness=0.58,
-        samples_per_seg=28,
+        samples_per_seg=26,
     )
-    body = union([bridge, roof])
-    throat = slit_cut(
-        [(20, 218), (144, 226), (192, 206)],
-        widths=[38.0, 32.0, 20.0],
-    )
-    return diff(body, [throat]), adv
+    return union([bridge, arch]), adv
 
 
 def hah_medi_body() -> Tuple[pathops.Path, int]:
-    """Medial ـحـ/ـجـ/ـچـ/ـخـ: silky right-to-left connection with poised arched comic brow."""
-    adv = 430
+    """Medial ـحـ/ـجـ/ـچـ/ـخـ: smooth right-to-left connection with poised open Persian arch."""
+    adv = 505
     bridge = join_bridge(-JOIN_OVERLAP, adv + JOIN_RIGHT_OVERLAP)
-    roof = tapered_stroke(
-        [(98, 330), (240, 376), (346, 282), (290, 114)],
-        widths=[162, 178, 182, 188],
+    arch = tapered_stroke(
+        [(98, 356), (248, 404), (380, 296), (330, 108)],
+        widths=[152, 168, 174, 180],
         cap_roundness=0.58,
-        samples_per_seg=28,
+        samples_per_seg=26,
     )
-    body = union([bridge, roof])
-    throat = slit_cut(
-        [(18, 218), (138, 224), (184, 206)],
-        widths=[36.0, 30.0, 20.0],
-    )
-    return diff(body, [throat]), adv
+    return union([bridge, arch]), adv
 
 
 def hah_fina_body() -> Tuple[pathops.Path, int]:
-    """Final ـح/ـج/ـچ/ـخ: smooth entry from right into arched roof & clean open C-belly!"""
-    adv = 515
-    bridge = join_bridge(345, adv + JOIN_RIGHT_OVERLAP, belly_dip=-6.0)
-    # Rise smoothly from right baseline into the roof, then sweep cleanly into open C-belly!
+    """Final ـح/ـج/ـچ/ـخ: smooth entry from right into arched roof & roomy open C-belly."""
+    adv = 525
+    bridge = join_bridge(350, adv + JOIN_RIGHT_OVERLAP, belly_dip=-6.0)
     entry_roof = tapered_stroke(
-        [(430, 118), (376, 334), (195, 356)],
-        widths=[186, 178, 170],
-        cap_roundness=0.56,
-        samples_per_seg=18,
-    )
-    belly = tapered_stroke(
-        [(270, 316), (124, 148), (132, -32), (274, -76), (402, -26)],
-        widths=[180, 198, 212, 218, 184],
+        [(438, 118), (382, 348), (195, 372)],
+        widths=[182, 172, 166],
         cap_roundness=0.58,
         samples_per_seg=22,
+    )
+    belly = tapered_stroke(
+        [(274, 332), (120, 152), (132, -38), (282, -84), (414, -30)],
+        widths=[174, 192, 206, 212, 180],
+        cap_roundness=0.58,
+        samples_per_seg=24,
     )
     return union([bridge, entry_roof, belly]), adv

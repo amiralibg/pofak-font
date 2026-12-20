@@ -10,7 +10,7 @@ LABEL org.opencontainers.image.title="Pofak Font Showcase & Download Site" \
 COPY --chown=101:101 deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --chown=101:101 web/ /usr/share/nginx/html/
 COPY --chown=101:101 dist/fonts/ /usr/share/nginx/html/fonts/
-COPY --chown=101:101 dist/pofak-font-v1.3.zip /usr/share/nginx/html/downloads/pofak-font-v1.3.zip
+COPY --chown=101:101 dist/pofak-font-v1.4.zip /usr/share/nginx/html/downloads/pofak-font-v1.4.zip
 COPY --chown=101:101 assets/ /usr/share/nginx/html/assets/
 
 USER 101

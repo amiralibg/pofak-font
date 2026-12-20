@@ -6,26 +6,28 @@
 
 **Live Demo & Download Website:** [https://pofak.amiralibg.xyz](https://pofak.amiralibg.xyz)
 
-**Pofak** is an open-source, chunky cartoon-pop bilingual typeface for **Farsi & English**, engineered from scratch in Python (`skia-pathops`, `ufoLib2`, `ufo2ft`) and released under the **SIL Open Font License 1.1**.
+**Pofak** is an open-source, ultra-smooth cartoon-pop bilingual display typeface for **Farsi & English**, engineered in Python (`skia-pathops`, `ufoLib2`, `ufo2ft`, `fontTools`) with Taubin curvature smoothing, Philip Schneider least-squares cubic Bézier fitting, and optical concave-corner filleting. Released under the **SIL Open Font License 1.1**.
 
-It ships as a **4-font family** with **248 glyphs**: full 32-letter Farsi, English (`A–Z`, `a–z`), Persian & Western digits (`۰–۹`, `0–9`), mandatory `لا` ligatures, stretchable Kashida (`ـ`), all 9 Persian diacritics (`َ ِ ُ ّ ْ ً ٍ ٌ ٰ`), and automatic contextual dot-clearance alternates (`calt`).
+It ships as a **6-font family** with **249 glyphs**: full 32-letter Farsi, English (`A–Z`, `a–z`), Persian & Western digits (`۰–۹`, `0–9`), authentic Persian comma (`،`) and thousands separator (`٬`), mandatory `لا` ligatures, stretchable Kashida (`ـ`), all 9 Persian diacritics (`َ ِ ُ ّ ْ ً ٍ ٌ ٰ`), and automatic contextual dot-clearance alternates (`calt`).
 
 ---
 
-## Stacked 3D Comic Layers
+## Single-File Ready-to-Use & Stackable Cuts
 
 <p align="center">
-  <img src="assets/poster-layers.png" alt="How Pofak's 3 stackable font layers combine" width="100%" />
+  <img src="assets/poster-layers.png" alt="Pofak Regular, Hollow Outline, Single-File 3D, and COLR Color styles" width="100%" />
 </p>
 
 | Font | Role | Formats |
 | --- | --- | --- |
-| `Pofak-Regular` | Ultra-heavy display headline fill with sculpted internal slit counters | `.otf`, `.ttf`, `.woff2`, `.ufo` |
-| `Pofak-Bold` | Slimmer, wider-counter companion weight tuned for captions and multi-line text | `.otf`, `.ttf`, `.woff2`, `.ufo` |
-| `Pofak-Outline` | Uniform dilated comic ink backplate (stack behind `Pofak-Regular`) | `.otf`, `.ttf`, `.woff2`, `.ufo` |
-| `Pofak-Shadow` | Offset 3D extruded drop shadow (stack behind `Pofak-Outline`) | `.otf`, `.ttf`, `.woff2`, `.ufo` |
+| **`Pofak-Color`** *(Recommended)* | **Single-file pre-stacked OpenType `COLR`/`CPAL` 3D Color Font** — Fill + Outline + 3D Shadow ready out of the box with 3 built-in palettes | `.ttf`, `.woff2`, `.ufo` |
+| **`Pofak-3D`** | **Single-file monochrome Hollow 3D Sticker font** — 100% readable standalone in every app (including video editors without COLR support) | `.otf`, `.ttf`, `.woff2`, `.ufo` |
+| `Pofak-Regular` | Ultra-heavy solid display fill with sculpted internal counters | `.otf`, `.ttf`, `.woff2`, `.ufo` |
+| `Pofak-Bold` | Lighter, cleaner display cut for subheadings, badges, and short captions | `.otf`, `.ttf`, `.woff2`, `.ufo` |
+| `Pofak-Outline` | Hollow comic ink outline — readable standalone and seamlessly stackable with `Pofak-Regular` | `.otf`, `.ttf`, `.woff2`, `.ufo` |
+| `Pofak-Shadow` | Offset 3D extruded shadow ribbon for custom 3-color stacking | `.otf`, `.ttf`, `.woff2`, `.ufo` |
 
-All three display layers (`Pofak-Regular`, `Pofak-Outline`, `Pofak-Shadow`) share identical glyph advance widths, vertical metrics, and OpenType tables so stacking them aligns to the subpixel in Figma, Illustrator, Photoshop, and CSS.
+All display layers share identical glyph advance widths, vertical metrics, and OpenType shaping tables so both single-file `Pofak-Color` and custom multi-layer stacks align to the subpixel across Figma, Illustrator, Photoshop, macOS, and CSS.
 
 ---
 
@@ -40,6 +42,7 @@ All three display layers (`Pofak-Regular`, `Pofak-Outline`, `Pofak-Shadow`) shar
 
 ## OpenType Features
 
+- **`COLR` / `CPAL` (v0)** — pre-stacked 3D multi-color font (`Pofak-Color`) with 3 curated palettes + CSS `@font-palette-values` customization
 - **`isol`, `init`, `medi`, `fina`** — full Persian contextual joining across all 32 letters + `آ، أ، إ، ئ، ؤ، ة`
 - **`rlig`** — mandatory Lam-Alef ligatures (`لا`, `ـلا`, `لآ`, `ـلآ`)
 - **`calt`** — automatic dot-clearance alternates for crowded Persian tooth pairs (`تئو`, `تایپ`, `ببین`, `شیرینی`, `پشتیبانی`)
@@ -49,7 +52,29 @@ All three display layers (`Pofak-Regular`, `Pofak-Outline`, `Pofak-Shadow`) shar
 
 ---
 
-## Quick Web Usage (CSS Stacked Layers)
+## Quick Web Usage
+
+### Option 1 — Single-File `Pofak-Color` (Zero Stacking!)
+
+```css
+@font-face {
+  font-family: 'Pofak Color';
+  src: url('dist/fonts/Pofak-Color.woff2') format('woff2');
+}
+
+.headline {
+  font-family: 'Pofak Color', sans-serif;
+}
+
+/* Optional: override Fill (0), Outline (1), Shadow (2) colors */
+@font-palette-values --cream {
+  font-family: 'Pofak Color';
+  override-colors: 0 #FEF6E9, 1 #141414, 2 #141414;
+}
+.headline-cream { font-palette: --cream; }
+```
+
+### Option 2 — Custom 3-Layer Stack (CSS / Figma)
 
 ```css
 @font-face { font-family: 'Pofak'; src: url('dist/fonts/Pofak-Regular.woff2') format('woff2'); }
@@ -81,27 +106,26 @@ make all
 ```
 
 ```bash
-make build    # Compile UFO3, OTF, TTF, WOFF2, and per-glyph SVGs into dist/
+make build    # Compile UFO3, OTF, TTF, WOFF2, COLR/CPAL, and release ZIP into dist/
 make posters  # Render promotional posters into assets/
 make preview  # Build standalone interactive tester at preview/index.html
 ```
-
-Open [`preview/index.html`](preview/index.html) directly in any browser to test live Farsi/English typing, theme palettes, and layer toggles offline.
 
 ---
 
 ## Repository Structure
 
-- `src/config.py` — family metrics, palette tokens, weight erosion, outline/shadow constants
-- `src/geometry.py` — cubic Bézier constructors, Chaikin curve smoother, dilation, erosion, and 3D shadow extrusion
+- `src/config.py` — family metrics, palette tokens, weight slimming, outline/shadow constants
+- `src/geometry.py` — Taubin smoothing, Philip Schneider least-squares cubic Bézier fitter, optical concave filleting, hollow outline & 3D builders
 - `src/components.py` — shared Persian letterform primitives
-- `src/glyphs_farsi.py` — 32 Farsi letters, `لا` ligatures, Kashida, diacritics, `calt` alternates, Persian digits
+- `src/glyphs_farsi.py` — 32 Farsi letters, `لا` ligatures, Kashida, diacritics, `calt` alternates, Persian digits & punctuation
 - `src/glyphs_latin.py` — English `A–Z`, `a–z`, `0–9`, and punctuation
 - `src/opentype.py` — Adobe FEA generator (`GSUB`, `GPOS`, `GDEF`)
-- `dist/fonts/` — ready-to-install `.otf`, `.ttf`, `.woff2` binaries
+- `dist/fonts/` — ready-to-install `.otf`, `.ttf`, `.woff2` binaries (including `Pofak-Color` & `Pofak-3D`)
 - `dist/ufo/` — editable UFO3 masters for Glyphs, RoboFont, or FontForge
-- `assets/` — showcase posters, layer diagram, and mascot artwork
+- `web/` — live showcase & download website deployed at [pofak.amiralibg.xyz](https://pofak.amiralibg.xyz)
+- `assets/` — showcase posters, font-cut diagram, and mascot artwork
 
 ## License
 
-Released under the [SIL Open Font License 1.1](OFL.txt). Free for personal and commercial use, modification, and redistribution.
+Released under the [SIL Open Font License 1.1](OFL.txt) — 100% free and open source.

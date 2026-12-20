@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 FAMILY_NAME = "Pofak"
-VERSION = "1.300"
+VERSION = "1.400"
 DESIGNER = "Pofak Type Lab"
 LICENSE_NAME = "SIL Open Font License 1.1"
 
@@ -20,28 +20,29 @@ ASCENDER = 880
 DESCENDER = -280
 LINE_GAP = 60
 
-# Readability-tuned Persian anatomical coordinates
+# Readability-tuned Persian anatomical coordinates (strict typographic grid)
 BASELINE = 0
 JOIN_BOT = 0
-JOIN_TOP = 184
-JOIN_OVERLAP = 44
+JOIN_TOP = 176      # Crisp sleek connecting baseline bar
+JOIN_OVERLAP = 3    # Tight 3u bilateral overlap -> 6u seamless fusion, ZERO bleed outside Outline!
 
-ALEF_TOP = 675      # Cap / Alef height (matched by Latin A-Z)
+ALEF_TOP = 670      # Cap / Alef height (matched by Latin A-Z)
 X_HEIGHT = 480      # Chunky friendly Latin lowercase x-height
-TOOTH_TOP = 338     # Clear, unmistakable tooth peak
-HEAD_TOP = 448      # Plump head height (ف ق و ه م ع)
-BOWL_BOT = -125     # Deep bowl descender (ن س ش ص ض ق ل ی)
-TAIL_BOT = -165     # Sweeping descender (ر ز ژ و م)
+TOOTH_TOP = 340     # Exact harmonized tooth peak (ب پ ت ث ن ی س ش)
+HEAD_TOP = 432      # Harmonized head height (ف ق و ه م ع ص ض ح ج خ)
+BOWL_BOT = -115     # Harmonized deep bowl descender (ن س ش ص ض ق ل ی)
+TAIL_BOT = -155     # Sweeping descender (ر ز ژ و م)
 
 # Layer generation parameters (in font units)
-OUTLINE_RADIUS = 42.0       # Clean uniform comic ink outline behind Fill
-SHADOW_DX = 46.0            # Offset 3D shadow X shift (right)
-SHADOW_DY = -52.0           # Offset 3D shadow Y shift (down)
-SHADOW_STEPS = 8            # Smooth extrusion steps (starts offset so Outline is independent)
+OUTLINE_RADIUS = 36.0       # Sleek, crisp comic ink outline (zero blobby crowding!)
+SHADOW_DX = 42.0            # Offset 3D shadow X shift (right)
+SHADOW_DY = -46.0           # Offset 3D shadow Y shift (down)
+SHADOW_STEPS = 10           # Ultra-smooth extrusion steps
 
-# Companion Body/Text weight ("Pofak Bold") optical erosion
-BOLD_ERODE_RADIUS = 13.0    # Slims stems by ~26u & widens every counter by +26u for body readability!
-BOLD_EXTRA_TRACKING = 24    # Extra breathing room on non-connecting glyphs in Bold text cut
+# Companion Lighter Display weight ("Pofak Bold") optical slimming
+BOLD_ERODE_RADIUS = 8.5     # Gentle optical slimming on main bodies (dots stay plump!)
+BOLD_DOT_ERODE_RADIUS = 2.5 # Preserves dot fullness so dots never shrink to pinpricks
+BOLD_EXTRA_TRACKING = 20    # Subtle breathing room on non-connecting glyphs in Bold cut
 
 # Crisp sculpted internal slit-counter thickness
 SLIT_WIDTH = 28.0
