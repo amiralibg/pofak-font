@@ -44,16 +44,16 @@ def dot_single(cx: float, cy: float, scale_factor: float = 1.0) -> pathops.Path:
 
 
 def dot_double(cx: float, cy: float, width_scale: float = 1.0) -> pathops.Path:
-    """Signature merged 2-dot chunky rounded pill bar."""
+    """Crisp, symmetrical merged 2-dot pill bar (smooth architectural pillow)."""
     hw = (DOT_BAR_WIDTH * 0.5) * width_scale
     hh = DOT_BAR_HEIGHT * 0.5
     pts = [
-        (cx - hw, cy - hh - 2),
-        (cx + hw, cy - hh + 3),
-        (cx + hw - 3, cy + hh + 2),
-        (cx - hw + 3, cy + hh - 3),
+        (cx - hw, cy - hh),
+        (cx + hw, cy - hh),
+        (cx + hw, cy + hh),
+        (cx - hw, cy + hh),
     ]
-    return rounded_poly(pts, radii=hh * 0.92, tension=0.63)
+    return rounded_poly(pts, radii=hh * 0.96, tension=0.60)
 
 
 def dot_triple_below(cx: float, cy: float) -> pathops.Path:
@@ -71,12 +71,12 @@ def dot_triple_above(cx: float, cy: float) -> pathops.Path:
 
 
 def mark_madda(cx: float, cy: float) -> pathops.Path:
-    """Chunky wavy comic Madda (~) for آ and لآ."""
+    """Bold, chunky wavy comic Madda (~) weight-matched to Alef."""
     return tapered_stroke(
-        [(cx - 125, cy - 18), (cx - 42, cy + 26), (cx + 42, cy - 22), (cx + 125, cy + 20)],
-        widths=[84, 96, 96, 84],
+        [(cx - 134, cy - 16), (cx - 44, cy + 28), (cx + 44, cy - 22), (cx + 134, cy + 22)],
+        widths=[96, 110, 110, 96],
         cap_roundness=0.58,
-        samples_per_seg=14,
+        samples_per_seg=16,
     )
 
 
@@ -101,18 +101,11 @@ def mark_hamza(cx: float, cy: float, scale_f: float = 1.0) -> pathops.Path:
 # Seamless baseline connector (slimmer 184u height -> crisp readability!)
 # ---------------------------------------------------------------------------
 
-def join_bridge(x_left: float, x_right: float, belly_dip: float = -10.0) -> pathops.Path:
-    """Horizontal baseline bar guaranteed exact JOIN_BOT..JOIN_TOP at both ends."""
+def join_bridge(x_left: float, x_right: float, belly_dip: float = 0.0) -> pathops.Path:
+    """Razor-clean, glass-smooth horizontal baseline ribbon (eliminates choppy baseline bumps!)."""
     p = pathops.Path()
     p.moveTo(x_left, JOIN_BOT)
-    p.cubicTo(
-        x_left + (x_right - x_left) * 0.28,
-        JOIN_BOT + belly_dip,
-        x_left + (x_right - x_left) * 0.72,
-        JOIN_BOT + belly_dip,
-        x_right,
-        JOIN_BOT,
-    )
+    p.lineTo(x_right, JOIN_BOT)
     p.lineTo(x_right, JOIN_TOP)
     p.lineTo(x_left, JOIN_TOP)
     p.close()
@@ -120,27 +113,27 @@ def join_bridge(x_left: float, x_right: float, belly_dip: float = -10.0) -> path
 
 
 # ---------------------------------------------------------------------------
-# Tooth & Boat family (ب پ ت ث ن ی) — heightened peak for instant legibility!
+# Tooth & Boat family (ب پ ت ث ن ی) — clean architectural silhouette!
 # ---------------------------------------------------------------------------
 
 def tooth_init_body(extra_width: int = 0) -> Tuple[pathops.Path, int]:
-    """Initial tooth: crisp upright comic puff curving cleanly into 184u baseline."""
+    """Initial tooth: smooth, poised upright puff gliding onto razor-clean baseline."""
     adv = 250 + extra_width
-    bridge = join_bridge(-JOIN_OVERLAP, 155 + extra_width, belly_dip=-12.0)
-    cheek = ellipse_path(164 + extra_width, 178, 86, 166, angle_deg=6.0, squircle=0.64)
+    bridge = join_bridge(-JOIN_OVERLAP, 165 + extra_width)
+    cheek = ellipse_path(164 + extra_width, 180, 84, 158, angle_deg=2.0, squircle=0.62)
     cushion = rounded_poly(
-        [(40, -12), (244 + extra_width, -6), (248 + extra_width, 200), (40, 184)],
-        radii=[40, 86, 52, 20],
-        tension=0.64,
+        [(40, JOIN_BOT), (244 + extra_width, JOIN_BOT), (246 + extra_width, 200), (40, JOIN_TOP)],
+        radii=[24, 82, 48, 12],
+        tension=0.60,
     )
     return union([bridge, cushion, cheek]), adv
 
 
 def tooth_medi_body(extra_width: int = 0) -> Tuple[pathops.Path, int]:
-    """Medial tooth: clear, unmistakable rounded tooth peaking at y=338 over 184u bar."""
+    """Medial tooth: sleek, symmetrical rounded scallop rising cleanly from baseline."""
     adv = 205 + extra_width
-    bridge = join_bridge(-JOIN_OVERLAP, adv + JOIN_RIGHT_OVERLAP, belly_dip=-12.0)
-    bump = ellipse_path(102 + extra_width * 0.5, 204, 72, 136, angle_deg=0.0, squircle=0.60)
+    bridge = join_bridge(-JOIN_OVERLAP, adv + JOIN_RIGHT_OVERLAP)
+    bump = ellipse_path(102 + extra_width * 0.5, 204, 72, 132, angle_deg=0.0, squircle=0.60)
     return union([bridge, bump]), adv
 
 
@@ -292,118 +285,99 @@ def slit_head_blob(
 
 
 # ---------------------------------------------------------------------------
-# Almond Loop primitive (ص ض ط ظ) — iconic horizontal puffed almond with crisp slit!
+# Almond Loop primitive (ص ض ط ظ) — sleek Persian tilted teardrop + clear counter!
 # ---------------------------------------------------------------------------
 
-def almond_loop(cx: float, cy: float, rx: float = 195.0, ry: float = 148.0) -> Tuple[pathops.Path, pathops.Path]:
-    """Plump tilted Persian almond loop + crisp horizontal-curved slit counter (for ص ض ط ظ)."""
-    outer = ellipse_path(cx, cy, rx, ry, angle_deg=12.0, squircle=0.63)
+def almond_loop(cx: float, cy: float, rx: float = 192.0, ry: float = 136.0) -> Tuple[pathops.Path, pathops.Path]:
+    """Sleek tilted Persian almond eye + crisp open slit counter (for ص ض ط ظ)."""
+    outer = ellipse_path(cx, cy, rx, ry, angle_deg=14.0, squircle=0.62)
     slit = slit_cut(
         [
-            (cx - 58, cy - 12),
+            (cx - 66, cy - 14),
             (cx + 2, cy + 16),
-            (cx + 62, cy + 4),
+            (cx + 68, cy + 6),
         ],
-        widths=[28.0, 36.0, 28.0],
+        widths=[34.0, 46.0, 34.0],
     )
     return outer, slit
 
 
 # ---------------------------------------------------------------------------
-# Hah / Jeem / Tcheh / Khah (ج چ ح خ) — iconic Persian comic curved hood + C-belly!
+# Hah / Jeem / Tcheh / Khah (ج چ ح خ) — cleanly hand-sculpted open Persian C-belly!
 # ---------------------------------------------------------------------------
 
 def hah_isol_body() -> Tuple[pathops.Path, int]:
-    """Isolated ح/ج/چ/خ: chunky wavy comic roof sweeping into a deep open C-belly!"""
-    adv = 510
-    # Upper curved Persian roof from left to right, then sweeping down-left into giant C-belly!
-    spine = [
-        (108, 355),
-        (256, 396),
-        (398, 350),
-        (206, 208),
-        (114, 48),
-        (216, -68),
-        (392, -52),
-    ]
-    body = tapered_stroke(
-        spine,
-        widths=[168, 186, 182, 196, 212, 222, 188],
-        cap_roundness=0.56,
-        samples_per_seg=22,
-    )
-    # Crisp inner crease under the roof neck so the C-mouth reads instantly!
-    mouth = slit_cut(
-        [(430, 145), (298, 128), (242, 72), (318, 42)],
-        widths=[46.0, 40.0, 34.0, 32.0],
-    )
-    # Keep upper left throat crisp
-    throat = slit_cut(
-        [(52, 232), (138, 248), (195, 272)],
-        widths=[34.0, 28.0, 22.0],
-    )
-    return diff(body, [mouth, throat]), adv
-
-
-def hah_init_body() -> Tuple[pathops.Path, int]:
-    """Initial حـ/جـ/چـ/خـ: bold sloped Persian comic hood flowing into unbroken baseline."""
-    adv = 445
-    bridge = join_bridge(-JOIN_OVERLAP, 345, belly_dip=-12.0)
-    hood = tapered_stroke(
-        [(132, 342), (288, 362), (376, 288), (255, 118)],
-        widths=[172, 186, 188, 198],
+    """Isolated ح/ج/چ/خ: smooth arched comic roof sweeping cleanly into an open C-belly."""
+    adv = 495
+    # Stroke 1: graceful arched comic roof on top
+    roof = tapered_stroke(
+        [(104, 326), (242, 382), (376, 352)],
+        widths=[164, 180, 178],
         cap_roundness=0.56,
         samples_per_seg=18,
     )
-    body = union([bridge, hood])
-    # Clean under-hood throat slit opening left so حـ reads instantly!
+    # Stroke 2: clean sweeping deep C-belly naturally open on the right (no hacked cutouts!)
+    belly = tapered_stroke(
+        [(368, 344), (218, 242), (118, 92), (146, -42), (288, -76), (406, -24)],
+        widths=[174, 184, 200, 212, 218, 184],
+        cap_roundness=0.58,
+        samples_per_seg=22,
+    )
+    return union([roof, belly]), adv
+
+
+def hah_init_body() -> Tuple[pathops.Path, int]:
+    """Initial حـ/جـ/چـ/خـ: crisp arched Persian brow flowing smoothly into unbroken baseline."""
+    adv = 435
+    bridge = join_bridge(-JOIN_OVERLAP, 335, belly_dip=-10.0)
+    roof = tapered_stroke(
+        [(108, 338), (258, 380), (358, 286), (240, 108)],
+        widths=[164, 180, 182, 192],
+        cap_roundness=0.56,
+        samples_per_seg=18,
+    )
+    body = union([bridge, roof])
+    # Clean open throat under the left brow
     throat = slit_cut(
-        [(48, 224), (156, 228), (218, 212)],
-        widths=[36.0, 32.0, 22.0],
+        [(26, 218), (142, 226), (186, 206)],
+        widths=[38.0, 32.0, 20.0],
     )
     return diff(body, [throat]), adv
 
 
 def hah_medi_body() -> Tuple[pathops.Path, int]:
-    """Medial ـحـ/ـجـ/ـچـ/ـخـ: connects seamlessly from right, lifts into angled comic hood, exits left."""
-    adv = 440
-    bridge = join_bridge(-JOIN_OVERLAP, adv + JOIN_RIGHT_OVERLAP, belly_dip=-12.0)
-    hood = tapered_stroke(
-        [(122, 336), (275, 356), (366, 278), (265, 118)],
-        widths=[170, 186, 188, 196],
+    """Medial ـحـ/ـجـ/ـچـ/ـخـ: connects seamlessly right-to-left with clean arched comic brow."""
+    adv = 430
+    bridge = join_bridge(-JOIN_OVERLAP, adv + JOIN_RIGHT_OVERLAP, belly_dip=-10.0)
+    roof = tapered_stroke(
+        [(102, 336), (248, 378), (348, 282), (248, 108)],
+        widths=[164, 180, 182, 192],
         cap_roundness=0.56,
         samples_per_seg=18,
     )
-    body = union([bridge, hood])
+    body = union([bridge, roof])
     throat = slit_cut(
-        [(42, 222), (146, 226), (206, 212)],
-        widths=[34.0, 30.0, 22.0],
+        [(24, 218), (136, 224), (178, 206)],
+        widths=[36.0, 30.0, 20.0],
     )
     return diff(body, [throat]), adv
 
 
 def hah_fina_body() -> Tuple[pathops.Path, int]:
-    """Final ـح/ـج/ـچ/ـخ: connects from right into roof & sweeps down into deep open C-belly!"""
-    adv = 530
-    bridge = join_bridge(330, adv + JOIN_RIGHT_OVERLAP, belly_dip=-6.0)
-    spine = [
-        (435, 145),
-        (368, 345),
-        (175, 355),
-        (114, 152),
-        (134, -22),
-        (268, -74),
-        (408, -48),
-    ]
-    belly = tapered_stroke(
-        spine,
-        widths=[188, 186, 178, 204, 214, 222, 188],
+    """Final ـح/ـج/ـچ/ـخ: smooth entry from right into arched roof & clean open C-belly!"""
+    adv = 515
+    bridge = join_bridge(345, adv + JOIN_RIGHT_OVERLAP, belly_dip=-6.0)
+    # Rise smoothly from right baseline into the roof, then sweep cleanly into open C-belly!
+    entry_roof = tapered_stroke(
+        [(430, 118), (376, 334), (195, 356)],
+        widths=[186, 178, 170],
         cap_roundness=0.56,
+        samples_per_seg=18,
+    )
+    belly = tapered_stroke(
+        [(270, 316), (124, 148), (132, -32), (274, -76), (402, -26)],
+        widths=[180, 198, 212, 218, 184],
+        cap_roundness=0.58,
         samples_per_seg=22,
     )
-    body = union([bridge, belly])
-    mouth = slit_cut(
-        [(448, 128), (312, 120), (248, 66), (324, 38)],
-        widths=[46.0, 38.0, 34.0, 32.0],
-    )
-    return diff(body, [mouth]), adv
+    return union([bridge, entry_roof, belly]), adv

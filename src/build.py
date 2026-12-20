@@ -73,8 +73,8 @@ def _compute_persian_mark_anchors(
         xmin, ymin, xmax, ymax = path_bounds(gdef.path)
         cx = int(round((xmin + xmax) * 0.5))
         # Safely clear letterforms & dots while sitting snug!
-        top_y = int(round(max(ymax + 44, 415)))
-        bot_y = int(round(min(ymin - 44, -60)))
+        top_y = int(round(max(ymax + 56, 425)))
+        bot_y = int(round(min(ymin - 56, -72)))
         base_anchors[name] = ((cx, top_y), (cx, bot_y))
 
     return mark_glyphs, base_anchors
@@ -273,7 +273,7 @@ def main() -> None:
         _save_woff2(ttf_path, woff2_path)
         print(f"    -> {slug}: OTF ({otf_path.stat().st_size // 1024} KB), TTF ({ttf_path.stat().st_size // 1024} KB), WOFF2 ({woff2_path.stat().st_size // 1024} KB)")
 
-    print("4/4 Exporting individual layered SVGs (Mint + Charcoal palette)...")
+    print("4/4 Exporting individual layered SVGs...")
     _export_svgs(glyph_defs, fill_paths, outline_paths, shadow_paths)
     print(f"Done! {len(glyph_defs)} glyphs compiled cleanly across 4 fonts to:", DIST_DIR)
 

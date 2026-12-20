@@ -1,11 +1,14 @@
 PYTHON := .venv/bin/python
 
-.PHONY: all build proof preview clean
+.PHONY: all build posters proof preview clean
 
-all: build proof preview
+all: build posters preview
 
 build:
 	$(PYTHON) src/build.py
+
+posters:
+	$(PYTHON) src/render_posters.py
 
 proof:
 	$(PYTHON) src/render_proof.py

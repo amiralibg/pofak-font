@@ -211,13 +211,9 @@ def tapered_stroke(
     spine_pts: Sequence[Point],
     widths: Union[float, Sequence[float]],
     cap_roundness: float = 0.75,
-    samples_per_seg: int = 18,
+    samples_per_seg: int = 28,
 ) -> pathops.Path:
-    """Build an organic variable-width puffy brush stroke along a smooth spline.
-
-    widths: either a single float or one width per spine point (smoothly interpolated).
-    cap_roundness: 0.0 = flat beveled cap, 0.55 = pillowy squircle cap, 1.0 = full circle cap.
-    """
+    """Build an ultra-smooth, glossy variable-width stroke along a Catmull-Rom spline."""
     n = len(spine_pts)
     if n < 2:
         raise ValueError("tapered_stroke needs at least 2 spine points")
@@ -232,14 +228,13 @@ def tapered_stroke(
     sampled = _eval_catmull_rom_open(spine_pts, samples_per_seg=samples_per_seg)
     m = len(sampled)
 
-    # Interpolate widths smoothly along parameter
     w_sampled: List[float] = []
     for idx in range(m):
         u = idx / (m - 1) * (n - 1)
         seg = min(int(u), n - 2)
         frac = u - seg
-        # Smoothstep for buttery transitions
-        sf = frac * frac * (3.0 - 2.0 * frac)
+        # Quintic smootherstep (C2 continuous width transition — zero subtle ripples!)
+        sf = frac * frac * frac * (frac * (frac * 6.0 - 15.0) + 10.0)
         w_sampled.append(w_ctrl[seg] * (1.0 - sf) + w_ctrl[seg + 1] * sf)
 
     left_pts: List[Point] = []
@@ -259,23 +254,23 @@ def tapered_stroke(
         left_pts.append((sampled[i][0] + nx * hw, sampled[i][1] + ny * hw))
         right_pts.append((sampled[i][0] - nx * hw, sampled[i][1] - ny * hw))
 
-    # Build rounded endcaps (pillow / semicircular)
     def make_cap(center: Point, tangent: Point, hw: float, is_end: bool) -> List[Point]:
-        # tangent points outward at end, inward at start
         tx, ty = tangent if is_end else (-tangent[0], -tangent[1])
         nx, ny = -ty, tx
         ext = hw * cap_roundness
-        cap_steps = 8
+        cap_steps = 16
         pts: List[Point] = []
-        # Sweep from +normal around +tangent to -normal
+        # Smooth superellipse cap (n=2.35) — glossy pillowy ends without flat facets!
+        exp = 2.0 / 2.35
         for k in range(1, cap_steps):
             ang = math.pi * 0.5 - (math.pi * k / cap_steps)
-            # Superellipse-ish bulge when cap_roundness < 1
             ca = math.cos(ang)
             sa = math.sin(ang)
+            sca = math.copysign(abs(ca) ** exp, ca)
+            ssa = math.copysign(abs(sa) ** exp, sa)
             pts.append((
-                center[0] + tx * (ca * ext) + nx * (sa * hw),
-                center[1] + ty * (ca * ext) + ny * (sa * hw),
+                center[0] + tx * (sca * ext) + nx * (ssa * hw),
+                center[1] + ty * (sca * ext) + ny * (ssa * hw),
             ))
         return pts
 
@@ -283,7 +278,7 @@ def tapered_stroke(
     start_cap = make_cap(sampled[0], tangents[0], w_sampled[0] * 0.5, is_end=False)
 
     poly = left_pts + end_cap + list(reversed(right_pts)) + start_cap
-    return _clipper_poly_to_smooth_path([poly], simplify_tol=1.2)
+    return _clipper_poly_to_smooth_path([poly], simplify_tol=0.75)
 
 
 def slit_cut(
@@ -491,24 +486,61 @@ def _clipper_poly_to_smooth_path(
     return _scaled_clipper_to_path(solution, simplify_tol=simplify_tol)
 
 
+def _chaikin_smooth_closed(pts: List[Point], sharp_deg: float = 36.0, passes: int = 2) -> List[Point]:
+    """Corner-preserving Chaikin curve refinement: eliminates micro-wobbles while keeping crisp corners."""
+    curr = list(pts)
+    for _ in range(passes):
+        n = len(curr)
+        if n < 5:
+            break
+        # Identify true sharp corners to pin untouched
+        is_corner = [False] * n
+        for i in range(n):
+            v1 = _vnorm(_vsub(curr[i], curr[(i - 1) % n]))
+            v2 = _vnorm(_vsub(curr[(i + 1) % n], curr[i]))
+            dot = max(-1.0, min(1.0, v1[0] * v2[0] + v1[1] * v2[1]))
+            if math.degrees(math.acos(dot)) >= sharp_deg:
+                is_corner[i] = True
+
+        nxt: List[Point] = []
+        for i in range(n):
+            p_prev = curr[(i - 1) % n]
+            p_curr = curr[i]
+            p_next = curr[(i + 1) % n]
+            if is_corner[i]:
+                nxt.append(p_curr)
+            else:
+                # 1/4 - 3/4 smooth Chaikin midpoint pair on smooth runs (skip if segment is very long flat edge)
+                d_prev = _vlen(_vsub(p_curr, p_prev))
+                d_next = _vlen(_vsub(p_next, p_curr))
+                if d_prev > 120.0 or d_next > 120.0:
+                    nxt.append(p_curr)
+                else:
+                    # Gentle B-spline relaxation: 0.2*prev + 0.6*curr + 0.2*next (keeps exact vertex count!)
+                    nxt.append((
+                        0.20 * p_prev[0] + 0.60 * p_curr[0] + 0.20 * p_next[0],
+                        0.20 * p_prev[1] + 0.60 * p_curr[1] + 0.20 * p_next[1],
+                    ))
+        curr = nxt
+    return curr
+
+
 def _scaled_clipper_to_path(
     solution: Sequence[Sequence[Tuple[int, int]]],
-    simplify_tol: float = 1.4,
+    simplify_tol: float = 0.85,
 ) -> pathops.Path:
-    """Convert pyclipper integer solution polygons to clean smooth cubic/line pathops.Path."""
+    """Convert pyclipper integer solution polygons to glossy, G1-smooth cubic Bezier curves."""
     out = pathops.Path()
     for spoly in solution:
         if len(spoly) < 3:
             continue
         pts = [(x / CLIPPER_SCALE, y / CLIPPER_SCALE) for x, y in spoly]
+        pts = _chaikin_smooth_closed(pts, sharp_deg=34.0, passes=2)
         pts = _rdp_closed(pts, simplify_tol)
         n = len(pts)
         if n < 3:
             continue
 
-        # Detect sharp corners vs smooth curve runs
-        # If angle change at vertex is gentle (< 42 deg), emit smooth cubic tangents;
-        # if sharp (>= 42 deg), keep crisp corner!
         sharp = [False] * n
         for i in range(n):
             p_prev = pts[(i - 1) % n]
@@ -518,15 +550,18 @@ def _scaled_clipper_to_path(
             v2 = _vnorm(_vsub(p_next, p_curr))
             dot = max(-1.0, min(1.0, v1[0] * v2[0] + v1[1] * v2[1]))
             ang = math.degrees(math.acos(dot))
-            if ang >= 44.0:
+            if ang >= 38.0:
                 sharp[i] = True
 
-        # Compute tangent vectors at smooth vertices
         tangents: List[Point] = [(0.0, 0.0)] * n
         for i in range(n):
             if not sharp[i]:
-                t = _vnorm(_vsub(pts[(i + 1) % n], pts[(i - 1) % n]))
-                tangents[i] = t
+                d_in = _vlen(_vsub(pts[i], pts[(i - 1) % n]))
+                d_out = _vlen(_vsub(pts[(i + 1) % n], pts[i]))
+                # Chord-length weighted tangent prevents bulges at uneven spans!
+                u_in = _vnorm(_vsub(pts[i], pts[(i - 1) % n]))
+                u_out = _vnorm(_vsub(pts[(i + 1) % n], pts[i]))
+                tangents[i] = _vnorm((u_in[0] * d_out + u_out[0] * d_in, u_in[1] * d_out + u_out[1] * d_in))
 
         out.moveTo(*pts[0])
         for i in range(n):
@@ -536,7 +571,7 @@ def _scaled_clipper_to_path(
             if sharp[i] and sharp[j]:
                 out.lineTo(*b)
             else:
-                k = seg_len * 0.33
+                k = seg_len * 0.34
                 if not sharp[i]:
                     c1 = _vadd(a, _vmul(tangents[i], k))
                 else:
@@ -552,11 +587,11 @@ def _scaled_clipper_to_path(
 
 
 def dilate_path(p: pathops.Path, radius: float) -> pathops.Path:
-    """Create the solid dilated comic-ink Outline backplate for a glyph."""
+    """Create the glossy, vector-clean dilated comic-ink Outline backplate for a glyph."""
     if p is None or len(p) == 0:
         return pathops.Path()
 
-    polys = path_to_polygons(p, tol=0.8)
+    polys = path_to_polygons(p, tol=0.5)
     scaled = [
         [(int(round(x * CLIPPER_SCALE)), int(round(y * CLIPPER_SCALE))) for x, y in poly]
         for poly in polys
@@ -569,22 +604,18 @@ def dilate_path(p: pathops.Path, radius: float) -> pathops.Path:
     pc.AddPaths(scaled, pyclipper.PT_SUBJECT, True)
     cleaned = pc.Execute(pyclipper.CT_UNION, pyclipper.PFT_NONZERO, pyclipper.PFT_NONZERO)
 
-    pco = pyclipper.PyclipperOffset(arc_tolerance=0.45 * CLIPPER_SCALE)
+    pco = pyclipper.PyclipperOffset(arc_tolerance=0.22 * CLIPPER_SCALE)
     pco.AddPaths(cleaned, pyclipper.JT_ROUND, pyclipper.ET_CLOSEDPOLYGON)
     dilated = pco.Execute(radius * CLIPPER_SCALE)
-    return _scaled_clipper_to_path(dilated, simplify_tol=1.8)
+    return _scaled_clipper_to_path(dilated, simplify_tol=1.0)
 
 
 def erode_path(p: pathops.Path, inset: float) -> pathops.Path:
-    """Slim a master glyph inward by `inset` units for the readable companion Bold text weight.
-
-    Automatically widens every internal slit-counter by +2*inset while keeping
-    connected baselines 100% fused (thanks to generous bilateral join overlaps).
-    """
+    """Slim a master glyph inward by `inset` units for the readable companion Bold text weight."""
     if p is None or len(p) == 0 or inset <= 0:
         return p
 
-    polys = path_to_polygons(p, tol=0.75)
+    polys = path_to_polygons(p, tol=0.5)
     scaled = [
         [(int(round(x * CLIPPER_SCALE)), int(round(y * CLIPPER_SCALE))) for x, y in poly]
         for poly in polys
@@ -597,12 +628,12 @@ def erode_path(p: pathops.Path, inset: float) -> pathops.Path:
     pc.AddPaths(scaled, pyclipper.PT_SUBJECT, True)
     cleaned = pc.Execute(pyclipper.CT_UNION, pyclipper.PFT_NONZERO, pyclipper.PFT_NONZERO)
 
-    pco = pyclipper.PyclipperOffset(arc_tolerance=0.40 * CLIPPER_SCALE)
+    pco = pyclipper.PyclipperOffset(arc_tolerance=0.22 * CLIPPER_SCALE)
     pco.AddPaths(cleaned, pyclipper.JT_ROUND, pyclipper.ET_CLOSEDPOLYGON)
     eroded = pco.Execute(-inset * CLIPPER_SCALE)
     if not eroded:
         return p
-    return _scaled_clipper_to_path(eroded, simplify_tol=1.4)
+    return _scaled_clipper_to_path(eroded, simplify_tol=0.9)
 
 
 def extrude_shadow_path(
@@ -610,20 +641,13 @@ def extrude_shadow_path(
     outline_radius: float,
     dx: float,
     dy: float,
-    steps: int = 8,
+    steps: int = 10,
 ) -> pathops.Path:
-    """Create a 3D extruded comic drop-shadow that stays visually distinct from Outline.
-
-    Starts at 35% of (dx, dy) and extrudes to 100% of (dx, dy) using a slightly
-    inset silhouette (0.85 * outline_radius), so:
-    - With Outline ON: Shadow seamlessly bridges out from behind the Outline with zero gaps!
-    - With Outline OFF: Top-left edges stay completely clean/un-outlined while the drop shadow
-      projects cleanly down-right, making the Outline toggle immediately dramatic!
-    """
+    """Create a silky-smooth 3D extruded comic drop-shadow distinct from Outline."""
     if p is None or len(p) == 0:
         return pathops.Path()
 
-    polys = path_to_polygons(p, tol=0.9)
+    polys = path_to_polygons(p, tol=0.6)
     scaled = [
         [(int(round(x * CLIPPER_SCALE)), int(round(y * CLIPPER_SCALE))) for x, y in poly]
         for poly in polys
@@ -636,9 +660,8 @@ def extrude_shadow_path(
     pc0.AddPaths(scaled, pyclipper.PT_SUBJECT, True)
     cleaned = pc0.Execute(pyclipper.CT_UNION, pyclipper.PFT_NONZERO, pyclipper.PFT_NONZERO)
 
-    pco = pyclipper.PyclipperOffset(arc_tolerance=0.55 * CLIPPER_SCALE)
+    pco = pyclipper.PyclipperOffset(arc_tolerance=0.30 * CLIPPER_SCALE)
     pco.AddPaths(cleaned, pyclipper.JT_ROUND, pyclipper.ET_CLOSEDPOLYGON)
-    # Slightly smaller radius + offset start so Outline & Shadow are genuinely independent layers!
     base_shadow = pco.Execute((outline_radius * 0.82) * CLIPPER_SCALE)
 
     pc = pyclipper.Pyclipper()
@@ -651,7 +674,7 @@ def extrude_shadow_path(
         pc.AddPaths(shifted, pyclipper.PT_SUBJECT, True)
 
     extruded = pc.Execute(pyclipper.CT_UNION, pyclipper.PFT_NONZERO, pyclipper.PFT_NONZERO)
-    return _scaled_clipper_to_path(extruded, simplify_tol=2.2)
+    return _scaled_clipper_to_path(extruded, simplify_tol=1.2)
 
 
 # ---------------------------------------------------------------------------

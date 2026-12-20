@@ -7,12 +7,12 @@ VERSION = "1.100"
 DESIGNER = "Pofak Type Lab"
 LICENSE_NAME = "SIL Open Font License 1.1"
 
-# Original Pofak brand palette (Electric Mint + Cobalt + Coral)
-BRAND_FILL = "#38F2B0"      # Electric Mint
-BRAND_ACCENT = "#FF6B8B"    # Bubblegum Coral
-BRAND_BG = "#2B34F5"        # Electric Cobalt
-BRAND_CARD = "#F8F7F2"      # Warm Paper Cream
-BRAND_INK = "#111118"       # Deep Comic Charcoal
+# Original Pofak brand palette (Warm Poster Yellow + Vermilion Red + Cream + Jet Ink)
+BRAND_FILL = "#E8312A"      # Vermilion Red (punchy comic ink fill)
+BRAND_ACCENT = "#141414"    # Jet Ink
+BRAND_BG = "#FFD93D"        # Warm Butter/Poster Yellow
+BRAND_CARD = "#FFF9EB"      # Warm Paper Cream
+BRAND_INK = "#141414"       # Deep Comic Charcoal Ink
 
 # Master UPM & Vertical Metrics (1000 UPM standard)
 UPM = 1000

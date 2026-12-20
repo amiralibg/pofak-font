@@ -76,39 +76,39 @@ def _g(
 # ---------------------------------------------------------------------------
 
 def build_alef_family() -> List[GlyphDef]:
+    # Clean, poised upright Alef with subtle symmetric top flare (zero crooked tilt!)
     isol_path = rounded_poly(
         [
-            (18, -10),
-            (236, -4),
-            (252, ALEF_TOP + 6),
-            (8, ALEF_TOP - 4),
+            (22, 0),
+            (242, 0),
+            (248, ALEF_TOP),
+            (16, ALEF_TOP),
         ],
-        radii=[60, 60, 64, 64],
-        tension=0.64,
+        radii=[58, 58, 62, 62],
+        tension=0.62,
     )
     adv_f = 282
-    bridge = join_bridge(70, adv_f + JOIN_RIGHT_OVERLAP, belly_dip=-10.0)
+    bridge = join_bridge(70, adv_f + JOIN_RIGHT_OVERLAP)
     pillar = rounded_poly(
         [
-            (16, -12),
-            (236, -8),
-            (250, ALEF_TOP + 6),
-            (8, ALEF_TOP - 4),
+            (20, 0),
+            (240, 0),
+            (246, ALEF_TOP),
+            (14, ALEF_TOP),
         ],
-        radii=[68, 50, 64, 64],
-        tension=0.64,
+        radii=[64, 48, 62, 62],
+        tension=0.62,
     )
     fina_path = union([bridge, pillar])
 
-    # Shorter Alef base for Madda/Hamza so marks fit cleanly inside ascender!
     short_isol = rounded_poly(
-        [(18, -10), (236, -4), (250, 610), (10, 602)],
-        radii=[60, 60, 62, 62],
-        tension=0.64,
+        [(22, 0), (242, 0), (246, 608), (18, 608)],
+        radii=[58, 58, 60, 60],
+        tension=0.62,
     )
     short_fina = union([
         bridge,
-        rounded_poly([(16, -12), (236, -8), (248, 610), (10, 602)], radii=[68, 50, 62, 62], tension=0.64),
+        rounded_poly([(20, 0), (240, 0), (244, 608), (16, 608)], radii=[64, 48, 60, 60], tension=0.62),
     ])
 
     return [
@@ -182,21 +182,21 @@ def build_hah_family() -> List[GlyphDef]:
         _g("hah.init", w_hn, h_init),
         _g("hah.medi", w_hm, h_medi),
         _g("hah.fina", w_hf, h_fina),
-        # JEEM (1 dot inside belly in isol/fina, below in init/medi)
-        _g("jeem", w_hi, union([h_isol, dot_single(278, 86, scale_factor=0.88)]), 0x062C),
-        _g("jeem.init", w_hn, union([h_init, dot_single(220, -108)])),
-        _g("jeem.medi", w_hm, union([h_medi, dot_single(215, -108)])),
-        _g("jeem.fina", w_hf, union([h_fina, dot_single(285, 82, scale_factor=0.88)])),
-        # TCHEH (3 dots inside/below)
-        _g("tcheh", w_hi, union([h_isol, dot_triple_below(282, 128)]), 0x0686),
-        _g("tcheh.init", w_hn, union([h_init, dot_triple_below(220, -100)])),
-        _g("tcheh.medi", w_hm, union([h_medi, dot_triple_below(215, -100)])),
-        _g("tcheh.fina", w_hf, union([h_fina, dot_triple_below(288, 124)])),
-        # KHAH (1 dot above hood)
-        _g("khah", w_hi, union([h_isol, dot_single(258, 566)]), 0x062E),
-        _g("khah.init", w_hn, union([h_init, dot_single(265, 535)])),
-        _g("khah.medi", w_hm, union([h_medi, dot_single(255, 530)])),
-        _g("khah.fina", w_hf, union([h_fina, dot_single(275, 545)])),
+        # JEEM (1 dot nestled cleanly inside open C-belly in isol/fina, below in init/medi)
+        _g("jeem", w_hi, union([h_isol, dot_single(296, 134, scale_factor=0.86)]), 0x062C),
+        _g("jeem.init", w_hn, union([h_init, dot_single(212, -110)])),
+        _g("jeem.medi", w_hm, union([h_medi, dot_single(206, -110)])),
+        _g("jeem.fina", w_hf, union([h_fina, dot_single(294, 126, scale_factor=0.86)])),
+        # TCHEH (3 dots cleanly positioned inside/below)
+        _g("tcheh", w_hi, union([h_isol, dot_double(298, 152, width_scale=0.72), dot_single(298, 52, scale_factor=0.72)]), 0x0686),
+        _g("tcheh.init", w_hn, union([h_init, dot_triple_below(212, -104)])),
+        _g("tcheh.medi", w_hm, union([h_medi, dot_triple_below(206, -104)])),
+        _g("tcheh.fina", w_hf, union([h_fina, dot_double(296, 146, width_scale=0.72), dot_single(296, 46, scale_factor=0.72)])),
+        # KHAH (1 dot cleanly lifted above hood crest — zero Outline collision!)
+        _g("khah", w_hi, union([h_isol, dot_single(244, 578)]), 0x062E),
+        _g("khah.init", w_hn, union([h_init, dot_single(258, 576)])),
+        _g("khah.medi", w_hm, union([h_medi, dot_single(248, 572)])),
+        _g("khah.fina", w_hf, union([h_fina, dot_single(284, 566)])),
     ]
 
 
@@ -249,32 +249,32 @@ def build_reh_family() -> List[GlyphDef]:
 # ---------------------------------------------------------------------------
 
 def _seen_three_teeth(connect_right: bool, connect_left: bool) -> Tuple[pathops.Path, int]:
-    adv = 475 if connect_right else 465
+    adv = 470 if connect_right else 460
     x_l = -JOIN_OVERLAP if connect_left else 22
     x_r = (adv + JOIN_RIGHT_OVERLAP) if connect_right else (adv - 16)
     bridge = join_bridge(x_l, x_r, belly_dip=-12.0)
 
-    t1 = ellipse_path(384, 212, 80, 140, angle_deg=4.0, squircle=0.62)
-    t2 = ellipse_path(248, 204, 78, 132, angle_deg=2.0, squircle=0.62)
-    t3 = ellipse_path(112, 198, 76, 128, angle_deg=0.0, squircle=0.62)
+    t1 = ellipse_path(380, 206, 78, 130, angle_deg=4.0, squircle=0.62)
+    t2 = ellipse_path(246, 200, 76, 124, angle_deg=2.0, squircle=0.62)
+    t3 = ellipse_path(112, 196, 74, 120, angle_deg=0.0, squircle=0.62)
     body = union([bridge, t1, t2, t3])
     slits = [
-        slit_cut([(316, 355), (317, 232), (322, 196)], widths=[30.0, 26.0, 16.0]),
-        slit_cut([(180, 345), (181, 228), (186, 194)], widths=[30.0, 26.0, 16.0]),
+        slit_cut([(313, 344), (314, 228), (318, 196)], widths=[30.0, 24.0, 14.0]),
+        slit_cut([(179, 336), (180, 224), (184, 194)], widths=[30.0, 24.0, 14.0]),
     ]
     return diff(body, slits), adv
 
 
 def _seen_full(connect_right: bool) -> Tuple[pathops.Path, int]:
     bowl, _ = deep_bowl_isol_body()
-    adv = 715 if connect_right else 700
-    bridge = join_bridge(325, (adv + JOIN_RIGHT_OVERLAP) if connect_right else 680, belly_dip=-10.0)
-    t1 = ellipse_path(612, 212, 80, 140, angle_deg=4.0, squircle=0.62)
-    t2 = ellipse_path(470, 202, 78, 132, angle_deg=2.0, squircle=0.62)
+    adv = 710 if connect_right else 695
+    bridge = join_bridge(325, (adv + JOIN_RIGHT_OVERLAP) if connect_right else 675, belly_dip=-10.0)
+    t1 = ellipse_path(608, 206, 78, 130, angle_deg=4.0, squircle=0.62)
+    t2 = ellipse_path(468, 198, 76, 124, angle_deg=2.0, squircle=0.62)
     body = union([bowl, bridge, t1, t2])
     slits = [
-        slit_cut([(542, 355), (543, 232), (548, 196)], widths=[30.0, 26.0, 16.0]),
-        slit_cut([(400, 345), (401, 228), (406, 194)], widths=[30.0, 26.0, 16.0]),
+        slit_cut([(538, 344), (539, 228), (544, 196)], widths=[30.0, 24.0, 14.0]),
+        slit_cut([(398, 336), (399, 224), (404, 194)], widths=[30.0, 24.0, 14.0]),
     ]
     return diff(body, slits), adv
 
@@ -290,27 +290,26 @@ def build_seen_family() -> List[GlyphDef]:
         _g("seen.init", w_si, s_init),
         _g("seen.medi", w_sm, s_medi),
         _g("seen.fina", w_sf, s_fina),
-        _g("sheen", w_so, union([s_isol, dot_triple_above(468, 444)]), 0x0634),
-        _g("sheen.init", w_si, union([s_init, dot_triple_above(248, 444)])),
-        _g("sheen.medi", w_sm, union([s_medi, dot_triple_above(248, 444)])),
-        _g("sheen.fina", w_sf, union([s_fina, dot_triple_above(468, 444)])),
+        _g("sheen", w_so, union([s_isol, dot_triple_above(468, 456)]), 0x0634),
+        _g("sheen.init", w_si, union([s_init, dot_triple_above(246, 456)])),
+        _g("sheen.medi", w_sm, union([s_medi, dot_triple_above(246, 456)])),
+        _g("sheen.fina", w_sf, union([s_fina, dot_triple_above(468, 456)])),
     ]
 
 
 # ---------------------------------------------------------------------------
-# 7. SAD (ص) & DAD (ض) - dual-joining (almond loop + crisp tooth + deep bowl!)
+# 7. SAD (ص) & DAD (ض) - dual-joining (sleek Persian almond eye + crisp tooth!)
 # ---------------------------------------------------------------------------
 
 def _sad_head_unit(connect_right: bool, connect_left: bool) -> Tuple[pathops.Path, int]:
-    adv = 535 if connect_right else 515
+    adv = 540 if connect_right else 520
     x_l = -JOIN_OVERLAP if connect_left else 22
     x_r = (adv + JOIN_RIGHT_OVERLAP) if connect_right else (adv - 16)
     bridge = join_bridge(x_l, x_r, belly_dip=-10.0)
 
-    # Plump tilted almond loop on right + crisp Sad tooth on left!
-    loop_cx = 315 if connect_right else 305
-    outer, slit = almond_loop(loop_cx, 178, rx=196, ry=154)
-    tooth = ellipse_path(102, 200, 72, 134, angle_deg=0.0, squircle=0.60)
+    loop_cx = 320 if connect_right else 310
+    outer, slit = almond_loop(loop_cx, 170, rx=192, ry=138)
+    tooth = ellipse_path(96, 206, 70, 134, angle_deg=0.0, squircle=0.60)
     body = diff(union([bridge, outer, tooth]), [slit])
     return body, adv
 
@@ -320,7 +319,7 @@ def _sad_full(connect_right: bool) -> Tuple[pathops.Path, int]:
     adv = 790 if connect_right else 770
     bridge = join_bridge(330, (adv + JOIN_RIGHT_OVERLAP) if connect_right else 750, belly_dip=-10.0)
     loop_cx = 568 if connect_right else 558
-    outer, slit = almond_loop(loop_cx, 182, rx=198, ry=156)
+    outer, slit = almond_loop(loop_cx, 174, rx=194, ry=140)
     body = diff(union([bowl, bridge, outer]), [slit])
     return body, adv
 
@@ -384,47 +383,38 @@ def build_tah_family() -> List[GlyphDef]:
 
 
 # ---------------------------------------------------------------------------
-# 9. AIN (ع) & GHAIN (غ) - dual-joining (iconic comic C-head + heart crown!)
+# 9. AIN (ع) & GHAIN (غ) - cleanly sculpted Persian double-C & crown!
 # ---------------------------------------------------------------------------
 
 def build_ain_family() -> List[GlyphDef]:
-    # Isolated: chunky upper C-head sitting over sweeping deep C-belly!
+    # Isolated: clean open upper C-cap over sweeping deep C-belly (zero hacked blobs!)
     adv_i = 475
-    spine_ai = [
-        (362, 412),
-        (174, 418),
-        (146, 268),
-        (348, 224),
-        (158, 152),
-        (106, -12),
-        (238, -76),
-        (395, -48),
-    ]
-    body_ai = tapered_stroke(
-        spine_ai,
-        widths=[152, 166, 174, 184, 198, 212, 220, 186],
-        cap_roundness=0.56,
-        samples_per_seg=20,
-    )
-    mouth_top = slit_cut([(425, 318), (274, 314), (235, 336)], widths=[52.0, 40.0, 26.0])
-    mouth_bot = slit_cut([(435, 112), (288, 108), (242, 54), (318, 32)], widths=[46.0, 38.0, 34.0, 30.0])
-    body_ai = diff(body_ai, [mouth_top, mouth_bot])
-
-    # Initial (عـ): bold open C-head opening right, flowing cleanly into left baseline!
-    adv_n = 395
-    bridge_n = join_bridge(-JOIN_OVERLAP, 260, belly_dip=-10.0)
-    head_n = tapered_stroke(
-        [(334, 376), (178, 390), (144, 245), (305, 140)],
-        widths=[158, 174, 184, 192],
+    cap_ai = tapered_stroke(
+        [(354, 434), (192, 436), (168, 316), (344, 266)],
+        widths=[146, 158, 166, 172],
         cap_roundness=0.56,
         samples_per_seg=18,
     )
-    body_an = diff(
-        union([bridge_n, head_n]),
-        [slit_cut([(390, 276), (262, 274), (235, 294)], widths=[44.0, 34.0, 22.0])],
+    belly_ai = tapered_stroke(
+        [(324, 268), (132, 144), (130, -34), (274, -78), (402, -28)],
+        widths=[172, 194, 210, 218, 184],
+        cap_roundness=0.58,
+        samples_per_seg=22,
     )
+    body_ai = union([cap_ai, belly_ai])
 
-    # Medial (ـعـ): iconic Persian flat-top heart/triangle crown with internal slit!
+    # Initial (عـ): clean, unmistakable open Persian C-head flowing into unbroken baseline!
+    adv_n = 390
+    bridge_n = join_bridge(-JOIN_OVERLAP, 265, belly_dip=-10.0)
+    head_n = tapered_stroke(
+        [(338, 404), (178, 408), (154, 258), (298, 118)],
+        widths=[152, 168, 178, 188],
+        cap_roundness=0.56,
+        samples_per_seg=18,
+    )
+    body_an = union([bridge_n, head_n])
+
+    # Medial (ـعـ): iconic Persian flat-top heart/triangle crown with clean internal slit!
     adv_m = 345
     bridge_m = join_bridge(-JOIN_OVERLAP, adv_m + JOIN_RIGHT_OVERLAP, belly_dip=-10.0)
     crown_m = rounded_poly(
@@ -432,11 +422,11 @@ def build_ain_family() -> List[GlyphDef]:
         radii=[55, 55, 76, 76],
         tension=0.64,
     )
-    slit_m = slit_cut([(128, 282), (174, 244), (218, 282)], widths=[28.0, 34.0, 28.0])
+    slit_m = slit_cut([(126, 282), (174, 240), (220, 282)], widths=[30.0, 36.0, 30.0])
     body_am = diff(union([bridge_m, crown_m]), [slit_m])
 
-    # Final (ـع): inverted crown connected from right, sweeping into deep C-belly!
-    adv_f = 480
+    # Final (ـع): crown connected from right sweeping smoothly into clean open C-belly!
+    adv_f = 485
     bridge_f = join_bridge(280, adv_f + JOIN_RIGHT_OVERLAP, belly_dip=-6.0)
     crown_f = rounded_poly(
         [(188, 145), (344, 145), (382, 386), (132, 386)],
@@ -444,24 +434,23 @@ def build_ain_family() -> List[GlyphDef]:
         tension=0.64,
     )
     belly_f = tapered_stroke(
-        [(295, 195), (148, 140), (108, -14), (238, -76), (395, -48)],
-        widths=[196, 202, 214, 220, 186],
-        cap_roundness=0.56,
-        samples_per_seg=20,
+        [(280, 215), (128, 126), (130, -34), (274, -78), (402, -28)],
+        widths=[186, 198, 212, 218, 184],
+        cap_roundness=0.58,
+        samples_per_seg=22,
     )
-    slit_fc = slit_cut([(214, 294), (258, 258), (298, 294)], widths=[26.0, 32.0, 26.0])
-    mouth_fb = slit_cut([(435, 108), (288, 104), (242, 52), (318, 30)], widths=[46.0, 38.0, 34.0, 30.0])
-    body_af = diff(union([bridge_f, crown_f, belly_f]), [slit_fc, mouth_fb])
+    slit_fc = slit_cut([(212, 294), (258, 254), (300, 294)], widths=[28.0, 34.0, 28.0])
+    body_af = diff(union([bridge_f, crown_f, belly_f]), [slit_fc])
 
     return [
         _g("ain", adv_i, body_ai, 0x0639),
         _g("ain.init", adv_n, body_an),
         _g("ain.medi", adv_m, body_am),
         _g("ain.fina", adv_f, body_af),
-        _g("ghain", adv_i, union([body_ai, dot_single(242, 594)]), 0x063A),
-        _g("ghain.init", adv_n, union([body_an, dot_single(235, 566)])),
-        _g("ghain.medi", adv_m, union([body_am, dot_single(174, 502)])),
-        _g("ghain.fina", adv_f, union([body_af, dot_single(256, 510)])),
+        _g("ghain", adv_i, union([body_ai, dot_single(242, 614)]), 0x063A),
+        _g("ghain.init", adv_n, union([body_an, dot_single(235, 588)])),
+        _g("ghain.medi", adv_m, union([body_am, dot_single(174, 514)])),
+        _g("ghain.fina", adv_f, union([body_af, dot_single(256, 522)])),
     ]
 
 
@@ -504,27 +493,27 @@ def build_feh_qaf() -> List[GlyphDef]:
     head_ff, slit_ff = slit_head_blob(462, 268, rx=152, ry=148, slit_dx=2, slit_dy=8)
     feh_fina = union([diff(union([bridge_ff, boat_ff, head_ff]), [slit_ff]), dot_single(462, 514)])
 
-    # --- QAF isol & fina (deep Nun-style bowl + 2-dot pill bar!) ---
-    adv_qo = 495
+    # --- QAF isol & fina (deep cozy bowl + crisp lifted 2-dot pill bar!) ---
+    adv_qo = 480
     bowl_qo = tapered_stroke(
-        [(378, 280), (366, 70), (234, -24), (100, 72), (94, 310)],
-        widths=[192, 208, 224, 204, 178],
+        [(368, 280), (356, 70), (228, -24), (98, 72), (92, 306)],
+        widths=[190, 206, 222, 202, 176],
         cap_roundness=0.58,
         samples_per_seg=20,
     )
-    head_qo, slit_qo = slit_head_blob(348, 302, rx=152, ry=148, slit_dx=2, slit_dy=6)
-    qaf_isol = union([diff(union([bowl_qo, head_qo]), [slit_qo]), dot_double(346, 534)])
+    head_qo, slit_qo = slit_head_blob(338, 296, rx=150, ry=146, slit_dx=2, slit_dy=6)
+    qaf_isol = union([diff(union([bowl_qo, head_qo]), [slit_qo]), dot_double(336, 548, width_scale=0.94)])
 
-    adv_qf = 515
-    bridge_qf = join_bridge(335, adv_qf + JOIN_RIGHT_OVERLAP, belly_dip=-6.0)
+    adv_qf = 498
+    bridge_qf = join_bridge(325, adv_qf + JOIN_RIGHT_OVERLAP, belly_dip=-6.0)
     bowl_qf = tapered_stroke(
-        [(396, 132), (366, 52), (234, -24), (100, 72), (94, 310)],
-        widths=[196, 208, 224, 204, 178],
+        [(384, 130), (356, 52), (228, -24), (98, 72), (92, 306)],
+        widths=[192, 206, 222, 202, 176],
         cap_roundness=0.58,
         samples_per_seg=20,
     )
-    head_qf, slit_qf = slit_head_blob(355, 274, rx=150, ry=148, slit_dx=2, slit_dy=8)
-    qaf_fina = union([diff(union([bridge_qf, bowl_qf, head_qf]), [slit_qf]), dot_double(352, 512)])
+    head_qf, slit_qf = slit_head_blob(344, 272, rx=148, ry=146, slit_dx=2, slit_dy=8)
+    qaf_fina = union([diff(union([bridge_qf, bowl_qf, head_qf]), [slit_qf]), dot_double(342, 528, width_scale=0.94)])
 
     return [
         _g("feh", adv_fo, feh_isol, 0x0641),
@@ -610,23 +599,23 @@ def build_lam_and_ligatures() -> List[GlyphDef]:
         samples_per_seg=22,
     )
 
-    # Initial Lam (لـ): tall stem curving smoothly into left baseline
+    # Initial Lam (لـ): clean poised upright stem on razor-smooth baseline
     adv_li = 278
-    bridge_li = join_bridge(-JOIN_OVERLAP, 168, belly_dip=-10.0)
+    bridge_li = join_bridge(-JOIN_OVERLAP, 168)
     stem_li = rounded_poly(
-        [(52, -10), (264, -6), (274, ALEF_TOP + 6), (48, ALEF_TOP - 4)],
-        radii=[52, 66, 64, 64],
-        tension=0.64,
+        [(52, 0), (264, 0), (268, ALEF_TOP), (48, ALEF_TOP)],
+        radii=[48, 62, 62, 62],
+        tension=0.62,
     )
     lam_init = union([bridge_li, stem_li])
 
-    # Medial Lam (ـلـ): tall stem riding seamlessly on unbroken baseline!
+    # Medial Lam (ـلـ): clean upright stem riding seamlessly on baseline
     adv_lm = 276
-    bridge_lm = join_bridge(-JOIN_OVERLAP, adv_lm + JOIN_RIGHT_OVERLAP, belly_dip=-10.0)
+    bridge_lm = join_bridge(-JOIN_OVERLAP, adv_lm + JOIN_RIGHT_OVERLAP)
     stem_lm = rounded_poly(
-        [(38, -8), (244, -8), (252, ALEF_TOP + 6), (34, ALEF_TOP - 4)],
-        radii=[46, 46, 64, 64],
-        tension=0.64,
+        [(38, 0), (244, 0), (248, ALEF_TOP), (34, ALEF_TOP)],
+        radii=[42, 42, 62, 62],
+        tension=0.62,
     )
     lam_medi = union([bridge_lm, stem_lm])
 

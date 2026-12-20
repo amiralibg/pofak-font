@@ -1,4 +1,4 @@
-"""Generate self-contained bilingual interactive studio (Pofak Black + Bold + Outline + 3D Shadow)."""
+"""Generate self-contained bilingual interactive studio with Warm Yellow / Vermilion Red / Cream graphic palette."""
 
 from __future__ import annotations
 
@@ -31,28 +31,28 @@ def _build_html(
   html, body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: #10111A;
-    color: #F4F5FA;
+    background: #141414;
+    color: #FFF9EB;
     padding: 28px 20px 60px;
   }
   .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 20px; }
 """
     )
 
-    ctrl_bg = "var(--card, #181926)" if embed else "#181926"
-    ctrl_border = "var(--border, #2a2c40)" if embed else "#2A2C40"
-    ctrl_fg = "var(--foreground, #f4f5fa)" if embed else "#F4F5FA"
-    muted_fg = "var(--muted-foreground, #9da2bc)" if embed else "#9DA2BC"
-    sec_bg = "var(--secondary, #232538)" if embed else "#232538"
+    ctrl_bg = "var(--card, #1d1c1a)" if embed else "#1D1C1A"
+    ctrl_border = "var(--border, #32302b)" if embed else "#32302B"
+    ctrl_fg = "var(--foreground, #fff9eb)" if embed else "#FFF9EB"
+    muted_fg = "var(--muted-foreground, #a8a29e)" if embed else "#A8A29E"
+    sec_bg = "var(--secondary, #292724)" if embed else "#292724"
     radius = "var(--radius, 14px)" if embed else "16px"
-    hero_size = "72px" if embed else "102px"
+    hero_size = "74px" if embed else "104px"
 
     return f"""<!DOCTYPE html>
 <html lang="fa">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pofak Open-Source Typeface v1.1 — Farsi + English + Numbers</title>
+<title>Pofak Open-Source Typeface v1.2 — Farsi + English + Numbers</title>
 <style>
   @font-face {{
     font-family: 'Pofak';
@@ -80,11 +80,13 @@ def _build_html(
   }}
 
   :root {{
-    --fill: #38F2B0;
-    --outline: #111118;
-    --shadow: #111118;
-    --poster-bg: #2B34F5;
-    --poster-card: #F8F7F2;
+    --fill: #E8312A;
+    --outline: #141414;
+    --shadow: #141414;
+    --poster-bg: #FFD93D;
+    --poster-card: #FFF9EB;
+    --pill-bg: #E8312A;
+    --pill-fill: #FFF9EB;
     --size: {hero_size};
   }}
 
@@ -123,7 +125,7 @@ def _build_html(
 
   .ctrl-group input[type="range"] {{
     width: 78px;
-    accent-color: #38F2B0;
+    accent-color: #E8312A;
   }}
 
   .chip-btn {{
@@ -138,9 +140,9 @@ def _build_html(
   }}
   .chip-btn:hover {{ filter: brightness(1.08); }}
   .chip-btn.active {{
-    background: #38F2B0;
-    color: #111118;
-    border-color: #111118;
+    background: #E8312A;
+    color: #FFF9EB;
+    border-color: #141414;
     font-weight: 700;
   }}
 
@@ -155,7 +157,7 @@ def _build_html(
     text-align: center;
     outline: none;
   }}
-  .editor-input:focus {{ border-color: #38F2B0; }}
+  .editor-input:focus {{ border-color: #E8312A; }}
 
   .presets {{
     display: flex;
@@ -166,9 +168,11 @@ def _build_html(
 
   .poster-stage {{
     background: var(--poster-bg);
-    border: 5px solid #111118;
+    background-image: radial-gradient(rgba(20, 20, 20, 0.11) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    border: 5px solid #141414;
     border-radius: 26px;
-    padding: 20px 16px 24px;
+    padding: 22px 18px 26px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -176,20 +180,22 @@ def _build_html(
   }}
 
   .pill-banner {{
-    background: #FF5C77;
-    border: 4px solid #111118;
+    background: var(--pill-bg);
+    border: 4px solid #141414;
     border-radius: 999px;
-    padding: 8px 26px 12px;
+    padding: 8px 28px 12px;
+    box-shadow: 5px 5px 0 #141414;
     max-width: 100%;
   }}
 
   .live-card {{
     background: var(--poster-card);
-    border: 4px solid #111118;
+    border: 4px solid #141414;
     border-radius: 22px;
-    padding: 24px 18px 28px;
+    padding: 28px 18px 32px;
+    box-shadow: 7px 7px 0 #141414;
     width: 100%;
-    min-height: 190px;
+    min-height: 200px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -202,7 +208,7 @@ def _build_html(
     place-items: center;
     unicode-bidi: plaintext;
     font-size: var(--size);
-    line-height: 1.45;
+    line-height: 1.46;
     text-align: center;
     font-feature-settings: "kern" 1, "calt" 1;
   }}
@@ -226,6 +232,9 @@ def _build_html(
     color: var(--fill);
     user-select: text;
   }}
+  .pill-banner .layer-fill {{
+    color: var(--pill-fill);
+  }}
   .use-bold .layer-fill {{
     font-family: 'Pofak Text', sans-serif;
   }}
@@ -240,10 +249,11 @@ def _build_html(
   }}
 
   .solid-specimen {{
-    background: #FFFFFF;
-    color: #111118;
+    background: #FFF9EB;
+    color: #141414;
     border-radius: 18px;
-    border: 4px solid #111118;
+    border: 4px solid #141414;
+    box-shadow: 5px 5px 0 #141414;
     padding: 15px 18px 18px;
     text-align: center;
     display: grid;
@@ -255,20 +265,20 @@ def _build_html(
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #475569;
+    color: #57534E;
     font-weight: 700;
   }}
   .solid-line {{
     font-family: 'Pofak', sans-serif;
     font-size: 27px;
-    line-height: 1.6;
-    color: #111118;
+    line-height: 1.62;
+    color: #141414;
     overflow-wrap: anywhere;
     font-feature-settings: "kern" 1, "calt" 1;
   }}
   .solid-line.bold-cut {{
     font-family: 'Pofak Text', sans-serif;
-    color: #2B34F5;
+    color: #D62822;
   }}
 
   .alphabet-note {{
@@ -293,53 +303,56 @@ def _build_html(
 
     <div class="live-card">
       <div class="stacked-text" id="liveStack" dir="auto">
-        <span class="layer layer-shadow" id="lShadow">«تایپوگرافی» و «گرافیک»!
-POFAK 2026</span>
-        <span class="layer layer-outline" id="lOutline">«تایپوگرافی» و «گرافیک»!
-POFAK 2026</span>
-        <span class="layer layer-fill" id="lFill">«تایپوگرافی» و «گرافیک»!
-POFAK 2026</span>
+        <span class="layer layer-shadow" id="lShadow">عشق، آرامش و خوشحالی!
+چراغِ صبح و شب</span>
+        <span class="layer layer-outline" id="lOutline">عشق، آرامش و خوشحالی!
+چراغِ صبح و شب</span>
+        <span class="layer layer-fill" id="lFill">عشق، آرامش و خوشحالی!
+چراغِ صبح و شب</span>
       </div>
     </div>
   </div>
 
-  <input id="textInput" class="editor-input" dir="auto" type="text" value="«تایپوگرافی» و «گرافیک»! POFAK 2026" placeholder="فارسی، اعراب، کشیده (ـ)، English و اعداد بنویسید..." />
+  <input id="textInput" class="editor-input" dir="auto" type="text" value="عشق، آرامش و خوشحالی! چراغِ صبح و شب" placeholder="فارسی، اعراب، کشیده (ـ)، English و اعداد بنویسید..." />
 
   <div class="presets">
-    <button class="chip-btn active" data-text="«تایپوگرافی» و «گرافیک»!&#10;POFAK 2026">گیومه + انگلیسی</button>
+    <button class="chip-btn active" data-text="عشق، آرامش و خوشحالی!&#10;چراغِ صبح و شب">عشق، آرامش و صبح</button>
+    <button class="chip-btn" data-text="«تایپوگرافی» و «گرافیک»!&#10;POFAK 2026">گیومه + انگلیسی</button>
     <button class="chip-btn" data-text="ســلام، تــهران و پــفکِ مَحَبَّت!">کشیده + اعراب</button>
     <button class="chip-btn" data-text="«تئو» گفت: ببین، شیرینی و پشتیبانی!">چیدمان نقطه‌ها (calt)</button>
-    <button class="chip-btn" data-text="عشق، آرامش و خوشحالی!&#10;چراغِ صبح و شب">همه حروف فارسی</button>
-    <button class="chip-btn" data-text="open source 2026!&#10;Mint &amp; Cobalt">English + 2026</button>
+    <button class="chip-btn" data-text="POFAK DISPLAY 2026!&#10;open source">English + 2026</button>
     <button class="chip-btn" data-text="۰۱۲۳۴۵۶۷۸۹ ٪&#10;0123456789 %">اعداد فارسی و انگلیسی</button>
   </div>
 
   <div class="controls">
     <div class="ctrl-group">
       <span>Size</span>
-      <input id="sizeRange" type="range" min="34" max="126" value="72" />
-      <span id="sizeVal">72px</span>
+      <input id="sizeRange" type="range" min="34" max="126" value="74" />
+      <span id="sizeVal">74px</span>
     </div>
     <div class="ctrl-group">
       <span>Fill</span>
-      <input id="fillColor" type="color" value="#38F2B0" />
+      <input id="fillColor" type="color" value="#E8312A" />
     </div>
     <div class="ctrl-group">
       <span>Outline</span>
-      <input id="outlineColor" type="color" value="#111118" />
+      <input id="outlineColor" type="color" value="#141414" />
     </div>
     <div class="ctrl-group">
       <span>Shadow</span>
-      <input id="shadowColor" type="color" value="#111118" />
+      <input id="shadowColor" type="color" value="#141414" />
     </div>
     <div class="ctrl-group">
       <span>BG</span>
-      <input id="bgColor" type="color" value="#2B34F5" />
+      <input id="bgColor" type="color" value="#FFD93D" />
     </div>
     <button class="chip-btn active" id="btnFill">Fill</button>
     <button class="chip-btn active" id="btnOutline">Outline</button>
     <button class="chip-btn active" id="btnShadow">3D Shadow</button>
-    <button class="chip-btn" id="btnBold">Bold Text Cut</button>
+    <button class="chip-btn" id="btnBold">Bold Cut</button>
+    <button class="chip-btn" id="btnThemeClassic">Yellow + Red</button>
+    <button class="chip-btn" id="btnThemeRiso">Riso Cream</button>
+    <button class="chip-btn" id="btnThemeDark">Midnight Red</button>
   </div>
 
   <div class="specimen-grid">
@@ -368,12 +381,30 @@ POFAK 2026</span>
   const liveStack = document.getElementById('liveStack');
   const sizeRange = document.getElementById('sizeRange');
   const sizeVal = document.getElementById('sizeVal');
+  const fillInput = document.getElementById('fillColor');
+  const outlineInput = document.getElementById('outlineColor');
+  const shadowInput = document.getElementById('shadowColor');
+  const bgInput = document.getElementById('bgColor');
   const root = document.documentElement;
 
   function syncText(val) {{
     lFill.textContent = val;
     lOutline.textContent = val;
     lShadow.textContent = val;
+  }}
+
+  function setTheme(bg, card, fill, outline, shadow, pillBg, pillFill) {{
+    root.style.setProperty('--poster-bg', bg);
+    root.style.setProperty('--poster-card', card);
+    root.style.setProperty('--fill', fill);
+    root.style.setProperty('--outline', outline);
+    root.style.setProperty('--shadow', shadow);
+    root.style.setProperty('--pill-bg', pillBg);
+    root.style.setProperty('--pill-fill', pillFill);
+    bgInput.value = bg;
+    fillInput.value = fill;
+    outlineInput.value = outline;
+    shadowInput.value = shadow;
   }}
 
   input.addEventListener('input', (e) => {{
@@ -386,10 +417,17 @@ POFAK 2026</span>
     sizeVal.textContent = v;
   }});
 
-  document.getElementById('fillColor').addEventListener('input', (e) => root.style.setProperty('--fill', e.target.value));
-  document.getElementById('outlineColor').addEventListener('input', (e) => root.style.setProperty('--outline', e.target.value));
-  document.getElementById('shadowColor').addEventListener('input', (e) => root.style.setProperty('--shadow', e.target.value));
-  document.getElementById('bgColor').addEventListener('input', (e) => root.style.setProperty('--poster-bg', e.target.value));
+  fillInput.addEventListener('input', (e) => root.style.setProperty('--fill', e.target.value));
+  outlineInput.addEventListener('input', (e) => root.style.setProperty('--outline', e.target.value));
+  shadowInput.addEventListener('input', (e) => root.style.setProperty('--shadow', e.target.value));
+  bgInput.addEventListener('input', (e) => root.style.setProperty('--poster-bg', e.target.value));
+
+  document.getElementById('btnThemeClassic').addEventListener('click', () =>
+    setTheme('#FFD93D', '#FFF9EB', '#E8312A', '#141414', '#141414', '#E8312A', '#FFF9EB'));
+  document.getElementById('btnThemeRiso').addEventListener('click', () =>
+    setTheme('#E8312A', '#FFF9EB', '#FFD93D', '#141414', '#141414', '#141414', '#FFD93D'));
+  document.getElementById('btnThemeDark').addEventListener('click', () =>
+    setTheme('#141418', '#1F1F26', '#FFF9EB', '#141414', '#E8312A', '#FFD93D', '#E8312A'));
 
   function bindToggle(btnId, cls) {{
     const btn = document.getElementById(btnId);
@@ -407,7 +445,6 @@ POFAK 2026</span>
     btnBold.classList.toggle('active');
     const isBold = btnBold.classList.contains('active');
     liveStack.classList.toggle('use-bold', isBold);
-    // Bold text cut is designed as standalone readable cut (hide Black outline/shadow automatically when toggled on)
     if (isBold) {{
       document.getElementById('btnOutline').classList.remove('active');
       document.getElementById('btnShadow').classList.remove('active');

@@ -448,6 +448,7 @@ def build_latin_punctuation() -> List[GlyphDef]:
 
     # Generous balanced sidebearings so punctuation never crashes into Persian or Latin words!
     g.append(_g("period", 275, dot_single(138, 82, 1.06), ord(".")))
+    g.append(_g("periodcentered", 260, dot_single(130, 315, 0.96), 0x00B7))
     g.append(_g("comma", 275, tapered_stroke([(146, 146), (142, 42), (100, -64)], widths=[132, 128, 90], cap_roundness=0.56, samples_per_seg=14), ord(",")))
 
     ex_bar = rounded_poly([(94, 206), (230, 206), (256, CAP), (68, CAP)], radii=[58, 58, 68, 68], tension=0.64)
