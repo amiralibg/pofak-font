@@ -6,6 +6,12 @@
 
 <h1 align="center">پُفَک · Pofak</h1>
 
+<p align="center">
+  <a href="https://github.com/amiralibg/pofak-font/releases/latest"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/amiralibg/pofak-font?label=release&amp;color=FFD63C&amp;labelColor=141414"></a>
+  <a href="https://github.com/amiralibg/pofak-font/releases"><img alt="Total GitHub release downloads" src="https://img.shields.io/github/downloads/amiralibg/pofak-font/total?label=downloads&amp;color=E8312A&amp;labelColor=141414"></a>
+  <a href="OFL.txt"><img alt="SIL Open Font License 1.1" src="https://img.shields.io/badge/license-OFL%201.1-FEF6E9?labelColor=141414"></a>
+</p>
+
 <p align="center" dir="rtl">
   <a href="https://pofak.amiralibg.xyz/#tester"><strong>پفک رو امتحان کنید</strong></a> ·
   <a href="https://pofak.amiralibg.xyz/downloads/pofak-font-v1.5.zip"><strong>دانلود هر ۶ فونت</strong></a> ·
@@ -36,6 +42,8 @@ Type a name or pick a sample, choose a style and a palette, then save a **1600 �
 </p>
 
 ## Which file should I use?
+
+[GitHub Releases](https://github.com/amiralibg/pofak-font/releases/latest) offers the complete family and separate downloads for each format.
 
 Install a **TTF** for desktop use or use **WOFF2** on the web. The ZIP also includes **OTF** files for the five monochrome styles.
 
