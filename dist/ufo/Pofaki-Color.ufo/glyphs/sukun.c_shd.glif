@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="sukun.c_shd" format="2">
+  <outline>
+    <contour>
+      <point x="149.993" y="41.303" type="curve" smooth="yes"/>
+      <point x="149.993" y="68.8491936534382"/>
+      <point x="142.01886564880508" y="96.42652809892778"/>
+      <point x="123.165" y="117.076" type="curve" smooth="yes"/>
+      <point x="81.165" y="163.076" type="line" smooth="yes"/>
+      <point x="60.68876214623343" y="185.5023557446015"/>
+      <point x="30.62789903201286" y="195.993"/>
+      <point x="0.697" y="195.993" type="curve" smooth="yes"/>
+      <point x="-63.422339519501534" y="195.993"/>
+      <point x="-107.993" y="153.42773354445126"/>
+      <point x="-107.993" y="88.697" type="curve" smooth="yes"/>
+      <point x="-107.993" y="61.15080634656181"/>
+      <point x="-100.01886564880509" y="33.573471901072224"/>
+      <point x="-81.165" y="12.924" type="curve" smooth="yes"/>
+      <point x="-39.165" y="-33.076" type="line" smooth="yes"/>
+      <point x="-18.688762146233433" y="-55.50235574460147"/>
+      <point x="11.372100967987127" y="-65.993"/>
+      <point x="41.303" y="-65.993" type="curve" smooth="yes"/>
+      <point x="105.42233951950156" y="-65.993"/>
+      <point x="149.993" y="-23.427733544451243"/>
+    </contour>
+    <contour>
+      <point x="-105.494" y="87.352" type="curve" smooth="yes"/>
+      <point x="-105.494" y="150.1108343302923"/>
+      <point x="-63.977553217698585" y="193.494"/>
+      <point x="-0.648" y="193.494" type="curve" smooth="yes"/>
+      <point x="62.11083433029226" y="193.494"/>
+      <point x="105.494" y="151.9775532176986"/>
+      <point x="105.494" y="88.648" type="curve" smooth="yes"/>
+      <point x="105.494" y="25.889165669707673"/>
+      <point x="63.977553217698585" y="-17.494"/>
+      <point x="0.648" y="-17.494" type="curve" smooth="yes"/>
+      <point x="-62.110834330292306" y="-17.494"/>
+      <point x="-105.494" y="24.022446782301373"/>
+    </contour>
+  </outline>
+</glyph>

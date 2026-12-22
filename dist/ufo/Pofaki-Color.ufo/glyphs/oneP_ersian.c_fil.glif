@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="onePersian.c_fil" format="2">
+  <advance width="260"/>
+  <outline>
+    <contour>
+      <point x="236.0" y="54.089" type="curve" smooth="yes"/>
+      <point x="236.0" y="595.892" type="line" smooth="yes"/>
+      <point x="236.0" y="625.6818219217209"/>
+      <point x="211.7079855089304" y="650.0"/>
+      <point x="181.911" y="650.0" type="curve" smooth="yes"/>
+      <point x="78.108" y="650.0" type="line" smooth="yes"/>
+      <point x="48.318189976557974" y="650.0"/>
+      <point x="24.0" y="625.7080071594769"/>
+      <point x="24.0" y="595.911" type="curve" smooth="yes"/>
+      <point x="24.0" y="54.108" type="line" smooth="yes"/>
+      <point x="24.0" y="24.318189976557992"/>
+      <point x="48.291992840522994" y="0.0"/>
+      <point x="78.089" y="0.0" type="curve" smooth="yes"/>
+      <point x="181.892" y="0.0" type="line" smooth="yes"/>
+      <point x="211.68183155216684" y="0.0"/>
+      <point x="236.0" y="24.29203344205601"/>
+    </contour>
+  </outline>
+</glyph>

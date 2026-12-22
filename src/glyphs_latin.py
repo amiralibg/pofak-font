@@ -1,19 +1,24 @@
-"""Matching chunky comic English (A-Z, a-z), Western digits (0-9), and punctuation for Pofak."""
+"""Matching chunky comic English (A-Z, a-z), Western digits (0-9), and punctuation for Pofaki."""
 
 from __future__ import annotations
 
 import unicodedata
-from typing import Dict, List, Tuple
-
-import pathops
+from typing import Dict, List
 
 from components import dot_single
-from config import ALEF_TOP, X_HEIGHT
+from config import ALEF_TOP, SIDE, X_HEIGHT
 from geometry import (
+    Shape,
+    box,
     diff,
     ellipse_path,
+    intersect,
+    polygon,
+    rect,
     rounded_poly,
     slit_cut,
+    soften,
+    stroke,
     tapered_stroke,
     translate,
     union,
@@ -24,12 +29,42 @@ CAP = ALEF_TOP  # 675u — matches Persian Alef/Lam height!
 XH = X_HEIGHT   # 480u — big chunky cartoon lowercase!
 
 
-def _pill_box(x0: float, y0: float, x1: float, y1: float, r: float = 64.0) -> pathops.Path:
+def _pill_box(x0: float, y0: float, x1: float, y1: float, r: float = 64.0) -> Shape:
     return rounded_poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], radii=r, tension=0.63)
 
 
+def _cut(parts, counters=(), convex: float = 52, concave: float = 14) -> Shape:
+    """Fuse parts, give them the family's corners, then open the counters."""
+    return diff(soften(union(parts), convex, concave), counters)
+
+
+def _level(shape: Shape, top: float) -> Shape:
+    """Trim a diagonal flat at the baseline and at `top`."""
+    return intersect(shape, rect(-400, 0, 1400, top))
+
+
+def _snake(top: float, w: float, x0: float, x1: float) -> Shape:
+    """Spine of S: three level bars joined by two half rounds."""
+    y0, y1, y2 = top - w / 2, top / 2, w / 2
+    r = (y0 - y1) / 2
+    k = r * 4 / 3
+    left, right = x0 + w / 2 + r, x1 - w / 2 - r
+    return stroke((x1 - 24, y0), [(left, y0)], [(left - k, y0), (left - k, y1), (left, y1)], [(right, y1)],
+                  [(right + k, y1), (right + k, y2), (right, y2)], [(x0 + 16, y2)], width=w)
+
+
+def _tail(x: float, end: float = 84) -> Shape:
+    """Descender of g j y."""
+    return stroke((x, XH), [(x, 10)], [(x, -130), (x - 100, -154), (x - 384 + end, -154)], width=(204, 146))
+
+
+def _question() -> Shape:
+    """Hook of ? centred on x = 0; ؟ mirrors it."""
+    return _cut([stroke((-118, 486), [(-118, 646), (122, 646), (122, 492)], [(122, 390), (6, 420), (6, 220)], width=148)], convex=46)
+
+
 # ---------------------------------------------------------------------------
-# UPPERCASE A - Z (inflated comic silhouettes + crisp Pofak slit counters!)
+# UPPERCASE A - Z (inflated comic silhouettes + crisp Pofaki slit counters!)
 # ---------------------------------------------------------------------------
 
 def build_latin_upper() -> List[GlyphDef]:
@@ -43,9 +78,9 @@ def build_latin_upper() -> List[GlyphDef]:
 
     # B: plump double-bubble with waist notch + two crisp slit counters
     b_stem = _pill_box(36, 0, 320, CAP, r=60)
-    b_top = ellipse_path(322, 485, 206, 190, squircle=0.64)
-    b_bot = ellipse_path(340, 195, 224, 198, squircle=0.64)
-    b_body = union([b_stem, b_top, b_bot])
+    b_top = ellipse_path(322, 485, 206, 185, squircle=0.64)
+    b_bot = ellipse_path(340, 195, 224, 195, squircle=0.64)
+    b_body = union([b_stem, b_top, b_bot, rect(200, 0, 330, CAP)])
     b_cuts = [
         slit_cut([(278, 520), (278, 456)], widths=[80.0, 84.0]),
         slit_cut([(290, 232), (290, 160)], widths=[80.0, 84.0]),
@@ -53,10 +88,8 @@ def build_latin_upper() -> List[GlyphDef]:
     ]
     g.append(_g("B", 585, diff(b_body, b_cuts), ord("B")))
 
-    # C: chunky plump C with wide crisp mouth opening right
-    c_body = ellipse_path(292, CAP * 0.5, 266, CAP * 0.5 + 8, squircle=0.64)
-    c_mouth = slit_cut([(575, 338), (382, 338), (292, 338)], widths=[186.0, 154.0, 128.0])
-    g.append(_g("C", 580, diff(c_body, [c_mouth, _pill_box(206, 166, 360, 504, 74)]), ord("C")))
+    c_mouth = rounded_poly([(208, 262), (640, 196), (640, 474), (208, 408)], [56, 0, 0, 56])
+    g.append(_g("C", 0, _cut([diff(ellipse_path(292, 335, 268, 343, squircle=0.64), [c_mouth])]), ord("C")))
 
     # D: super sturdy comic D with single crisp vertical slit counter
     d_body = rounded_poly([(36, 0), (350, 0), (545, 165), (545, 510), (350, CAP), (36, CAP)], radii=[62, 85, 155, 155, 85, 62], tension=0.64)
@@ -74,12 +107,9 @@ def build_latin_upper() -> List[GlyphDef]:
     f_c1 = slit_cut([(510, 458), (275, 458)], widths=[64.0, 48.0])
     g.append(_g("F", 500, diff(f_body, [f_c1]), ord("F")))
 
-    # G: chunky C with inner hook bar
-    g_body = ellipse_path(305, CAP * 0.5, 276, CAP * 0.5 + 8, squircle=0.64)
-    g_eye = _pill_box(210, 160, 386, 510, 82)
-    g_mouth = _pill_box(260, 346, 640, 470, 46)
-    g_bar = _pill_box(312, 238, 546, 346, 32)
-    g.append(_g("G", 605, union([diff(g_body, [g_eye, g_mouth]), g_bar]), ord("G")))
+    g_eye = union([box(212, 178, 330, 440, 54), polygon((240, 336), (640, 336), (640, 492), (240, 432))])
+    g_body = union([diff(ellipse_path(305, 335, 276, 343, squircle=0.64), [g_eye]), box(330, 160, 581, 336)])
+    g.append(_g("G", 0, _cut([g_body], convex=44), ord("G")))
 
     # H: twin chunky pillars fused by crossbar
     h_body = _pill_box(36, 0, 540, CAP, r=66)
@@ -91,19 +121,10 @@ def build_latin_upper() -> List[GlyphDef]:
     i_body = rounded_poly([(46, 0), (264, 0), (274, CAP), (36, CAP)], radii=64, tension=0.64)
     g.append(_g("I", 310, i_body, ord("I")))
 
-    # J: plump hook sweeping left at bottom
-    j_body = tapered_stroke([(345, 585), (345, 165), (230, 86), (112, 165)], widths=[210, 216, 212, 186], cap_roundness=0.54, samples_per_seg=20)
-    g.append(_g("J", 475, j_body, ord("J")))
+    g.append(_g("J", 0, _cut([stroke((320, CAP), [(320, 270)], [(320, 170), (262, 98), (170, 98)], [(40, 98)], width=(210, 196))]), ord("J")))
 
-    # K: chunky pillar + energetic comic kick legs
-    k_stem = _pill_box(36, 0, 268, CAP, r=62)
-    k_top = tapered_stroke([(185, 345), (455, 585)], widths=[205, 198], cap_roundness=0.54, samples_per_seg=14)
-    k_bot = tapered_stroke([(205, 345), (470, 90)], widths=[205, 206], cap_roundness=0.54, samples_per_seg=14)
-    k_body = union([k_stem, k_top, k_bot])
-    k_c1 = slit_cut([(325, CAP + 20), (268, 492)], widths=[72.0, 42.0])
-    k_c2 = slit_cut([(338, -20), (272, 185)], widths=[72.0, 42.0])
-    k_c3 = slit_cut([(570, 338), (430, 338)], widths=[92.0, 48.0])
-    g.append(_g("K", 575, diff(k_body, [k_c1, k_c2, k_c3]), ord("K")))
+    k_arms = [stroke((150, 300), [(560, 780)], width=190), stroke((150, 370), [(560, -110)], width=190)]
+    g.append(_g("K", 0, _cut([box(36, 0, 250, CAP), *(_level(a, CAP) for a in k_arms)]), ord("K")))
 
     # L: sturdy chunky L
     l_body = rounded_poly([(36, 0), (470, 0), (470, 232), (268, 232), (268, CAP), (36, CAP)], radii=[62, 64, 62, 28, 64, 64], tension=0.64)
@@ -131,28 +152,18 @@ def build_latin_upper() -> List[GlyphDef]:
 
     # P: big top bubble + sturdy left leg
     p_stem = _pill_box(36, 0, 272, CAP, r=62)
-    p_head = ellipse_path(316, 448, 228, 228, squircle=0.64)
-    p_body = union([p_stem, p_head])
+    p_head = ellipse_path(316, 446, 228, 224, squircle=0.64)
+    p_body = union([p_stem, p_head, rect(200, 230, 316, CAP)])
     p_slit = slit_cut([(284, 496), (284, 405)], widths=[86.0, 86.0])
     g.append(_g("P", 560, diff(p_body, [p_slit]), ord("P")))
 
-    # Q: O with playful chunky tail kicking down-right!
-    q_tail = tapered_stroke([(350, 145), (528, -32)], widths=[154, 146], cap_roundness=0.56, samples_per_seg=14)
-    q_body = diff(union([o_body, q_tail]), [o_slit])
-    g.append(_g("Q", 605, q_body, ord("Q")))
+    q_tail = stroke((330, 210), [(530, -30)], width=150)
+    g.append(_g("Q", 0, _cut([o_body, q_tail], [o_slit]), ord("Q")))
 
-    # R: P + chunky comic kick leg!
-    r_leg = tapered_stroke([(278, 265), (462, 86)], widths=[208, 206], cap_roundness=0.54, samples_per_seg=14)
-    r_body = union([p_stem, p_head, r_leg])
-    r_cut_b = slit_cut([(305, -24), (285, 165)], widths=[76.0, 44.0])
-    r_cut_r = slit_cut([(570, 255), (448, 255)], widths=[64.0, 38.0])
-    g.append(_g("R", 575, diff(r_body, [p_slit, r_cut_b, r_cut_r]), ord("R")))
+    r_leg = _level(stroke((210, 420), [(520, -110)], width=204), CAP)
+    g.append(_g("R", 0, _cut([p_body, r_leg], [p_slit]), ord("R")))
 
-    # S: super juicy inflated S with clean twin opposing slot cuts!
-    s_body = rounded_poly([(42, 0), (508, 0), (522, 330), (508, CAP), (42, CAP), (28, 345)], radii=[150, 160, 110, 150, 150, 110], tension=0.64)
-    s_c1 = slit_cut([(545, 456), (268, 456)], widths=[92.0, 72.0])
-    s_c2 = slit_cut([(8, 218), (282, 218)], widths=[92.0, 72.0])
-    g.append(_g("S", 550, diff(s_body, [s_c1, s_c2]), ord("S")))
+    g.append(_g("S", 0, _cut([_snake(CAP, 176, 24, 526)]), ord("S")))
 
     # T: chunky top hat + sturdy central pillar
     t_top = _pill_box(22, 438, 538, CAP, r=66)
@@ -176,17 +187,8 @@ def build_latin_upper() -> List[GlyphDef]:
     w_bot = slit_cut([(350, -22), (350, 215)], widths=[84.0, 44.0])
     g.append(_g("W", 700, diff(w_body, [w_t1, w_t2, w_bot]), ord("W")))
 
-    # X: plump crossed comic X
-    x_1 = tapered_stroke([(125, 585), (455, 90)], widths=[205, 205], cap_roundness=0.54, samples_per_seg=14)
-    x_2 = tapered_stroke([(455, 585), (125, 90)], widths=[205, 205], cap_roundness=0.54, samples_per_seg=14)
-    x_body = union([x_1, x_2])
-    x_cuts = [
-        slit_cut([(290, CAP + 22), (290, 488)], widths=[86.0, 42.0]),
-        slit_cut([(290, -22), (290, 188)], widths=[86.0, 42.0]),
-        slit_cut([(12, 338), (156, 338)], widths=[80.0, 40.0]),
-        slit_cut([(568, 338), (424, 338)], widths=[80.0, 40.0]),
-    ]
-    g.append(_g("X", 580, diff(x_body, x_cuts), ord("X")))
+    x_arms = [stroke((-10, -160), [(570, 830)], width=206), stroke((570, -160), [(-10, 830)], width=206)]
+    g.append(_g("X", 0, _cut([_level(a, CAP) for a in x_arms]), ord("X")))
 
     # Y: chunky V-top on sturdy stem
     y_v = rounded_poly([(164, 240), (396, 240), (538, CAP), (22, CAP)], radii=[60, 60, 64, 64], tension=0.64)
@@ -194,11 +196,8 @@ def build_latin_upper() -> List[GlyphDef]:
     y_cut = slit_cut([(280, CAP + 25), (280, 412)], widths=[108.0, 46.0])
     g.append(_g("Y", 560, diff(union([y_v, y_stem]), [y_cut]), ord("Y")))
 
-    # Z: ICONIC HUGE CHUNKY COMIC Z with angled diagonal slashes (clearly distinct from 2!)
-    z_body = rounded_poly([(26, 0), (534, 0), (520, 230), (534, CAP), (26, CAP), (40, 445)], radii=[58, 58, 42, 58, 58, 42], tension=0.63)
-    z_c1 = slit_cut([(-4, 468), (225, 452), (288, 405)], widths=[76.0, 56.0, 34.0])
-    z_c2 = slit_cut([(564, 206), (335, 222), (272, 268)], widths=[76.0, 56.0, 34.0])
-    g.append(_g("Z", 560, diff(z_body, [z_c1, z_c2]), ord("Z")))
+    g.append(_g("Z", 0, _cut([box(28, 494, 532, CAP), box(28, 0, 532, 176),
+                              polygon((28, 90), (300, 90), (532, 580), (260, 580))]), ord("Z")))
 
     return g
 
@@ -211,27 +210,25 @@ def build_latin_lower() -> List[GlyphDef]:
     g: List[GlyphDef] = []
 
     # a: chunky comic single-story/two-story plump a
-    a_bowl = ellipse_path(232, 238, 212, 244, squircle=0.64)
+    a_bowl = ellipse_path(232, 240, 212, 240, squircle=0.64)
     a_stem = _pill_box(276, 0, 476, XH, r=62)
     a_slit = slit_cut([(236, 296), (236, 174)], widths=[86.0, 86.0])
-    g.append(_g("a", 508, diff(union([a_bowl, a_stem]), [a_slit]), ord("a")))
+    g.append(_g("a", 508, diff(union([a_bowl, a_stem, rect(232, 0, 340, XH)]), [a_slit]), ord("a")))
 
     # b: tall left ascender + big plump belly
     b_stem = _pill_box(32, 0, 246, CAP, r=60)
-    b_bowl = ellipse_path(286, 238, 224, 244, squircle=0.64)
+    b_bowl = ellipse_path(286, 240, 224, 240, squircle=0.64)
     b_slit = slit_cut([(278, 296), (278, 174)], widths=[86.0, 86.0])
-    g.append(_g("b", 535, diff(union([b_stem, b_bowl]), [b_slit]), ord("b")))
+    g.append(_g("b", 535, diff(union([b_stem, b_bowl, rect(180, 0, 286, XH)]), [b_slit]), ord("b")))
 
-    # c: chunky lowercase c
-    c_body = ellipse_path(246, 240, 224, 246, squircle=0.64)
-    c_cut = slit_cut([(485, 240), (312, 240), (246, 240)], widths=[148.0, 124.0, 100.0])
-    g.append(_g("c", 486, diff(c_body, [c_cut, _pill_box(180, 120, 304, 360, 58)]), ord("c")))
+    c_mouth = rounded_poly([(180, 186), (560, 140), (560, 340), (180, 294)], [48, 0, 0, 48])
+    g.append(_g("c", 0, _cut([diff(ellipse_path(246, 240, 224, 246, squircle=0.64), [c_mouth])], convex=44), ord("c")))
 
     # d: mirror of b
     d_stem = _pill_box(289, 0, 503, CAP, r=60)
-    d_bowl = ellipse_path(249, 238, 224, 244, squircle=0.64)
+    d_bowl = ellipse_path(249, 240, 224, 240, squircle=0.64)
     d_slit = slit_cut([(256, 296), (256, 174)], widths=[86.0, 86.0])
-    g.append(_g("d", 535, diff(union([d_stem, d_bowl]), [d_slit]), ord("d")))
+    g.append(_g("d", 535, diff(union([d_stem, d_bowl, rect(249, 0, 350, XH)]), [d_slit]), ord("d")))
 
     # e: plump rounded e with crisp eye slit + lower right smile notch
     e_body = ellipse_path(254, 240, 232, 246, squircle=0.64)
@@ -239,16 +236,12 @@ def build_latin_lower() -> List[GlyphDef]:
     e_cut = slit_cut([(505, 165), (320, 165)], widths=[88.0, 68.0])
     g.append(_g("e", 505, diff(e_body, [e_eye, e_cut]), ord("e")))
 
-    # f: tall curved comic hook + crossbar
-    f_hook = tapered_stroke([(176, 86), (176, 540), (292, 594)], widths=[204, 204, 186], cap_roundness=0.54, samples_per_seg=18)
-    f_bar = _pill_box(28, 300, 368, 462, r=56)
-    g.append(_g("f", 385, union([f_hook, f_bar]), ord("f")))
+    f_hook = stroke((170, 0), [(170, 420)], [(170, 580), (250, 590), (376, 590)], width=(200, 160))
+    g.append(_g("f", 0, _cut([f_hook, box(24, 296, 366, 440)]), ord("f")))
 
-    # g: plump comic bowl + chunky curving tail
-    g_bowl = ellipse_path(250, 244, 224, 242, squircle=0.64)
-    g_tail = tapered_stroke([(384, 385), (384, -46), (235, -130), (105, -86)], widths=[198, 202, 198, 176], cap_roundness=0.56, samples_per_seg=20)
+    g_bowl = ellipse_path(250, 241, 224, 239, squircle=0.64)
     g_slit = slit_cut([(246, 302), (246, 184)], widths=[86.0, 86.0])
-    g.append(_g("g", 522, diff(union([g_bowl, g_tail]), [g_slit]), ord("g")))
+    g.append(_g("g", 0, _cut([g_bowl, _tail(384), rect(250, 240, 390, XH)], [g_slit]), ord("g")))
 
     # h: tall left ascender + plump comic arch
     h_stem = _pill_box(32, 0, 244, CAP, r=60)
@@ -256,23 +249,15 @@ def build_latin_lower() -> List[GlyphDef]:
     h_cut = slit_cut([(270, -24), (270, 225)], widths=[84.0, 52.0])
     g.append(_g("h", 528, diff(union([h_stem, h_arch]), [h_cut]), ord("h")))
 
-    # i: sturdy lowercase pillar + signature Pofak rounded diamond dot!
+    # i: sturdy lowercase pillar + signature Pofaki rounded diamond dot!
     i_stem = _pill_box(42, 0, 246, XH, r=60)
     i_dot = dot_single(144, 608, scale_factor=1.18)
     g.append(_g("i", 288, union([i_stem, i_dot]), ord("i")))
 
-    # j: curving descender hook + signature diamond dot!
-    j_body = tapered_stroke([(236, 396), (236, -42), (126, -124)], widths=[198, 202, 178], cap_roundness=0.56, samples_per_seg=18)
-    j_dot = dot_single(234, 608, scale_factor=1.18)
-    g.append(_g("j", 358, union([j_body, j_dot]), ord("j")))
+    g.append(_g("j", 0, union([_cut([_tail(236, 90)]), dot_single(236, 608, 1.18)]), ord("j")))
 
-    # k: tall stem + chunky kick legs
-    k_stem = _pill_box(32, 0, 240, CAP, r=60)
-    k_top = tapered_stroke([(175, 248), (418, 412)], widths=[188, 178], cap_roundness=0.54, samples_per_seg=14)
-    k_bot = tapered_stroke([(188, 248), (430, 82)], widths=[188, 192], cap_roundness=0.54, samples_per_seg=14)
-    k_c1 = slit_cut([(300, -20), (262, 142)], widths=[68.0, 38.0])
-    k_c2 = slit_cut([(520, 248), (392, 248)], widths=[82.0, 42.0])
-    g.append(_g("k", 525, diff(union([k_stem, k_top, k_bot]), [k_c1, k_c2]), ord("k")))
+    k_arms = [stroke((140, 190), [(520, 580)], width=176), stroke((140, 310), [(530, -100)], width=176)]
+    g.append(_g("k", 0, _cut([box(32, 0, 240, CAP), *(_level(a, XH) for a in k_arms)]), ord("k")))
 
     # l: tall rounded pillar
     l_body = _pill_box(42, 0, 250, CAP, r=62)
@@ -296,31 +281,25 @@ def build_latin_lower() -> List[GlyphDef]:
 
     # p: descender stem + plump belly
     p_stem = _pill_box(32, -185, 246, XH, r=60)
-    p_bowl = ellipse_path(286, 242, 224, 244, squircle=0.64)
+    p_bowl = ellipse_path(286, 240, 224, 240, squircle=0.64)
     p_slit = slit_cut([(278, 302), (278, 180)], widths=[86.0, 86.0])
-    g.append(_g("p", 535, diff(union([p_stem, p_bowl]), [p_slit]), ord("p")))
+    g.append(_g("p", 535, diff(union([p_stem, p_bowl, rect(180, 0, 286, XH)]), [p_slit]), ord("p")))
 
     # q: mirror of p
     q_stem = _pill_box(289, -185, 503, XH, r=60)
-    q_bowl = ellipse_path(249, 242, 224, 244, squircle=0.64)
+    q_bowl = ellipse_path(249, 240, 224, 240, squircle=0.64)
     q_slit = slit_cut([(256, 302), (256, 180)], widths=[86.0, 86.0])
-    g.append(_g("q", 535, diff(union([q_stem, q_bowl]), [q_slit]), ord("q")))
+    g.append(_g("q", 535, diff(union([q_stem, q_bowl, rect(249, 0, 350, XH)]), [q_slit]), ord("q")))
 
     # r: chunky stem + playful top-right shoulder wave (like "Wineer"!)
     r_stem = _pill_box(32, 0, 244, XH, r=60)
     r_arm = rounded_poly([(140, 250), (392, 250), (392, XH), (140, XH)], radii=[56, 76, 98, 56], tension=0.64)
     g.append(_g("r", 408, union([r_stem, r_arm]), ord("r")))
 
-    # s: juicy lowercase s with twin opposing slots
-    s_body = rounded_poly([(32, 0), (428, 0), (438, 240), (428, XH), (32, XH), (22, 240)], radii=[124, 128, 86, 124, 124, 86], tension=0.64)
-    s_c1 = slit_cut([(462, 326), (228, 326)], widths=[78.0, 62.0])
-    s_c2 = slit_cut([(-4, 152), (232, 152)], widths=[78.0, 62.0])
-    g.append(_g("s", 460, diff(s_body, [s_c1, s_c2]), ord("s")))
+    g.append(_g("s", 0, _cut([_snake(XH, 130, 24, 440)], concave=8), ord("s")))
 
-    # t: sturdy comic t with taller ascender + curved foot + crossbar
-    t_stem = tapered_stroke([(185, 608), (185, 118), (305, 86)], widths=[198, 204, 184], cap_roundness=0.54, samples_per_seg=18)
-    t_bar = _pill_box(26, 315, 376, 470, r=56)
-    g.append(_g("t", 400, union([t_stem, t_bar]), ord("t")))
+    t_stem = stroke((180, 632), [(180, 240)], [(180, 150), (222, 84), (300, 84)], [(376, 84)], width=(200, 168))
+    g.append(_g("t", 0, _cut([t_stem, box(24, 330, 370, XH)]), ord("t")))
 
     # u: plump inverted n
     u_body = rounded_poly([(32, 0), (492, 0), (492, XH), (32, XH)], radii=[152, 72, 60, 60], tension=0.64)
@@ -339,28 +318,15 @@ def build_latin_lower() -> List[GlyphDef]:
     w_bot = slit_cut([(330, -22), (330, 152)], widths=[74.0, 40.0])
     g.append(_g("w", 660, diff(w_body, [w_t1, w_t2, w_bot]), ord("w")))
 
-    # x: chunky comic x
-    x_1 = tapered_stroke([(112, 402), (392, 78)], widths=[186, 186], cap_roundness=0.54, samples_per_seg=14)
-    x_2 = tapered_stroke([(392, 402), (112, 78)], widths=[186, 186], cap_roundness=0.54, samples_per_seg=14)
-    x_cuts = [
-        slit_cut([(252, XH + 22), (252, 345)], widths=[76.0, 38.0]),
-        slit_cut([(252, -22), (252, 135)], widths=[76.0, 38.0]),
-        slit_cut([(8, 240), (132, 240)], widths=[70.0, 36.0]),
-        slit_cut([(496, 240), (372, 240)], widths=[70.0, 36.0]),
-    ]
-    g.append(_g("x", 504, diff(union([x_1, x_2]), x_cuts), ord("x")))
+    x_arms = [stroke((-20, -120), [(500, 600)], width=182), stroke((500, -120), [(-20, 600)], width=182)]
+    g.append(_g("x", 0, _cut([_level(a, XH) for a in x_arms]), ord("x")))
 
-    # y: chunky u-cup + sweeping descender tail
-    y_u = rounded_poly([(32, 0), (488, 0), (488, XH), (32, XH)], radii=[150, 70, 60, 60], tension=0.64)
-    y_tail = tapered_stroke([(384, 280), (384, -46), (242, -128), (118, -86)], widths=[194, 200, 196, 174], cap_roundness=0.56, samples_per_seg=18)
+    y_u = rounded_poly([(32, 0), (488, 0), (488, XH), (32, XH)], radii=[150, 0, 0, 0])
     y_cut = slit_cut([(260, XH + 24), (260, 256)], widths=[88.0, 50.0])
-    g.append(_g("y", 520, diff(union([y_u, y_tail]), [y_cut]), ord("y")))
+    g.append(_g("y", 0, _cut([diff(union([y_u, _tail(390)]), [y_cut])], convex=48), ord("y")))
 
-    # z: chunky lowercase z
-    z_body = rounded_poly([(26, 0), (446, 0), (436, 180), (446, XH), (26, XH), (36, 300)], radii=[60, 60, 44, 60, 60, 44], tension=0.64)
-    z_c1 = slit_cut([(4, 314), (218, 314)], widths=[62.0, 38.0])
-    z_c2 = slit_cut([(468, 166), (254, 166)], widths=[62.0, 38.0])
-    g.append(_g("z", 472, diff(z_body, [z_c1, z_c2]), ord("z")))
+    g.append(_g("z", 0, _cut([box(28, 338, 450, XH), box(28, 0, 450, 142),
+                              polygon((28, 70), (252, 70), (450, 410), (226, 410))]), ord("z")))
 
     return g
 
@@ -382,50 +348,29 @@ def build_latin_digits() -> List[GlyphDef]:
     d1_flag = tapered_stroke([(82, 476), (252, 580)], widths=[168, 182], cap_roundness=0.54, samples_per_seg=12)
     g.append(_g("one", 425, union([d1_stem, d1_flag]), ord("1")))
 
-    # 2 (unmistakable curved comic arch + clean diagonal sweep + sturdy flat base!)
-    d2_arch = tapered_stroke(
-        [(136, 488), (274, 578), (416, 484), (364, 342), (146, 134)],
-        widths=[188, 196, 206, 206, 208],
-        cap_roundness=0.56,
-        samples_per_seg=20,
-    )
-    d2_base = _pill_box(36, 0, 504, 212, r=60)
-    d2_c1 = slit_cut([(0, 355), (218, 368)], widths=[92.0, 52.0])
-    d2_c2 = slit_cut([(542, 265), (344, 245)], widths=[88.0, 48.0])
-    g.append(_g("two", 542, diff(union([d2_arch, d2_base]), [d2_c1, d2_c2]), ord("2")))
+    d2_arch = stroke((122, 462), [(122, 624), (414, 624), (414, 470)], [(414, 370), (320, 290), (130, 90)], width=(196, 204))
+    g.append(_g("two", 0, _cut([d2_arch, box(30, 0, 516, 180)]), ord("2")))
 
-    # 3 (wider, crisper left openings so 3 pops cleanly at small sizes!)
-    d3_top = ellipse_path(268, 488, 234, 188, squircle=0.64)
-    d3_bot = ellipse_path(274, 192, 246, 196, squircle=0.64)
-    d3_c1 = slit_cut([(-6, 478), (242, 478)], widths=[86.0, 48.0])
-    d3_c2 = slit_cut([(-6, 196), (248, 196)], widths=[86.0, 48.0])
-    d3_w = slit_cut([(544, 348), (415, 348)], widths=[66.0, 40.0])
-    g.append(_g("three", 548, diff(union([d3_top, d3_bot]), [d3_c1, d3_c2, d3_w]), ord("3")))
+    d3 = [stroke((44, 582), [(280, 582)], [(438, 582), (438, 335), (280, 335)], [(190, 335)], width=176),
+          stroke((190, 335), [(296, 335)], [(460, 335), (460, 88), (296, 88)], [(36, 88)], width=176)]
+    g.append(_g("three", 0, _cut(d3), ord("3")))
 
-    # 4 (clearer triangular counter slit!)
-    d4_stem = _pill_box(276, 0, 498, CAP, r=60)
-    d4_bar = _pill_box(28, 185, 530, 392, r=60)
-    d4_diag = tapered_stroke([(124, 294), (356, 592)], widths=[188, 192], cap_roundness=0.54, samples_per_seg=14)
-    d4_slit = slit_cut([(254, 436), (254, 386)], widths=[46.0, 62.0])
-    g.append(_g("four", 556, diff(union([d4_stem, d4_bar, d4_diag]), [d4_slit]), ord("4")))
+    d4 = polygon((24, 124), (290, 124), (290, 0), (502, 0), (502, 124), (566, 124), (566, 300), (502, 300),
+                 (502, CAP), (274, CAP), (24, 330))
+    d4_eye = rounded_poly([(198, 300), (300, 300), (300, 452)], [24, 24, 24])
+    g.append(_g("four", 0, _cut([d4], [d4_eye]), ord("4")))
 
-    # 5 (like "2025"!)
-    d5_top = _pill_box(42, 340, 496, CAP, r=64)
-    d5_bot = ellipse_path(274, 212, 242, 218, squircle=0.64)
-    d5_c1 = slit_cut([(532, 456), (274, 456)], widths=[68.0, 44.0])
-    d5_c2 = slit_cut([(8, 212), (262, 212)], widths=[68.0, 44.0])
-    g.append(_g("five", 542, diff(union([d5_top, d5_bot]), [d5_c1, d5_c2]), ord("5")))
+    d5 = [box(54, 500, 492, CAP), box(54, 268, 250, CAP),
+          stroke((54, 352), [(286, 352)], [(462, 352), (462, 86), (286, 86)], [(34, 86)], width=172)]
+    g.append(_g("five", 0, _cut(d5), ord("5")))
 
-    # 6
-    d6_bot = ellipse_path(274, 218, 244, 224, squircle=0.64)
-    d6_top = tapered_stroke([(136, 292), (168, 520), (372, 578)], widths=[212, 204, 188], cap_roundness=0.56, samples_per_seg=18)
-    d6_slit = slit_cut([(274, 272), (274, 162)], widths=[86.0, 86.0])
-    g.append(_g("six", 548, diff(union([d6_bot, d6_top]), [d6_slit]), ord("6")))
+    d6 = _cut([ellipse_path(274, 218, 246, 224, squircle=0.64),
+               stroke((468, 582), [(250, 600), (126, 460), (126, 220)], width=(176, 196))],
+              [slit_cut([(274, 266), (274, 172)], widths=86)])
+    g.append(_g("six", 0, d6, ord("6")))
 
-    # 7
-    d7_top = _pill_box(30, 442, 502, CAP, r=64)
-    d7_leg = tapered_stroke([(402, 558), (212, 86)], widths=[204, 210], cap_roundness=0.54, samples_per_seg=16)
-    g.append(_g("seven", 532, union([d7_top, d7_leg]), ord("7")))
+    d7_leg = _level(stroke((446, CAP + 60), [(180, -80)], width=212), CAP)
+    g.append(_g("seven", 0, _cut([box(30, 486, 508, CAP), d7_leg]), ord("7")))
 
     # 8
     d8_top = ellipse_path(274, 490, 224, 188, squircle=0.64)
@@ -434,11 +379,8 @@ def build_latin_digits() -> List[GlyphDef]:
     d8_s2 = slit_cut([(274, 224), (274, 160)], widths=[86.0, 86.0])
     g.append(_g("eight", 548, diff(union([d8_top, d8_bot]), [d8_s1, d8_s2]), ord("8")))
 
-    # 9
-    d9_top = ellipse_path(274, 458, 244, 224, squircle=0.64)
-    d9_bot = tapered_stroke([(410, 386), (378, 158), (174, 96)], widths=[212, 204, 188], cap_roundness=0.56, samples_per_seg=18)
-    d9_slit = slit_cut([(274, 512), (274, 404)], widths=[86.0, 86.0])
-    g.append(_g("nine", 548, diff(union([d9_top, d9_bot]), [d9_slit]), ord("9")))
+    nine = Shape([(548 - x, CAP - y) for x, y in c] for c in d6.contours)
+    g.append(_g("nine", 0, nine, ord("9")))
 
     return g
 
@@ -474,8 +416,7 @@ def build_latin_punctuation() -> List[GlyphDef]:
     ex_bar = rounded_poly([(94, 206), (230, 206), (256, CAP), (68, CAP)], radii=[58, 58, 68, 68], tension=0.64)
     g.append(_g("exclam", 324, union([ex_bar, dot_single(162, 74, 1.06)]), ord("!")))
 
-    q_curve = tapered_stroke([(132, 578), (256, 610), (280, 468), (174, 370), (204, 288)], widths=[134, 148, 142, 138, 128], cap_roundness=0.56, samples_per_seg=18)
-    g.append(_g("question", 390, union([q_curve, dot_single(204, 74, 1.06)]), ord("?")))
+    g.append(_g("question", 416, union([translate(_question(), 208, 0), dot_single(214, 74, 1.06)]), ord("?")))
 
     g.append(_g("colon", 275, union([dot_single(138, 396, 1.04), dot_single(138, 86, 1.04)]), ord(":")))
     g.append(_g("semicolon", 280, union([dot_single(140, 396, 1.04), tapered_stroke([(144, 146), (140, 42), (98, -64)], widths=[128, 124, 88], cap_roundness=0.56, samples_per_seg=14)]), ord(";")))
@@ -523,18 +464,6 @@ def build_latin_punctuation() -> List[GlyphDef]:
     return g
 
 
-def build_latin_kern_pairs() -> List[Tuple[str, str, int]]:
-    return [
-        ("A", "V", -54), ("V", "A", -54), ("A", "W", -46), ("W", "A", -46),
-        ("A", "Y", -54), ("Y", "A", -54), ("A", "T", -46), ("T", "A", -46),
-        ("L", "T", -48), ("L", "V", -44), ("L", "Y", -48), ("P", "A", -44),
-        ("F", "A", -44), ("T", "o", -38), ("T", "a", -36), ("T", "e", -38),
-        ("V", "a", -36), ("V", "o", -36), ("W", "a", -32), ("Y", "o", -38),
-        ("v", "a", -24), ("w", "a", -22), ("y", "a", -22), ("r", "a", -24),
-        ("r", "o", -20), ("f", "o", -20), ("f", "a", -20),
-    ]
-
-
 def build_all_latin_glyphs() -> Dict[str, GlyphDef]:
     all_list: List[GlyphDef] = []
     all_list.extend(build_latin_upper())
@@ -542,6 +471,11 @@ def build_all_latin_glyphs() -> Dict[str, GlyphDef]:
     all_list.extend(build_latin_digits())
     all_list.extend(build_latin_punctuation())
     glyphs = {g.name: g for g in all_list}
+    for g in all_list:
+        g.path = soften(g.path, 0, 11)
+        if chr(g.unicode).isalnum():
+            x0, _, x1, _ = g.path.bounds
+            g.path, g.width = translate(g.path, SIDE - x0, 0), round(x1 - x0) + 2 * SIDE
     # Use the same diamond and rounded strokes as Persian marks.
     accents = {
         "acute": tapered_stroke([(-60, 80), (60, 150)], 82),
@@ -555,13 +489,14 @@ def build_all_latin_glyphs() -> Dict[str, GlyphDef]:
         letter, combining = unicodedata.normalize("NFD", char)
         accent = unicodedata.name(combining).split()[1].lower()
         base = glyphs[letter]
-        body = _pill_box(42, 0, 246, XH, 60) if letter == "i" else base.path
+        body = _pill_box(SIDE, 0, SIDE + 204, XH, 60) if letter == "i" else base.path
         y = 0 if accent == "cedilla" else CAP if letter.isupper() else XH
         mark = translate(accents[accent], base.width / 2, y)
         name = letter + accent
         glyphs[name] = _g(name, base.width, union([body, mark]), ord(char))
 
-    dollar = union([glyphs["S"].path, _pill_box(226, 604, 324, 772, 34),
-                    _pill_box(226, -102, 324, 66, 34)])
-    glyphs["dollar"] = _g("dollar", 550, dollar, ord("$"))
+    big_s = glyphs["S"]
+    x = big_s.width / 2
+    dollar = union([big_s.path, _pill_box(x - 49, 604, x + 49, 772, 34), _pill_box(x - 49, -102, x + 49, 66, 34)])
+    glyphs["dollar"] = _g("dollar", big_s.width, dollar, ord("$"))
     return glyphs

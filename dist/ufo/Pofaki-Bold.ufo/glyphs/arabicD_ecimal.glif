@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="arabicDecimal" format="2">
+  <advance width="284"/>
+  <unicode hex="066B"/>
+  <outline>
+    <contour>
+      <point x="127.379" y="14.472" type="curve" smooth="yes"/>
+      <point x="220.285" y="123.361" type="line" smooth="yes"/>
+      <point x="222.86931421499781" y="126.38990438246076"/>
+      <point x="224.631" y="130.454671309515"/>
+      <point x="224.631" y="134.485" type="curve" smooth="yes"/>
+      <point x="224.631" y="156.62940801340798"/>
+      <point x="192.70263576683672" y="185.017"/>
+      <point x="171.168" y="185.017" type="curve" smooth="yes"/>
+      <point x="165.18898030877747" y="185.017"/>
+      <point x="159.59407261551775" y="183.18457658311743"/>
+      <point x="155.621" y="178.528" type="curve" smooth="yes"/>
+      <point x="62.715" y="69.639" type="line" smooth="yes"/>
+      <point x="60.13068578500218" y="66.61009561753926"/>
+      <point x="58.369" y="62.54532869048503"/>
+      <point x="58.369" y="58.515" type="curve" smooth="yes"/>
+      <point x="58.369" y="36.370591986592004"/>
+      <point x="90.29736423316325" y="7.983"/>
+      <point x="111.832" y="7.983" type="curve" smooth="yes"/>
+      <point x="117.81101969122253" y="7.983"/>
+      <point x="123.40592738448227" y="9.815423416882542"/>
+    </contour>
+  </outline>
+</glyph>

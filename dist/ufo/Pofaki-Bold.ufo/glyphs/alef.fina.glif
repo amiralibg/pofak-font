@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="alef.fina" format="2">
+  <advance width="279"/>
+  <outline>
+    <contour>
+      <point x="282.0" y="162.0" type="line"/>
+      <point x="260.0" y="162.0" type="line" smooth="yes"/>
+      <point x="244.76462868900126" y="162.0"/>
+      <point x="232.0" y="174.76648542495641"/>
+      <point x="232.0" y="190.0" type="curve" smooth="yes"/>
+      <point x="232.0" y="615.759" type="line" smooth="yes"/>
+      <point x="232.0" y="637.9419458510625"/>
+      <point x="214.12037636521958" y="656.0"/>
+      <point x="191.849" y="656.0" type="curve" smooth="yes"/>
+      <point x="88.241" y="656.0" type="line" smooth="yes"/>
+      <point x="66.03570872574677" y="656.0"/>
+      <point x="48.0" y="638.109769670364"/>
+      <point x="48.0" y="615.849" type="curve" smooth="yes"/>
+      <point x="48.0" y="54.241" type="line" smooth="yes"/>
+      <point x="48.0" y="32.03570872574678"/>
+      <point x="65.89023032963601" y="14.0"/>
+      <point x="88.151" y="14.0" type="curve" smooth="yes"/>
+      <point x="282.0" y="14.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

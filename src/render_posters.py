@@ -1,4 +1,4 @@
-"""Render Pofak specimen posters, social artwork and layer diagrams."""
+"""Render Pofaki specimen posters, social artwork and layer diagrams."""
 
 from __future__ import annotations
 
@@ -88,9 +88,9 @@ def _layered(
     *,
     separate_dots: bool = False,
 ) -> str:
-    reg = FONT_DIR / "Pofak-Regular.ttf"
-    out = FONT_DIR / "Pofak-Outline.ttf"
-    shd = FONT_DIR / "Pofak-Shadow.ttf"
+    reg = FONT_DIR / "Pofaki-Regular.ttf"
+    out = FONT_DIR / "Pofaki-Outline.ttf"
+    shd = FONT_DIR / "Pofaki-Shadow.ttf"
     g_s, _ = _shape_svg(shd, text, shadow, scale, cx, y, direction, script, language, separate_dots=separate_dots)
     g_o, _ = _shape_svg(out, text, outline, scale, cx, y, direction, script, language, separate_dots=separate_dots)
     g_f, _ = _shape_svg(reg, text, fill, scale, cx, y, direction, script, language, separate_dots=separate_dots)
@@ -147,11 +147,11 @@ def render_hero_banner() -> Path:
         _star_svg(1465, 290, 24, C_INK),
         _star_svg(1445, 560, 20, C_RED),
         _star_svg(660, 625, 22, C_INK),
-        # Real HarfBuzz-rendered Pofak Typography!
+        # Real HarfBuzz-rendered Pofaki Typography!
         _layered("«فونت آزاد فارسی و انگلیسی»", 0.068, 1066, 152, fill=C_RED),
-        _layered("پُفَک!", 0.245, 1066, 396, fill=C_RED),
-        _layered("POFAK 2026", 0.130, 1066, 566, fill=C_CREAM, direction="ltr", script="latn", language="en"),
-        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "SIL OFL 1.1 · 377 GLYPHS · 6 FONTS · COLR 3D", C_YELLOW, 0.032, 1066, 668, direction="ltr", script="latn", language="en")[0],
+        _layered("پُفَکی!", 0.245, 1066, 396, fill=C_RED),
+        _layered("POFAKI 2026", 0.130, 1066, 566, fill=C_CREAM, direction="ltr", script="latn", language="en"),
+        _shape_svg(FONT_DIR / "Pofaki-Bold.ttf", "SIL OFL 1.1 · 379 GLYPHS · 6 FONTS · COLR 3D", C_YELLOW, 0.032, 1066, 668, direction="ltr", script="latn", language="en")[0],
     ]
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">\n' + "\n".join(elems) + "\n</svg>"
     out_png = ASSETS_DIR / "hero-banner.png"
@@ -198,7 +198,7 @@ def render_farsi_poster() -> Path:
         _star_svg(155, 290, 26, C_INK),
         _star_svg(1115, 295, 26, C_RED),
         _star_svg(160, 1080, 22, C_RED),
-        # Real Pofak Farsi Typography!
+        # Real Pofaki Farsi Typography!
         _layered("«تایپوگرافیِ آزادِ فارسی!»", 0.082, 638, 152, fill=C_RED),
         _layered("عشق، آرامش", 0.175, 634, 412, fill=C_RED),
         _layered("و خوشحالی!", 0.175, 634, 612, fill=C_CREAM),
@@ -206,7 +206,7 @@ def render_farsi_poster() -> Path:
         _layered("ســلام، تــهران!", 0.128, 515, 990, fill=C_CREAM),
         # Bottom strip: Bold Text weight + Persian digits + Kashida/diacritics showcase
         _layered("۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ٪", 0.094, 634, 1322, fill=C_RED),
-        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "«تئو» گفت: ببین، شیرینی و پشتیبانیِ پُفَکِ مَحَبَّت!", C_INK, 0.068, 634, 1456)[0],
+        _shape_svg(FONT_DIR / "Pofaki-Bold.ttf", "«تئو» گفت: ببین، شیرینی و پشتیبانیِ پُفَکیِ مَحَبَّت!", C_INK, 0.068, 634, 1456)[0],
     ]
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">\n' + "\n".join(elems) + "\n</svg>"
     out_png = ASSETS_DIR / "poster-farsi.png"
@@ -243,19 +243,19 @@ def render_bilingual_poster() -> Path:
         # Accent divider bar
         f'<line x1="130" y1="1018" x2="1140" y2="1018" stroke="{C_INK}" stroke-width="5" stroke-dasharray="14 10"/>',
         # Hero bilingual headline (shape RTL Farsi and LTR English cleanly side by side!)
-        _layered("POFAK BILINGUAL", 0.126, 635, 224, fill=C_RED, direction="ltr", script="latn", language="en"),
+        _layered("POFAKI BILINGUAL", 0.126, 635, 224, fill=C_RED, direction="ltr", script="latn", language="en"),
         _layered("فارسی", 0.118, 305, 386, fill=C_CREAM, direction="rtl", script="arab", language="fa"),
         _layered("+ English 2026!", 0.106, 775, 386, fill=C_CREAM, direction="ltr", script="latn", language="en"),
         # Uppercase, Lowercase, Western Digits
         _layered("ABCDEFGHIJKLM", 0.102, 635, 646, fill=C_RED, direction="ltr", script="latn", language="en"),
         _layered("NOPQRSTUVWXYZ", 0.102, 635, 774, fill=C_RED, direction="ltr", script="latn", language="en"),
-        _shape_svg(FONT_DIR / "Pofak-Regular.ttf", "abcdefghijklm · nopqrstuvwxyz", C_INK, 0.062, 635, 886, direction="ltr", script="latn", language="en")[0],
-        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "0123456789  & @ # % + - / ( ) ? ! : . ,", C_RED, 0.058, 635, 972, direction="ltr", script="latn", language="en")[0],
+        _shape_svg(FONT_DIR / "Pofaki-Regular.ttf", "abcdefghijklm · nopqrstuvwxyz", C_INK, 0.062, 635, 886, direction="ltr", script="latn", language="en")[0],
+        _shape_svg(FONT_DIR / "Pofaki-Bold.ttf", "0123456789  & @ # % + - / ( ) ? ! : . ,", C_RED, 0.058, 635, 972, direction="ltr", script="latn", language="en")[0],
         # Full 32-letter Farsi + Black vs Bold Text comparison
-        _shape_svg(FONT_DIR / "Pofak-Regular.ttf", "آ ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض", C_INK, 0.068, 635, 1126)[0],
-        _shape_svg(FONT_DIR / "Pofak-Regular.ttf", "ط ظ ع غ ف ق ک گ ل م ن و ه ی لا", C_INK, 0.068, 635, 1228)[0],
-        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "پفک بولد: وزن سبک‌تر برای زیرتیتر، برچسب و کپشن فارسی!", C_RED, 0.052, 635, 1340)[0],
-        _shape_svg(FONT_DIR / "Pofak-Bold.ttf", "Pofak Bold: Lighter display cut for subheadings & badges.", C_INK, 0.039, 635, 1412, direction="ltr", script="latn", language="en")[0],
+        _shape_svg(FONT_DIR / "Pofaki-Regular.ttf", "آ ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض", C_INK, 0.068, 635, 1126)[0],
+        _shape_svg(FONT_DIR / "Pofaki-Regular.ttf", "ط ظ ع غ ف ق ک گ ل م ن و ه ی لا", C_INK, 0.068, 635, 1228)[0],
+        _shape_svg(FONT_DIR / "Pofaki-Bold.ttf", "پفکی بولد: وزن سبک‌تر برای زیرتیتر، برچسب و کپشن فارسی!", C_RED, 0.052, 635, 1340)[0],
+        _shape_svg(FONT_DIR / "Pofaki-Bold.ttf", "Pofaki Bold: Lighter display cut for subheadings & badges.", C_INK, 0.039, 635, 1412, direction="ltr", script="latn", language="en")[0],
     ]
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">\n' + "\n".join(elems) + "\n</svg>"
     out_png = ASSETS_DIR / "poster-bilingual.png"
@@ -269,19 +269,19 @@ def render_bilingual_poster() -> Path:
 
 def render_layers_diagram() -> Path:
     W, H = 1480, 560
-    reg = FONT_DIR / "Pofak-Regular.ttf"
-    out = FONT_DIR / "Pofak-Outline.ttf"
-    f3d = FONT_DIR / "Pofak-3D.ttf"
+    reg = FONT_DIR / "Pofaki-Regular.ttf"
+    out = FONT_DIR / "Pofaki-Outline.ttf"
+    f3d = FONT_DIR / "Pofaki-3D.ttf"
 
-    word = "پفک!"
-    scale = 0.145
-    y_base = 290
+    word = "پفکی!"
+    scale = 0.126
+    y_base = 286
 
     cards = [
-        (46, 300, "#FFFFFF", "1. Pofak-Regular"),
-        (396, 300, "#FFFFFF", "2. Pofak-Outline"),
-        (746, 300, "#FFFFFF", "3. Pofak-3D (Single)"),
-        (1124, 310, C_YELLOW, "4. Pofak-Color (COLR)"),
+        (46, 300, "#FFFFFF", "1. Pofaki-Regular"),
+        (396, 300, "#FFFFFF", "2. Pofaki-Outline"),
+        (746, 300, "#FFFFFF", "3. Pofaki-3D (Single)"),
+        (1124, 310, C_YELLOW, "4. Pofaki-Color (COLR)"),
     ]
 
     elems = [
@@ -355,42 +355,42 @@ def render_social_card() -> Path:
     ]
     for x, y, r in [(136, 129, 53), (630, 117, 31), (668, 699, 51), (110, 667, 29)]:
         art.append(_star_svg(x, y, r))
-    font = FONT_DIR / "Pofak-Regular.ttf"
+    font = FONT_DIR / "Pofaki-Regular.ttf"
     latin = ("ltr", "latn", "en")
     art.append('<g transform="translate(1140 377) rotate(-5)">')
     for word, width, y, color, args in [
-        ("پفک!", 555, -75, C_RED, ("rtl", "arab", "fa")),
-        ("POFAK", 704, 248, C_CREAM, latin),
+        ("پفکی!", 555, -75, C_RED, ("rtl", "arab", "fa")),
+        ("POFAKI", 704, 248, C_CREAM, latin),
     ]:
         _, advance = _shape_svg(font, word, color, 1, 0, 0, *args)
         art.append(_layered(word, width / advance, 0, y, color, C_INK, C_INK, *args, separate_dots=args[1] == "arab"))
     art.append('</g>')
     art.append(f'<rect x="782" y="696" width="718" height="84" rx="42" fill="{C_INK}"/>')
-    art.append(_shape_svg(font, "V1.5", C_YELLOW, .052, 870, 755, *latin)[0])
+    art.append(_shape_svg(font, "V2.0", C_YELLOW, .052, 870, 755, *latin)[0])
     art.append(_star_svg(960, 738, 18, C_RED))
     art.append(_shape_svg(font, "فونت آزاد فارسی و انگلیسی", C_CREAM, .052, 1222, 753)[0])
     art.append('</svg>')
-    path = ASSETS_DIR / "pofak-social-1.5.png"
+    path = ASSETS_DIR / "pofaki-social-2.0.png"
     path.write_bytes(svg_to_bytes(svg_string="".join(art)))
     return path
 
 
 def render_launch_poster() -> Path:
-    """4:5 release print. Fit the shaped advances so all lettering uses Pofak."""
+    """4:5 release print. Fit the shaped advances so all lettering uses Pofaki."""
     W, H = 1600, 2000
     art = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
            f'<rect width="{W}" height="{H}" fill="{C_YELLOW}"/>']
 
     def line(text, width, x, y, color, latin=False, layered=False):
         args = ("ltr", "latn", "en") if latin else ("rtl", "arab", "fa")
-        font = FONT_DIR / "Pofak-Regular.ttf"
+        font = FONT_DIR / "Pofaki-Regular.ttf"
         _, units = _shape_svg(font, text, color, 1, 0, 0, *args)
         if layered:
             art.append(_layered(text, width / units, x, y, color, C_INK, C_INK, *args, separate_dots=args[1] == "arab"))
         else:
             art.append(_shape_svg(font, text, color, width / units, x, y, *args)[0])
 
-    line("TYPE SPECIMEN   /   1.5", 520, 330, 106, C_INK, True)
+    line("TYPE SPECIMEN   /   2.0", 520, 330, 106, C_INK, True)
     line("فونت نمایشی فارسی و انگلیسی", 604, 1226, 104, C_INK)
     art.append(f'<path d="M72 146H1528" stroke="{C_INK}" stroke-width="8"/>')
 
@@ -398,16 +398,16 @@ def render_launch_poster() -> Path:
     for x, y, size in [(157, 862, 85), (237, 752, 31), (1464, 878, 82), (1397, 1112, 48), (152, 1316, 50)]:
         art.append(_star_svg(x, y, size, C_INK))
     art.append('<g transform="translate(800,514) rotate(-6) translate(-800,-514)">')
-    line("پفک!", 1100, 790, 700, C_CREAM, layered=True)
+    line("پفکی!", 1120, 790, 628, C_CREAM, layered=True)
     art.append('</g><g transform="translate(800,1580) rotate(-6) translate(-800,-1580)">')
-    line("POFAK", 1370, 786, 1695, C_CREAM, True, True)
+    line("POFAKI", 1370, 786, 1695, C_CREAM, True, True)
     art.append('</g>')
     art.append(f'<path d="M72 1840H1528" stroke="{C_INK}" stroke-width="8"/>')
-    line("POFAK.AMIRALIBG.XYZ", 574, 360, 1940, C_INK, True)
+    line("POFAKI.AMIRALIBG.XYZ", 574, 360, 1940, C_INK, True)
     line("۶ فونت آزاد و رایگان", 480, 1288, 1938, C_INK)
     art.append(_star_svg(800, 1917, 42, C_RED))
     art.append('</svg>')
-    path = ASSETS_DIR / "pofak-1.5.png"
+    path = ASSETS_DIR / "pofaki-2.0.png"
     path.write_bytes(svg_to_bytes(svg_string="".join(art)))
     return path
 

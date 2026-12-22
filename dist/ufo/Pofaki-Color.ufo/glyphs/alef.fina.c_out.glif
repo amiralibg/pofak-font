@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="alef.fina.c_out" format="2">
+  <advance width="269"/>
+  <outline>
+    <contour>
+      <point x="272.0" y="2.5" type="line"/>
+      <point x="78.116" y="2.5" type="line" smooth="yes"/>
+      <point x="49.649092223165034" y="2.5"/>
+      <point x="26.5" y="25.687853144928248"/>
+      <point x="26.5" y="54.144" type="curve" smooth="yes"/>
+      <point x="26.5" y="615.911" type="line" smooth="yes"/>
+      <point x="26.5" y="644.3652612305413"/>
+      <point x="49.71141082999684" y="667.5"/>
+      <point x="78.144" y="667.5" type="curve" smooth="yes"/>
+      <point x="181.884" y="667.5" type="line" smooth="yes"/>
+      <point x="210.350814627251" y="667.5"/>
+      <point x="233.5" y="644.3120622188746"/>
+      <point x="233.5" y="615.856" type="curve" smooth="yes"/>
+      <point x="233.5" y="190.0" type="line" smooth="yes"/>
+      <point x="233.5" y="181.01823139784207"/>
+      <point x="241.0169656944772" y="173.5"/>
+      <point x="250.0" y="173.5" type="curve" smooth="yes"/>
+      <point x="272.0" y="173.5" type="line"/>
+      <point x="272.0" y="615.892" type="line" smooth="yes"/>
+      <point x="272.0" y="665.608707193984"/>
+      <point x="231.63324475744616" y="706.0"/>
+      <point x="181.911" y="706.0" type="curve" smooth="yes"/>
+      <point x="78.108" y="706.0" type="line" smooth="yes"/>
+      <point x="28.39136487818068" y="706.0"/>
+      <point x="-12.0" y="665.6333169811355"/>
+      <point x="-12.0" y="615.911" type="curve" smooth="yes"/>
+      <point x="-12.0" y="54.108" type="line" smooth="yes"/>
+      <point x="-12.0" y="4.391364878180646"/>
+      <point x="28.366683018864485" y="-36.0"/>
+      <point x="78.089" y="-36.0" type="curve" smooth="yes"/>
+      <point x="272.0" y="-36.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

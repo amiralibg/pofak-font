@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zeroPersian" format="2">
+  <advance width="239"/>
+  <unicode hex="06F0"/>
+  <unicode hex="0660"/>
+  <outline>
+    <contour>
+      <point x="233.36" y="156.935" type="curve" smooth="yes"/>
+      <point x="261.001" y="183.259" type="line" smooth="yes"/>
+      <point x="279.72661647623926" y="201.09240429508785"/>
+      <point x="293.256" y="226.04107244269312"/>
+      <point x="293.256" y="252.383" type="curve" smooth="yes"/>
+      <point x="293.256" y="278.94840511051706"/>
+      <point x="283.333552123143" y="300.6864905317957"/>
+      <point x="265.589" y="320.121" type="curve" smooth="yes"/>
+      <point x="223.589" y="366.121" type="line" smooth="yes"/>
+      <point x="222.1266291845262" y="367.7226442264713"/>
+      <point x="220.57073235262658" y="369.2460600755927"/>
+      <point x="219.001" y="370.741" type="curve" smooth="yes"/>
+      <point x="191.36" y="397.065" type="line" smooth="yes"/>
+      <point x="172.70089778176958" y="414.83505921611726"/>
+      <point x="147.44580438995962" y="427.075"/>
+      <point x="121.326" y="427.075" type="curve" smooth="yes"/>
+      <point x="93.16507748702924" y="427.075"/>
+      <point x="68.24257274824004" y="416.442127492662"/>
+      <point x="47.896" y="397.065" type="curve" smooth="yes"/>
+      <point x="20.255" y="370.741" type="line" smooth="yes"/>
+      <point x="1.529383523760746" y="352.9075957049122"/>
+      <point x="-12.0" y="327.9589275573069"/>
+      <point x="-12.0" y="301.617" type="curve" smooth="yes"/>
+      <point x="-12.0" y="275.05159488948294"/>
+      <point x="-2.0775521231429526" y="253.3135094682042"/>
+      <point x="15.667" y="233.879" type="curve" smooth="yes"/>
+      <point x="57.667" y="187.879" type="line" smooth="yes"/>
+      <point x="59.12937081547374" y="186.27735577352877"/>
+      <point x="60.685267647373486" y="184.75393992440723"/>
+      <point x="62.255" y="183.259" type="curve" smooth="yes"/>
+      <point x="89.896" y="156.935" type="line" smooth="yes"/>
+      <point x="108.5551022182304" y="139.16494078388277"/>
+      <point x="133.81019561004032" y="126.925"/>
+      <point x="159.93" y="126.925" type="curve" smooth="yes"/>
+      <point x="188.0909225129707" y="126.925"/>
+      <point x="213.01342725176" y="137.557872507338"/>
+    </contour>
+    <contour>
+      <point x="74.405" y="230.854" type="curve" smooth="yes"/>
+      <point x="46.848" y="257.098" type="line" smooth="yes"/>
+      <point x="35.711001364909066" y="267.7043574474481"/>
+      <point x="26.5" y="282.5930597026398"/>
+      <point x="26.5" y="298.456" type="curve" smooth="yes"/>
+      <point x="26.5" y="316.2851173110505"/>
+      <point x="34.056789896354765" y="330.7202487948592"/>
+      <point x="46.848" y="342.902" type="curve" smooth="yes"/>
+      <point x="74.405" y="369.146" type="line" smooth="yes"/>
+      <point x="85.96889195001656" y="380.15891070639896"/>
+      <point x="101.6772342066888" y="388.575"/>
+      <point x="118.0" y="388.575" type="curve" smooth="yes"/>
+      <point x="136.29517623451704" y="388.575"/>
+      <point x="151.64341757231094" y="381.72428476366343"/>
+      <point x="164.851" y="369.146" type="curve" smooth="yes"/>
+      <point x="192.408" y="342.902" type="line" smooth="yes"/>
+      <point x="203.5449986350909" y="332.2956425525519"/>
+      <point x="212.756" y="317.4069402973603"/>
+      <point x="212.756" y="301.544" type="curve" smooth="yes"/>
+      <point x="212.756" y="283.7148826889494"/>
+      <point x="205.19921010364519" y="269.2797512051408"/>
+      <point x="192.408" y="257.098" type="curve" smooth="yes"/>
+      <point x="164.851" y="230.854" type="line" smooth="yes"/>
+      <point x="153.2871080499834" y="219.84108929360107"/>
+      <point x="137.57876579331125" y="211.425"/>
+      <point x="121.256" y="211.425" type="curve" smooth="yes"/>
+      <point x="102.96082376548287" y="211.425"/>
+      <point x="87.61258242768915" y="218.27571523633654"/>
+    </contour>
+  </outline>
+</glyph>

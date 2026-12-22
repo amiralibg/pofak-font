@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="fathatan.c_fil" format="2">
+  <outline>
+    <contour>
+      <point x="-61.26" y="94.33" type="curve" smooth="yes"/>
+      <point x="86.74" y="150.32999999999998" type="line" smooth="yes"/>
+      <point x="94.84220432223893" y="153.39569893273904"/>
+      <point x="97.829" y="162.20488840598094"/>
+      <point x="97.829" y="170.223" type="curve" smooth="yes"/>
+      <point x="97.829" y="186.09771146559746"/>
+      <point x="83.23659288629196" y="225.98546757859697"/>
+      <point x="61.26" y="217.67000000000002" type="curve" smooth="yes"/>
+      <point x="-86.74" y="161.67000000000002" type="line" smooth="yes"/>
+      <point x="-94.84220432223893" y="158.60430106726096"/>
+      <point x="-97.829" y="149.7951115940191"/>
+      <point x="-97.829" y="141.777" type="curve" smooth="yes"/>
+      <point x="-97.829" y="125.90228853440257"/>
+      <point x="-83.23659288629196" y="86.01453242140305"/>
+    </contour>
+    <contour>
+      <point x="-61.26" y="10.329999999999998" type="curve" smooth="yes"/>
+      <point x="86.74" y="66.33" type="line" smooth="yes"/>
+      <point x="94.8422043222389" y="69.39569893273904"/>
+      <point x="97.829" y="78.2048884059809"/>
+      <point x="97.829" y="86.223" type="curve" smooth="yes"/>
+      <point x="97.829" y="102.09771146559738"/>
+      <point x="83.23659288629193" y="141.98546757859697"/>
+      <point x="61.26" y="133.67000000000002" type="curve" smooth="yes"/>
+      <point x="-86.74" y="77.67" type="line" smooth="yes"/>
+      <point x="-94.8422043222389" y="74.60430106726095"/>
+      <point x="-97.829" y="65.7951115940191"/>
+      <point x="-97.829" y="57.777" type="curve" smooth="yes"/>
+      <point x="-97.829" y="41.902288534402565"/>
+      <point x="-83.23659288629197" y="2.0145324214030342"/>
+    </contour>
+  </outline>
+</glyph>

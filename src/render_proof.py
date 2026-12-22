@@ -1,4 +1,4 @@
-"""Render HarfBuzz proof sheets (Mint/Cobalt/Coral brand identity) for Pofak v1.1."""
+"""Render proof sheets of the compiled fonts."""
 
 from __future__ import annotations
 
@@ -72,10 +72,10 @@ def render_svg_to_png(svg_path: Path, png_path: Path, density: int = 110) -> Non
 
 def build_farsi_full_proof() -> Path:
     PROOF_DIR.mkdir(parents=True, exist_ok=True)
-    reg = FONT_DIR / "Pofak-Regular.ttf"
-    bold = FONT_DIR / "Pofak-Bold.ttf"
-    out = FONT_DIR / "Pofak-Outline.ttf"
-    shd = FONT_DIR / "Pofak-Shadow.ttf"
+    reg = FONT_DIR / "Pofaki-Regular.ttf"
+    bold = FONT_DIR / "Pofaki-Bold.ttf"
+    out = FONT_DIR / "Pofaki-Outline.ttf"
+    shd = FONT_DIR / "Pofaki-Shadow.ttf"
 
     W, H = 1480, 2060
     elements: List[str] = [
@@ -86,7 +86,7 @@ def build_farsi_full_proof() -> Path:
         '<rect x="65" y="270" width="1350" height="515" rx="48" fill="#FFFFFF" stroke="#111118" stroke-width="9"/>',
         # Berry Coral poster card
         '<rect x="65" y="820" width="1350" height="575" rx="48" fill="#FF5C77" stroke="#111118" stroke-width="10"/>',
-        # Bottom comparison card: Pofak Black vs Pofak Bold (Text weight)!
+        # Bottom comparison card: Pofaki Black vs Pofaki Bold (Text weight)!
         '<rect x="65" y="1430" width="1350" height="580" rx="44" fill="#FFFFFF" stroke="#111118" stroke-width="8"/>',
     ]
 
@@ -96,7 +96,7 @@ def build_farsi_full_proof() -> Path:
             elements.append(g)
 
     # 1. Hero banner (Mint on Cobalt)
-    add_layered("«فونت آزاد پُفَک!»", 0.145, 740, 168, fill="#38F2B0")
+    add_layered("«فونت آزاد پُفَکی!»", 0.145, 740, 168, fill="#38F2B0")
 
     # 2. Polish verification card: guillemets, Kaf/Gaf, calt dot clusters, Kashida, diacritics!
     add_layered("«تایپوگرافی» و «گرافیک» تمیز.", 0.092, 740, 390, fill="#38F2B0")
@@ -108,10 +108,10 @@ def build_farsi_full_proof() -> Path:
     add_layered("چراغِ طلاییِ صبح و شب", 0.116, 740, 1135, fill="#38F2B0")
     add_layered("ضیافت، آفتاب و ژرفای هنر", 0.110, 740, 1295, fill="#F8F7F2")
 
-    # 4. Pofak Black vs Pofak Bold (Text weight) standalone readability test + Persian digits!
+    # 4. Pofaki Black vs Pofaki Bold (Text weight) standalone readability test + Persian digits!
     add_layered("۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹ ٪", 0.108, 740, 1565, fill="#38F2B0")
-    g_blk, _ = shape_line_to_svg_group(reg, "پفک بلک: «طراحی پوستر، تیتر و هویت بصری» در سال ۱۴۰۵.", "#111118", 0.072, 740, 1720)
-    g_bld, _ = shape_line_to_svg_group(bold, "پفک بولد: «طراحی پوستر، تیتر و هویت بصری» در سال ۱۴۰۵.", "#111118", 0.072, 740, 1845)
+    g_blk, _ = shape_line_to_svg_group(reg, "پفکی بلک: «طراحی پوستر، تیتر و هویت بصری» در سال ۱۴۰۵.", "#111118", 0.072, 740, 1720)
+    g_bld, _ = shape_line_to_svg_group(bold, "پفکی بولد: «طراحی پوستر، تیتر و هویت بصری» در سال ۱۴۰۵.", "#111118", 0.072, 740, 1845)
     g_bld2, _ = shape_line_to_svg_group(bold, "آ ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی لا", "#2B34F5", 0.053, 740, 1955)
     elements.extend([g_blk, g_bld, g_bld2])
 
@@ -125,10 +125,10 @@ def build_farsi_full_proof() -> Path:
 
 def build_bilingual_proof() -> Path:
     PROOF_DIR.mkdir(parents=True, exist_ok=True)
-    reg = FONT_DIR / "Pofak-Regular.ttf"
-    bold = FONT_DIR / "Pofak-Bold.ttf"
-    out = FONT_DIR / "Pofak-Outline.ttf"
-    shd = FONT_DIR / "Pofak-Shadow.ttf"
+    reg = FONT_DIR / "Pofaki-Regular.ttf"
+    bold = FONT_DIR / "Pofaki-Bold.ttf"
+    out = FONT_DIR / "Pofaki-Outline.ttf"
+    shd = FONT_DIR / "Pofaki-Shadow.ttf"
 
     W, H = 1480, 1680
     elements: List[str] = [
@@ -142,7 +142,7 @@ def build_bilingual_proof() -> Path:
             g, _ = shape_line_to_svg_group(fp, text, col, scale, cx, y, direction="ltr", script="latn", language="en")
             elements.append(g)
 
-    add_latin("POFAK DISPLAY", 0.162, 740, 225, fill="#38F2B0")
+    add_latin("POFAKI DISPLAY", 0.162, 740, 225, fill="#38F2B0")
     add_latin("open source 2026!", 0.145, 740, 425, fill="#FF6B8B")
     add_latin("Mint & Cobalt 0123456789", 0.098, 740, 620, fill="#F8F7F2")
 
@@ -152,7 +152,7 @@ def build_bilingual_proof() -> Path:
     add_latin("nopqrstuvwxyz", 0.122, 740, 1390, fill="#FF6B8B")
 
     g_blk, _ = shape_line_to_svg_group(reg, "Black: 0123456789 &@#%+-/()?!:.,", "#111118", 0.072, 740, 1500, direction="ltr", script="latn", language="en")
-    g_bld, _ = shape_line_to_svg_group(bold, "Bold Text: Pofak readable caption weight 2026!", "#2B34F5", 0.068, 740, 1595, direction="ltr", script="latn", language="en")
+    g_bld, _ = shape_line_to_svg_group(bold, "Bold Text: Pofaki readable caption weight 2026!", "#2B34F5", 0.068, 740, 1595, direction="ltr", script="latn", language="en")
     elements.extend([g_blk, g_bld])
 
     svg_str = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">\n' + "\n".join(elements) + "\n</svg>\n"

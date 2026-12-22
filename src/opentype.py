@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Dict, Iterable, List, Tuple
+from typing import Dict, Iterable, List, Sequence, Tuple
+
+from spacing import ClassPair
 
 
 PERSIAN_LETTERS: Dict[str, Tuple[int, str]] = {
@@ -69,8 +71,8 @@ UNICODE_ALIASES: Dict[int, str] = {
 
 def build_features_fea(
     available_glyphs: Iterable[str],
-    rtl_kern_pairs: List[Tuple[str, str, int]] | None = None,
-    ltr_kern_pairs: List[Tuple[str, str, int]] | None = None,
+    rtl_kerning: Sequence[List[ClassPair]] = (),
+    ltr_kerning: Sequence[List[ClassPair]] = (),
     mark_glyphs: Dict[str, str] | None = None,
     base_anchors: Dict[str, Tuple[Tuple[int, int], Tuple[int, int]]] | None = None,
 ) -> str:
@@ -224,29 +226,20 @@ def build_features_fea(
                 "",
             ]
 
-    # Bilingual GPOS kerning
-    valid_rtl = [(a, b, v) for (a, b, v) in (rtl_kern_pairs or []) if a in gset and b in gset and v != 0]
-    valid_ltr = [(a, b, v) for (a, b, v) in (ltr_kern_pairs or []) if a in gset and b in gset and v != 0]
-
-    if valid_rtl or valid_ltr:
-        lines.append("feature kern {")
-        if valid_rtl:
-            lines.append("    lookup kern_rtl {")
-            lines.append("        lookupflag RightToLeft IgnoreMarks;")
-            for a, b, val in valid_rtl:
-                for left in (a, a + ".ss01"):
-                    for right in (b, b + ".ss01"):
-                        if left in gset and right in gset:
-                            lines.append(f"        pos {left} {right} {val};")
-            lines.append("    } kern_rtl;")
-        if valid_ltr:
-            lines.append("    lookup kern_ltr {")
-            lines.append("        lookupflag IgnoreMarks;")
-            for a, b, val in valid_ltr:
-                lines.append(f"        pos {a} {b} {val};")
-            lines.append("    } kern_ltr;")
-        lines.append("} kern;")
-        lines.append("")
+    # Kerning arrives in visual order as (left class, right class, value), one group per lookup.
+    # A right-to-left run reads the right glyph first, so it is moved and widened together:
+    # widening alone would open the space on its far side.
+    if rtl_kerning or ltr_kerning:
+        lookups = [(f"kern_rtl_{i}", True, g) for i, g in enumerate(rtl_kerning) if g]
+        lookups += [(f"kern_ltr_{i}", False, g) for i, g in enumerate(ltr_kerning) if g]
+        for name, rtl, group in lookups:
+            lines += [f"lookup {name} {{", f"    lookupflag {'RightToLeft ' if rtl else ''}IgnoreMarks;"]
+            for left, right, v in group:
+                left_class, right_class = (f"[{' '.join(names)}]" for names in (left, right))
+                lines.append(f"    pos {right_class} <{v} 0 {v} 0> {left_class};" if rtl
+                             else f"    pos {left_class} {right_class} {v};")
+            lines += [f"}} {name};", ""]
+        lines += ["feature kern {", *(f"    lookup {name};" for name, _, _ in lookups), "} kern;", ""]
 
     # Explicit GDEF table classifying base glyphs vs combining marks
     if all_marks:

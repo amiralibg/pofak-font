@@ -1,4 +1,4 @@
-"""Composite genuine HarfBuzz-rendered Pofak v1.5 typography onto real-world editorial photography."""
+"""Print Pofaki lettering onto photographs of a poster, a record, a tote bag and a cup."""
 
 from __future__ import annotations
 
@@ -78,9 +78,9 @@ def _layered_svg(
     script: str = "arab",
     language: str = "fa",
 ) -> str:
-    reg = FONT_DIR / "Pofak-Regular.ttf"
-    out = FONT_DIR / "Pofak-Outline.ttf"
-    shd = FONT_DIR / "Pofak-Shadow.ttf"
+    reg = FONT_DIR / "Pofaki-Regular.ttf"
+    out = FONT_DIR / "Pofaki-Outline.ttf"
+    shd = FONT_DIR / "Pofaki-Shadow.ttf"
     gs, _ = _shape_svg(shd, text, shadow, scale, cx, y, direction, script, language)
     go, _ = _shape_svg(out, text, outline, scale, cx, y, direction, script, language)
     gf, _ = _shape_svg(reg, text, fill, scale, cx, y, direction, script, language)
@@ -218,9 +218,9 @@ def render_wheatpaste_mockup() -> Path:
     base = Image.open(RAW_DIR / "scene_wheatpaste.jpg").convert("RGB")
     # Printable yellow paper bounds: (160, 184, 704, 966) -> 544 x 782
     W, H = 1088, 1564
-    reg = FONT_DIR / "Pofak-Regular.ttf"
-    bld = FONT_DIR / "Pofak-Bold.ttf"
-    f3d = FONT_DIR / "Pofak-3D.ttf"
+    reg = FONT_DIR / "Pofaki-Regular.ttf"
+    bld = FONT_DIR / "Pofaki-Bold.ttf"
+    f3d = FONT_DIR / "Pofaki-3D.ttf"
 
     elems = [
         # Bold silkscreen poster border frame
@@ -229,8 +229,8 @@ def render_wheatpaste_mockup() -> Path:
         f'<rect x="174" y="116" width="740" height="106" rx="53" fill="{C_INK}"/>',
         f'<rect x="164" y="106" width="740" height="106" rx="53" fill="{C_CREAM}" stroke="{C_INK}" stroke-width="9"/>',
         _shape_svg(bld, "«فونت آزاد فارسی و انگلیسی»", C_RED, 0.064, W / 2 - 4, 182)[0],
-        # Heroic Pofak centerpiece!
-        _layered_svg("پُفَک!", 0.275, W / 2, 540, fill=C_RED),
+        # Heroic Pofaki centerpiece!
+        _layered_svg("پُفَکی!", 0.275, W / 2, 540, fill=C_RED),
         # Bold Persian statement
         _layered_svg("عشق، آرامش", 0.145, W / 2, 790, fill=C_CREAM),
         _layered_svg("و خوشحالی!", 0.145, W / 2, 975, fill=C_RED),
@@ -240,7 +240,7 @@ def render_wheatpaste_mockup() -> Path:
         _star(916, 465, 28, C_RED),
         _star(174, 935, 24, C_INK),
         # Hollow 3D English + Year
-        _shape_svg(f3d, "POFAK TYPE", C_INK, 0.125, W / 2, 1235, direction="ltr", script="latn", language="en")[0],
+        _shape_svg(f3d, "POFAKI TYPE", C_INK, 0.125, W / 2, 1235, direction="ltr", script="latn", language="en")[0],
         # Bottom dark ticket strip (Persian RTL on right + Year LTR on left — 100% proper BiDi!)
         f'<rect x="116" y="1312" width="{W-232}" height="102" rx="51" fill="{C_INK}"/>',
         _shape_svg(bld, "تهران · گرافیک و تایپوگرافی", C_YELLOW, 0.056, W / 2 + 95, 1384)[0],
@@ -267,8 +267,8 @@ def render_vinyl_mockup() -> Path:
     box = (min(xs), min(ys), max(xs), max(ys))
 
     W, H = 1200, 1200
-    bld = FONT_DIR / "Pofak-Bold.ttf"
-    f3d = FONT_DIR / "Pofak-3D.ttf"
+    bld = FONT_DIR / "Pofaki-Bold.ttf"
+    f3d = FONT_DIR / "Pofaki-3D.ttf"
 
     elems = [
         # Minimal editorial record-sleeve frame
@@ -280,10 +280,10 @@ def render_vinyl_mockup() -> Path:
         # Giant Persian album title!
         _layered_svg("چراغِ", 0.235, W / 2, 470, fill=C_RED),
         _layered_svg("صبح و شب", 0.178, W / 2, 705, fill=C_CREAM),
-        # Subtle sparkle & English imprint in Pofak-3D!
+        # Subtle sparkle & English imprint in Pofaki-3D!
         _star(178, 400, 26, C_INK),
         _star(1020, 620, 28, C_RED),
-        _shape_svg(f3d, "POFAK SOUND", C_INK, 0.112, W / 2, 920, direction="ltr", script="latn", language="en")[0],
+        _shape_svg(f3d, "POFAKI SOUND", C_INK, 0.112, W / 2, 920, direction="ltr", script="latn", language="en")[0],
         # Bottom record label strip (separate LTR English & RTL Persian!)
         f'<rect x="112" y="998" width="{W-224}" height="88" rx="44" fill="{C_INK}"/>',
         _shape_svg(bld, "TEHRAN · OPEN SOURCE", C_YELLOW, 0.044, 455, 1058, direction="ltr", script="latn", language="en")[0],
@@ -306,15 +306,15 @@ def render_tote_mockup() -> Path:
     # Printable center area of canvas tote: x=205..659 (w=454), y=492..946 (h=454)
     box = (205, 492, 659, 946)
     W, H = 1100, 1100
-    bld = FONT_DIR / "Pofak-Bold.ttf"
-    out_f = FONT_DIR / "Pofak-Outline.ttf"
+    bld = FONT_DIR / "Pofaki-Bold.ttf"
+    out_f = FONT_DIR / "Pofaki-Outline.ttf"
 
     elems = [
         # Bold Risograph / screenprint composition
-        _layered_svg("پُفَک!", 0.295, W / 2, 345, fill=C_RED),
+        _layered_svg("پُفَکی!", 0.295, W / 2, 345, fill=C_RED),
         _shape_svg(out_f, "گرافیکِ آزاد", C_INK, 0.155, W / 2, 590)[0],
         f'<rect x="150" y="670" width="{W-300}" height="9" rx="4" fill="{C_INK}"/>',
-        _layered_svg("POFAK", 0.145, W / 2, 855, fill=C_YELLOW, direction="ltr", script="latn", language="en"),
+        _layered_svg("POFAKI", 0.145, W / 2, 855, fill=C_YELLOW, direction="ltr", script="latn", language="en"),
         _shape_svg(bld, "TEHRAN · SIL OFL 1.1 · ۱۴۰۵", C_INK, 0.046, W / 2, 975, direction="ltr", script="latn", language="en")[0],
         _star(140, 220, 28, C_INK),
         _star(960, 290, 24, C_RED),
@@ -335,14 +335,14 @@ def render_cup_mockup() -> Path:
     base = Image.open(RAW_DIR / "scene_cup.jpg").convert("RGB")
     # Printable cup face: x=382..642 (w=260, centered on 512), y=476..692 (h=216)
     W, H = 900, 720
-    bld = FONT_DIR / "Pofak-Bold.ttf"
-    reg = FONT_DIR / "Pofak-Regular.ttf"
+    bld = FONT_DIR / "Pofaki-Bold.ttf"
+    reg = FONT_DIR / "Pofaki-Regular.ttf"
 
     elems = [
         # Warm yellow pill stamp badge on cup
         f'<rect x="76" y="72" width="{W-152}" height="310" rx="155" fill="{C_INK}"/>',
         f'<rect x="64" y="60" width="{W-152}" height="310" rx="155" fill="{C_YELLOW}" stroke="{C_INK}" stroke-width="14"/>',
-        _layered_svg("کافه پُفَک!", 0.165, W / 2 - 4, 265, fill=C_RED),
+        _layered_svg("کافه پُفَکی!", 0.165, W / 2 - 4, 265, fill=C_RED),
         _shape_svg(reg, "قهوه و گفتگو", C_INK, 0.105, W / 2, 512)[0],
         _shape_svg(bld, "TEHRAN ROAST · ۱۴۰۵", C_RED, 0.056, W / 2, 620, direction="ltr", script="latn", language="en")[0],
     ]

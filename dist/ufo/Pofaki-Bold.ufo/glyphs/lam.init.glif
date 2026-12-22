@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="lam.init" format="2">
+  <advance width="267"/>
+  <outline>
+    <contour>
+      <point x="219.0" y="54.147" type="curve" smooth="yes"/>
+      <point x="219.0" y="615.759" type="line" smooth="yes"/>
+      <point x="219.0" y="637.9419458510625"/>
+      <point x="201.12037636521956" y="656.0"/>
+      <point x="178.849" y="656.0" type="curve" smooth="yes"/>
+      <point x="87.241" y="656.0" type="line" smooth="yes"/>
+      <point x="65.03570872574677" y="656.0"/>
+      <point x="47.0" y="638.109769670364"/>
+      <point x="47.0" y="615.849" type="curve" smooth="yes"/>
+      <point x="47.0" y="190.0" type="line" smooth="yes"/>
+      <point x="47.0" y="174.76462868900126"/>
+      <point x="34.2335145750436" y="162.0"/>
+      <point x="19.0" y="162.0" type="curve" smooth="yes"/>
+      <point x="-3.0" y="162.0" type="line"/>
+      <point x="-3.0" y="14.0" type="line"/>
+      <point x="178.759" y="14.0" type="line" smooth="yes"/>
+      <point x="200.97083290129635" y="14.0"/>
+      <point x="219.0" y="31.91161606620184"/>
+    </contour>
+  </outline>
+</glyph>

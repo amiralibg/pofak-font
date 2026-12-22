@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="onePersian" format="2">
+  <advance width="280"/>
+  <unicode hex="06F1"/>
+  <unicode hex="0661"/>
+  <outline>
+    <contour>
+      <point x="232.0" y="54.151" type="curve" smooth="yes"/>
+      <point x="232.0" y="595.759" type="line" smooth="yes"/>
+      <point x="232.0" y="617.9419458510625"/>
+      <point x="214.12037636521956" y="636.0"/>
+      <point x="191.849" y="636.0" type="curve" smooth="yes"/>
+      <point x="88.241" y="636.0" type="line" smooth="yes"/>
+      <point x="66.03570872574679" y="636.0"/>
+      <point x="48.0" y="618.109769670364"/>
+      <point x="48.0" y="595.849" type="curve" smooth="yes"/>
+      <point x="48.0" y="54.235" type="line" smooth="yes"/>
+      <point x="48.0" y="32.032439489848585"/>
+      <point x="65.89545774689111" y="14.0"/>
+      <point x="88.151" y="14.0" type="curve" smooth="yes"/>
+      <point x="191.759" y="14.0" type="line" smooth="yes"/>
+      <point x="213.97435934414182" y="14.0"/>
+      <point x="232.0" y="31.913720996111735"/>
+    </contour>
+  </outline>
+</glyph>

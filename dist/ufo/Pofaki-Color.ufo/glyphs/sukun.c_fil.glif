@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="sukun.c_fil" format="2">
+  <outline>
+    <contour>
+      <point x="72.0" y="88.0" type="curve" smooth="yes"/>
+      <point x="72.0" y="132.5523694012374"/>
+      <point x="44.55236940123742" y="160.0"/>
+      <point x="0.0" y="160.0" type="curve" smooth="yes"/>
+      <point x="-44.552369401237435" y="160.0"/>
+      <point x="-72.0" y="132.5523694012374"/>
+      <point x="-72.0" y="88.0" type="curve" smooth="yes"/>
+      <point x="-72.0" y="43.447630598762565"/>
+      <point x="-44.552369401237414" y="16.0"/>
+      <point x="0.0" y="16.0" type="curve" smooth="yes"/>
+      <point x="44.55236940123743" y="16.0"/>
+      <point x="72.0" y="43.44763059876256"/>
+    </contour>
+    <contour>
+      <point x="-24.0" y="88.0" type="curve" smooth="yes"/>
+      <point x="-24.0" y="102.2271852356378"/>
+      <point x="-14.227185235637796" y="112.0"/>
+      <point x="0.0" y="112.0" type="curve" smooth="yes"/>
+      <point x="14.227185235637798" y="112.0"/>
+      <point x="24.0" y="102.2271852356378"/>
+      <point x="24.0" y="88.0" type="curve" smooth="yes"/>
+      <point x="24.0" y="73.77281476436224"/>
+      <point x="14.227185235637796" y="64.0"/>
+      <point x="0.0" y="64.0" type="curve" smooth="yes"/>
+      <point x="-14.227185235637796" y="64.0"/>
+      <point x="-24.0" y="73.77281476436222"/>
+    </contour>
+  </outline>
+</glyph>

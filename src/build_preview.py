@@ -52,28 +52,28 @@ def _build_html(
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pofak Open-Source Typeface v1.5 — Farsi + English + Numbers</title>
+<title>Pofaki Open-Source Typeface v2.0 — Farsi + English + Numbers</title>
 <style>
   @font-face {{
-    font-family: 'Pofak';
+    font-family: 'Pofaki';
     src: url('data:font/woff2;base64,{b64_reg}') format('woff2');
     font-weight: 900;
     font-style: normal;
   }}
   @font-face {{
-    font-family: 'Pofak Text';
+    font-family: 'Pofaki Text';
     src: url('data:font/woff2;base64,{b64_bold}') format('woff2');
     font-weight: 700;
     font-style: normal;
   }}
   @font-face {{
-    font-family: 'Pofak Outline';
+    font-family: 'Pofaki Outline';
     src: url('data:font/woff2;base64,{b64_out}') format('woff2');
     font-weight: 900;
     font-style: normal;
   }}
   @font-face {{
-    font-family: 'Pofak Shadow';
+    font-family: 'Pofaki Shadow';
     src: url('data:font/woff2;base64,{b64_shd}') format('woff2');
     font-weight: 900;
     font-style: normal;
@@ -220,15 +220,15 @@ def _build_html(
     user-select: none;
   }}
   .stacked-text .layer-shadow {{
-    font-family: 'Pofak Shadow', sans-serif;
+    font-family: 'Pofaki Shadow', sans-serif;
     color: var(--shadow);
   }}
   .stacked-text .layer-outline {{
-    font-family: 'Pofak Outline', sans-serif;
+    font-family: 'Pofaki Outline', sans-serif;
     color: var(--outline);
   }}
   .stacked-text .layer-fill {{
-    font-family: 'Pofak', sans-serif;
+    font-family: 'Pofaki', sans-serif;
     color: var(--fill);
     user-select: text;
   }}
@@ -236,7 +236,7 @@ def _build_html(
     color: var(--pill-fill);
   }}
   .use-bold .layer-fill {{
-    font-family: 'Pofak Text', sans-serif;
+    font-family: 'Pofaki Text', sans-serif;
   }}
   .hide-shadow .layer-shadow {{ opacity: 0; }}
   .hide-outline .layer-outline {{ opacity: 0; }}
@@ -269,7 +269,7 @@ def _build_html(
     font-weight: 700;
   }}
   .solid-line {{
-    font-family: 'Pofak', sans-serif;
+    font-family: 'Pofaki', sans-serif;
     font-size: 27px;
     line-height: 1.62;
     color: #141414;
@@ -277,7 +277,7 @@ def _build_html(
     font-feature-settings: "kern" 1, "calt" 1;
   }}
   .solid-line.bold-cut {{
-    font-family: 'Pofak Text', sans-serif;
+    font-family: 'Pofaki Text', sans-serif;
     color: #D62822;
   }}
 
@@ -295,9 +295,9 @@ def _build_html(
   <div class="poster-stage">
     <div class="pill-banner">
       <div class="stacked-text" dir="rtl" style="font-size: 32px;">
-        <span class="layer layer-shadow">«فونت آزاد پُفَک!»</span>
-        <span class="layer layer-outline">«فونت آزاد پُفَک!»</span>
-        <span class="layer layer-fill">«فونت آزاد پُفَک!»</span>
+        <span class="layer layer-shadow">«فونت آزاد پُفَکی!»</span>
+        <span class="layer layer-outline">«فونت آزاد پُفَکی!»</span>
+        <span class="layer layer-fill">«فونت آزاد پُفَکی!»</span>
       </div>
     </div>
 
@@ -317,11 +317,11 @@ def _build_html(
 
   <div class="presets">
     <button class="chip-btn active" data-text="عشق، آرامش و خوشحالی!&#10;چراغِ صبح و شب">عشق، آرامش و صبح</button>
-    <button class="chip-btn" data-text="«تایپوگرافی» و «گرافیک»!&#10;POFAK 2026">گیومه + انگلیسی</button>
+    <button class="chip-btn" data-text="«تایپوگرافی» و «گرافیک»!&#10;POFAKI 2026">گیومه + انگلیسی</button>
     <button class="chip-btn" data-text="ســلام، تــهران و پــفکِ مَحَبَّت!">کشیده + اعراب</button>
     <button class="chip-btn" data-text="چشمک، شیرینی، خانهٔ ما، ۱۲٫۵٪">نقطه و همزه</button>
     <button class="chip-btn" data-text="«تئو» گفت: ببین، شیرینی و پشتیبانی!">چیدمان نقطه‌ها (calt)</button>
-    <button class="chip-btn" data-text="POFAK DISPLAY 2026!&#10;open source">English + 2026</button>
+    <button class="chip-btn" data-text="POFAKI DISPLAY 2026!&#10;open source">English + 2026</button>
     <button class="chip-btn" data-text="۰۱۲۳۴۵۶۷۸۹ ٪&#10;0123456789 %">اعداد فارسی و انگلیسی</button>
   </div>
 
@@ -360,19 +360,19 @@ def _build_html(
 
   <div class="specimen-grid">
     <div class="solid-specimen">
-      <div class="label">Pofak Regular (Headline) vs Pofak Bold (Readable Body Companion)</div>
-      <div class="solid-line" dir="rtl">پفک بلک: «طراحی پوستر، تیتر و هویت بصری» ۱۴۰۵ · ۰۱۲۳۴۵۶۷۸۹</div>
-      <div class="solid-line bold-cut" dir="rtl">پفک بولد: «طراحی پوستر، تیتر و هویت بصری» ۱۴۰۵ · آ ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی لا</div>
+      <div class="label">Pofaki Regular (Headline) vs Pofaki Bold (Readable Body Companion)</div>
+      <div class="solid-line" dir="rtl">پفکی بلک: «طراحی پوستر، تیتر و هویت بصری» ۱۴۰۵ · ۰۱۲۳۴۵۶۷۸۹</div>
+      <div class="solid-line bold-cut" dir="rtl">پفکی بولد: «طراحی پوستر، تیتر و هویت بصری» ۱۴۰۵ · آ ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی لا</div>
     </div>
     <div class="solid-specimen">
       <div class="label">English Full Set (A–Z, a–z, 0–9) · SIL OFL 1.1 Open Source</div>
-      <div class="solid-line" dir="ltr">POFAK DISPLAY 2026! &nbsp; 0123456789</div>
+      <div class="solid-line" dir="ltr">POFAKI DISPLAY 2026! &nbsp; 0123456789</div>
       <div class="solid-line bold-cut" dir="ltr">A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<br>a b c d e f g h i j k l m n o p q r s t u v w x y z</div>
     </div>
   </div>
 
   <div class="alphabet-note">
-    377 Glyphs · 6 Fonts · calt + rlig + Kashida + Persian Diacritics · SIL OFL 1.1
+    379 Glyphs · 6 Fonts · calt + rlig + Kashida + Persian Diacritics · SIL OFL 1.1
   </div>
 </div>
 
@@ -484,10 +484,10 @@ def _build_html(
 
 def main() -> None:
     PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
-    b64_reg = _b64(FONT_DIR / "Pofak-Regular.woff2")
-    b64_bold = _b64(FONT_DIR / "Pofak-Bold.woff2")
-    b64_out = _b64(FONT_DIR / "Pofak-Outline.woff2")
-    b64_shd = _b64(FONT_DIR / "Pofak-Shadow.woff2")
+    b64_reg = _b64(FONT_DIR / "Pofaki-Regular.woff2")
+    b64_bold = _b64(FONT_DIR / "Pofaki-Bold.woff2")
+    b64_out = _b64(FONT_DIR / "Pofaki-Outline.woff2")
+    b64_shd = _b64(FONT_DIR / "Pofaki-Shadow.woff2")
 
     p_full = PREVIEW_DIR / "index.html"
     p_embed = PREVIEW_DIR / "embed.html"
